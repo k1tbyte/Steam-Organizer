@@ -15,6 +15,8 @@ const props = defineProps<{
     compact?: boolean
     /** Label and control stay on one line on phones too (a switch, a short button). */
     inline?: boolean
+    /** A fluid field (input, select): a fixed column beside the label, so field rows line up and a button added next to the field narrows the field, not the label. */
+    field?: boolean
 }>()
 
 // Stacked puts the control under the label; the default stacks only below sm.
@@ -67,7 +69,7 @@ provideFormField({
                 </p>
             </div>
         </div>
-        <div class="flex flex-col gap-1" :class="layout.control">
+        <div class="flex flex-col gap-1" :class="[layout.control, field && !stacked && 'sm:w-60']">
             <FpErrorTip :error="props.error">
                 <slot />
             </FpErrorTip>

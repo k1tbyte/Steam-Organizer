@@ -69,7 +69,7 @@ const label = computed(() => {
             :aria-invalid="field?.invalid.value || undefined"
             :aria-describedby="field?.describedBy?.value"
             class="field field-raised inline-flex cursor-pointer items-center gap-2 rounded text-fg-1 disabled:pointer-events-none disabled:opacity-50 data-placeholder:text-fg-faint"
-            :class="square ? ['touch-target shrink-0 justify-center', SQUARE_SIZES[size]] : ['w-full justify-between', FIELD_SIZES[size]]">
+            :class="square ? ['touch-target justify-center', SQUARE_SIZES[size]] : ['w-full justify-between', FIELD_SIZES[size]]">
             <SelectValue v-if="square" :placeholder="placeholder" class="flex">
                 <FpIcon :name="selectedOption?.icon ?? 'icon-[lucide--chevron-down]'" />
             </SelectValue>

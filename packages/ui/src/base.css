@@ -114,10 +114,12 @@
         vertical-align: baseline;
     }
 
-    /* Cards and panels on the stage: a real 1px edge, no shadow. */
+    /* Cards and panels on the stage: a real 1px edge; a shadow only where the look sets one. */
     .surface {
-        background: var(--surf-bg);
-        border: 1px solid var(--stroke-1);
+        background: var(--surf-sheen, none), var(--surf-bg);
+        border: 1px solid;
+        border-color: var(--surf-edge, var(--stroke-1));
+        box-shadow: var(--surf-shadow, none);
         -webkit-backdrop-filter: var(--surf-filter);
         backdrop-filter: var(--surf-filter);
     }
@@ -125,7 +127,7 @@
     /* Floats and dialogs; radius comes from the component. */
     .surface-pop,
     .surface-float {
-        background: var(--surf-pop);
+        background: var(--surf-sheen, none), var(--surf-pop);
         -webkit-backdrop-filter: var(--pop-filter);
         backdrop-filter: var(--pop-filter);
         box-shadow: var(--elev-1);
