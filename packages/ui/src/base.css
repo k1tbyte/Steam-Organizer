@@ -155,6 +155,12 @@
         backdrop-filter: none;
     }
 
+    /* Safari titles any ellipsized text natively, doubling `tip()`; an empty block after the text opts out. */
+    .truncate::after {
+        content: "";
+        display: block;
+    }
+
     /* The one uppercase role: micro-label naming the value under it. */
     .eyebrow {
         color: var(--text-3);
@@ -345,6 +351,9 @@
         border-right: 1px solid var(--stroke-2);
         border-bottom: 1px solid var(--stroke-2);
         border-bottom-right-radius: 2px;
+        /* Only the outer half: the inner one would sit on the float's content. It reaches
+           ~1.5px past the diagonal to cover the float's ring, so the tip joins the edge. */
+        clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
     }
 
     /* The app background (`--stage`, theme.css). The root never filters or blends it: that would

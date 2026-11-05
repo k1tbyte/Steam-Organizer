@@ -21,6 +21,8 @@ const props = withDefaults(
         content?: boolean
         /** `pills` is the phone strip: round chips, no underline. */
         variant?: 'underline' | 'pills'
+        /** A hairline under the whole underline strip; the active tab's accent bar shows either way. */
+        divider?: boolean
     }>(),
     { content: true, variant: 'underline' },
 )
@@ -64,7 +66,8 @@ const { overflows } = useCenterActive(
             ref="list"
             class="relative flex w-full max-w-full items-stretch"
             :class="[
-                variant === 'pills' ? 'h-9 gap-1.5' : 'h-10.5 gap-0.5 border-stroke-1 border-b',
+                variant === 'pills' ? 'h-9 gap-1.5' : 'h-10.5 gap-0.5',
+                variant === 'underline' && divider && 'shadow-[inset_0_-1px_0_var(--stroke-1)]',
                 overflows && 'overflow-x-auto',
             ]">
             <TabsIndicator v-if="variant === 'underline'" class="indicator absolute" />
@@ -103,15 +106,15 @@ const { overflows } = useCenterActive(
 </template>
 
 <style scoped>
-/* A 2px accent bar under the active tab, inset 8px from each side. */
+/* A 2px accent bar across the active tab; the divider is an inset shadow, so the bar covers it in place. */
 .indicator {
-    bottom: -1px;
+    bottom: 0;
     left: 0;
     height: 2px;
-    width: calc(var(--reka-tabs-indicator-size) - 16px);
+    width: var(--reka-tabs-indicator-size);
     border-radius: 2px;
     background: var(--accent);
-    translate: calc(var(--reka-tabs-indicator-position) + 8px) 0;
+    translate: var(--reka-tabs-indicator-position) 0;
     transition:
         translate var(--dur-slow) var(--ease-spring),
         width var(--dur-base) var(--ease-out);

@@ -225,10 +225,15 @@ function onWrapperPointerUp(event: PointerEvent) {
                                 <slot />
                             </div>
                             <template v-else>
-                                <div class="flex items-start justify-between gap-2.5 pt-4 pr-4 pb-1 pl-5">
+                                <!-- The title row is the close button's height and the glyph sits ~20px from the corner, as the title does. -->
+                                <div class="flex items-start justify-between gap-2.5 pt-3 pr-3 pb-1 pl-5">
                                     <div class="min-w-0 flex-1" :class="centered && 'text-center'">
                                         <slot name="hero" />
-                                        <DialogTitle class="font-semibold text-17">{{ title }}</DialogTitle>
+                                        <DialogTitle
+                                            class="flex min-h-7.5 items-center font-semibold text-17"
+                                            :class="centered && 'justify-center'">
+                                            {{ title }}
+                                        </DialogTitle>
                                         <DialogDescription v-if="description" class="mt-1 text-13 text-fg-3">
                                             {{ description }}
                                         </DialogDescription>
@@ -245,7 +250,7 @@ function onWrapperPointerUp(event: PointerEvent) {
                                 </div>
                                 <div
                                     v-if="$slots.footer || $slots['footer-start']"
-                                    class="flex items-center justify-between gap-4 border-stroke-1 border-t py-3 pr-4 pl-5">
+                                    class="flex items-center justify-between gap-4 border-stroke-1 border-t px-5 py-3">
                                     <div class="min-w-0">
                                         <slot name="footer-start" />
                                     </div>

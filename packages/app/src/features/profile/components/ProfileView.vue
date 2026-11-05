@@ -135,6 +135,7 @@ const alias = reactive(
             v-model="tabs.active"
             :items="tabs.items"
             :variant="desktop ? 'underline' : 'pills'"
+            divider
             :class="desktop ? 'gap-u-4' : 'mt-1'">
             <template #summary>
                 <ProfileSummary

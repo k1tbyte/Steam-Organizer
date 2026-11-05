@@ -31,6 +31,7 @@ const field = useFormField()
 const textarea = useTemplateRef('textarea')
 defineExpose({ focus: () => textarea.value?.focus() })
 
+// Rows are counted in line heights, so the textarea sets a numeric one (`leading-normal`), never `normal`.
 function resize() {
     const el = textarea.value
     if (!el || !props.autoresize) return
@@ -64,7 +65,7 @@ watch(useDesktopLayout(), resize)
             :rows
             :aria-invalid="field?.invalid.value || undefined"
             :aria-describedby="field?.describedBy?.value"
-            class="w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-fg-3"
+            class="w-full min-w-0 flex-1 bg-transparent leading-normal outline-none placeholder:text-fg-3"
             :class="autoresize ? 'resize-none' : 'resize-y'" />
     </label>
 </template>

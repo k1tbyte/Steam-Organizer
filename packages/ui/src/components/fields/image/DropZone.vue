@@ -156,13 +156,18 @@ defineExpose({ open })
 </template>
 
 <style scoped>
+/* One diagonal per 14px tile: every line rasterizes alike, where a repeating gradient
+   drifts off the pixel grid and fades every other line (Safari, 1x screens). */
 .dz {
+    --dz-hatch: var(--stroke-1);
     border-color: var(--stroke-2);
-    background-image: repeating-linear-gradient(
+    background-image: linear-gradient(
         135deg,
-        var(--stroke-1) 0 1px,
-        transparent 1px 10px
+        transparent calc(50% - 0.6px),
+        var(--dz-hatch) calc(50% - 0.6px) calc(50% + 0.6px),
+        transparent calc(50% + 0.6px)
     );
+    background-size: 14px 14px;
 }
 
 .dz:hover {
@@ -170,12 +175,8 @@ defineExpose({ open })
 }
 
 .dz[data-drag='valid'] {
+    --dz-hatch: var(--success-soft);
     border-color: var(--success);
-    background-image: repeating-linear-gradient(
-        135deg,
-        var(--success-soft) 0 1px,
-        transparent 1px 10px
-    );
     animation: dz-pulse var(--dur-cycle) var(--ease-in-out) infinite;
 }
 
