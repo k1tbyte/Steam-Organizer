@@ -116,9 +116,9 @@
 
     /* Cards and panels on the stage: a real 1px edge; a shadow only where the look sets one. */
     .surface {
+        --fp-edge: var(--surf-edge, linear-gradient(var(--stroke-1) 0 0));
         background: var(--surf-sheen, none), var(--surf-bg);
-        border: 1px solid;
-        border-color: var(--surf-edge, var(--stroke-1));
+        border: 1px solid var(--stroke-1);
         box-shadow: var(--surf-shadow, none);
         -webkit-backdrop-filter: var(--surf-filter);
         backdrop-filter: var(--surf-filter);
@@ -127,10 +127,22 @@
     /* Floats and dialogs; radius comes from the component. */
     .surface-pop,
     .surface-float {
+        --fp-edge: var(--pop-edge, linear-gradient(var(--stroke-2) 0 0));
         background: var(--surf-sheen, none), var(--surf-pop);
+        border: 1px solid var(--stroke-2);
         -webkit-backdrop-filter: var(--pop-filter);
         backdrop-filter: var(--pop-filter);
         box-shadow: var(--elev-1);
+    }
+
+    /* The edge is an image painted on the border (Glass: a gradient); Firefox keeps the hairline. */
+    @supports (background-clip: border-area) {
+        :is(.surface, .surface-pop, .surface-float) {
+            border-color: transparent;
+            background-image: var(--fp-edge), var(--surf-sheen, none);
+            background-origin: border-box;
+            background-clip: border-area, border-box;
+        }
     }
 
     /* A float that is no popper (injected into a host page): the popover's radius, clipped. */
@@ -342,7 +354,8 @@
         content: "";
         position: absolute;
         left: -5.5px;
-        top: -5px;
+        /* Reka pins the point to the float's padding edge, 1px inside its border. */
+        top: -4px;
         box-sizing: border-box;
         width: 11px;
         height: 11px;
@@ -352,7 +365,7 @@
         border-bottom: 1px solid var(--stroke-2);
         border-bottom-right-radius: 2px;
         /* Only the outer half: the inner one would sit on the float's content. It reaches
-           ~1.5px past the diagonal to cover the float's ring, so the tip joins the edge. */
+           ~1.5px past the diagonal to cover the float's border, so the tip joins the edge. */
         clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
     }
 

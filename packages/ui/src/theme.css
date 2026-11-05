@@ -195,8 +195,8 @@
 }
 
 /* Glass is lit from the top left, so it reads as glass on a plain stage too. Material hooks a look can set:
-   --surf-edge (1-4 border colors), --surf-shadow and --surf-sheen (an image over the fill) on panels,
-   unset elsewhere; --pop-edge, the float's inset ring. */
+   --surf-edge (an image on the 1px border), --surf-shadow and --surf-sheen (an image over the fill) on panels,
+   unset elsewhere; --pop-edge, the float's edge image. */
 :root[data-surface="glass"] {
     --surf-bg: color-mix(in oklch, white 6%, transparent);
     --surf-bg-hi: color-mix(in oklch, white 10%, transparent);
@@ -216,20 +216,26 @@
     --surf-veil: color-mix(in oklch, var(--bg-base) 35%, transparent);
     --pop-filter: blur(32px) saturate(180%);
 
-    --surf-edge: color-mix(in oklch, white 26%, transparent)
-        color-mix(in oklch, white 11%, transparent)
-        color-mix(in oklch, white 5%, transparent);
-    --surf-shadow:
-        inset 0 1px 0 color-mix(in oklch, white 8%, transparent),
-        0 12px 32px -12px color-mix(in oklch, black 55%, transparent);
+    --surf-edge: linear-gradient(
+        135deg,
+        color-mix(in oklch, white 13%, transparent),
+        color-mix(in oklch, white 3%, transparent) 38%,
+        color-mix(in oklch, white 1.5%, transparent) 62%,
+        color-mix(in oklch, white 8%, transparent)
+    );
+    --surf-shadow: 0 12px 32px -12px color-mix(in oklch, black 55%, transparent);
     --surf-sheen: linear-gradient(
         135deg,
         color-mix(in oklch, white 7%, transparent),
         transparent 45%
     );
-    --pop-edge:
-        inset 0 1px 0 color-mix(in oklch, white 24%, transparent),
-        inset 0 0 0 1px color-mix(in oklch, white 11%, transparent);
+    --pop-edge: linear-gradient(
+        135deg,
+        color-mix(in oklch, white 22%, transparent),
+        color-mix(in oklch, white 8%, transparent) 38%,
+        color-mix(in oklch, white 5%, transparent) 62%,
+        color-mix(in oklch, white 12%, transparent)
+    );
 }
 
 :root[data-mode="light"][data-surface="glass"] {
@@ -241,45 +247,41 @@
     --bg-elev: color-mix(in oklch, white 40%, transparent);
     --surf-pop: color-mix(in oklch, white 80%, transparent);
 
-    --surf-edge: white color-mix(in oklch, white 50%, transparent)
-        color-mix(in oklch, black 8%, transparent);
-    --surf-shadow:
-        inset 0 1px 0 color-mix(in oklch, white 80%, transparent),
-        0 12px 32px -12px color-mix(in oklch, black 16%, transparent);
+    --surf-edge: linear-gradient(
+        135deg,
+        color-mix(in oklch, white 70%, transparent),
+        color-mix(in oklch, white 38%, transparent) 38%,
+        color-mix(in oklch, black 3%, transparent) 62%,
+        color-mix(in oklch, black 5%, transparent)
+    );
+    --surf-shadow: 0 12px 32px -12px color-mix(in oklch, black 16%, transparent);
     --surf-sheen: linear-gradient(
         135deg,
         color-mix(in oklch, white 45%, transparent),
         transparent 45%
     );
-    --pop-edge:
-        inset 0 1px 0 white,
-        inset 0 0 0 1px color-mix(in oklch, black 8%, transparent);
+    --pop-edge: linear-gradient(
+        135deg,
+        white,
+        color-mix(in oklch, black 6%, transparent) 38%,
+        color-mix(in oklch, black 8%, transparent) 62%,
+        color-mix(in oklch, black 10%, transparent)
+    );
 }
 
 /* Floats and dialogs: the mockup shadows stay dark in light mode too.
    Without an arrow (Subtle, Glass) a float casts a stronger shadow. */
 :root {
-    --pop-edge: inset 0 0 0 1px var(--stroke-2);
-    --elev-1:
-        var(--pop-edge),
-        0 16px 40px -12px color-mix(in oklch, black 45%, transparent);
-    --elev-2:
-        var(--pop-edge),
-        0 32px 80px -16px color-mix(in oklch, black 60%, transparent);
-    --elev-tip:
-        var(--pop-edge),
-        0 8px 24px -6px color-mix(in oklch, black 45%, transparent);
-    --elev-float:
-        var(--pop-edge),
-        0 12px 32px -8px color-mix(in oklch, black 45%, transparent);
+    --elev-1: 0 16px 40px -12px color-mix(in oklch, black 45%, transparent);
+    --elev-2: 0 32px 80px -16px color-mix(in oklch, black 60%, transparent);
+    --elev-tip: 0 8px 24px -6px color-mix(in oklch, black 45%, transparent);
+    --elev-float: 0 12px 32px -8px color-mix(in oklch, black 45%, transparent);
     /* The raised segment of a track (a menu's segmented choice). */
     --elev-thumb: 0 1px 2px color-mix(in oklch, black 20%, transparent);
 }
 
 :root[data-surface] {
-    --elev-float:
-        var(--pop-edge),
-        0 18px 44px -8px color-mix(in oklch, black 60%, transparent);
+    --elev-float: 0 18px 44px -8px color-mix(in oklch, black 60%, transparent);
 }
 
 /* The app stage: five backgrounds behind every surface (painted by `.bg-stage`).

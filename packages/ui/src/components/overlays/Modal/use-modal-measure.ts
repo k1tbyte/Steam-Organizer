@@ -9,6 +9,10 @@ interface ModalMeasureOptions {
     setSize: (width: number, height: number) => void
 }
 
+// The border-box height the content needs: `scrollHeight` leaves out the panel's border.
+const naturalHeight = (el: HTMLElement) =>
+    el.scrollHeight + el.offsetHeight - el.clientHeight
+
 export function useModalMeasure(options: ModalMeasureOptions) {
     const { open, above, wrapper, panel, content, setSize } = options
 
@@ -25,7 +29,7 @@ export function useModalMeasure(options: ModalMeasureOptions) {
         // Release the forced back-card height before measuring natural content.
         const frozenH = el.style.height
         el.style.height = 'auto'
-        const nextH = el.scrollHeight
+        const nextH = naturalHeight(el)
         const nextW = el.offsetWidth
         el.style.height = frozenH
         if (nextW === ownWidth.value && nextH === ownHeight.value) return
@@ -90,7 +94,7 @@ export function useModalMeasure(options: ModalMeasureOptions) {
             const el = panel.value
             if (!el) return
             ownWidth.value = el.offsetWidth
-            ownHeight.value = el.scrollHeight
+            ownHeight.value = naturalHeight(el)
             setSize(ownWidth.value, ownHeight.value)
             // Mutation catches leaving absolute children that resize observation misses.
             if (content.value) {
