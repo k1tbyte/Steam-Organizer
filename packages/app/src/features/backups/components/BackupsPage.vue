@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, useDesktopLayout } from '@so/ui'
+import { TwButton, TwIcon } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
-
 import PageTopbar from '#components/PageTopbar.vue'
+import { useDesktopLayout } from '#core'
 
 import { useBackupHistory } from '../composables/useBackupHistory'
 import { useBackupsVault } from '../composables/useBackupsVault'
@@ -29,21 +29,21 @@ const restore = useRestoreBackup(history.backups)
             <span
                 v-if="onDevice && vault"
                 class="flex items-center gap-1.5 text-11.5 text-fg-3 lg:text-12.5">
-                <FpIcon name="icon-[lucide--hard-drive]" aria-hidden="true" />
+                <TwIcon name="icon-[lucide--hard-drive]" aria-hidden="true" />
                 {{ t('{name} · this device only', { name: vault.name }) }}
             </span>
             <SyncStatus v-else detailed />
         </template>
         <template v-if="vault && !noHistory" #actions>
-            <FpButton
-                color="accent"
-                :size="desktop ? 'md' : 'xl'"
+            <TwButton
+                icon="icon-[lucide--cloud-upload]"
+                tone="accent"
+                :size="desktop ? 'md' : 'lg'"
                 :round="!desktop"
                 :disabled="!history.canBackUp.value"
                 @click="history.backUp">
-                <FpIcon name="icon-[lucide--cloud-upload]" aria-hidden="true" />
                 {{ history.saving.value ? t('Saving…') : t('Backup now') }}
-            </FpButton>
+            </TwButton>
         </template>
     </PageTopbar>
 

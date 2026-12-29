@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { avatarUrl } from '@so/core'
-import { FpIcon, tip } from '@so/ui'
+import { TwIcon, tip } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -30,19 +30,19 @@ const SIZES = {
         box: 'size-13.5',
         inset: 'inset-1',
         text: 'text-15',
-        badge: 'bottom-[-7px] h-4 min-w-4 px-1.25 text-10 ring-2 ring-surface',
+        badge: 'bottom-[-7px] h-4 min-w-4 px-1.25 text-10 ring-2 ring-panel',
     },
     lg: {
         box: 'size-18',
         inset: 'inset-1.25',
         text: 'text-20',
-        badge: 'bottom-[-8px] h-4.5 min-w-4.5 px-1.5 text-10 ring-3 ring-canvas',
+        badge: 'bottom-[-8px] h-4.5 min-w-4.5 px-1.5 text-10 ring-3 ring-page',
     },
     xl: {
         box: 'size-22',
         inset: 'inset-1.5',
         text: 'text-26',
-        badge: 'bottom-[-9px] h-5 min-w-5 px-1.75 text-12 ring-3 ring-canvas',
+        badge: 'bottom-[-9px] h-5 min-w-5 px-1.75 text-12 ring-3 ring-page',
     },
 } as const
 
@@ -75,7 +75,7 @@ function hideBroken(event: Event) {
         <span
             class="avatar absolute grid place-items-center font-semibold text-on-media"
             :class="[showRing ? sizing.inset : 'inset-0', sizing.text]">
-            <FpIcon v-if="anonymous" name="icon-[lucide--venetian-mask]" :class="size === 'xs' ? 'text-14' : 'text-20'" />
+            <TwIcon v-if="anonymous" name="icon-[lucide--venetian-mask]" :class="size === 'xs' ? 'text-14' : 'text-20'" />
             <template v-else>{{ initialsOf(name) }}</template>
             <img
                 v-if="picture"
@@ -139,19 +139,19 @@ function hideBroken(event: Event) {
     --lvl: oklch(var(--lvl-l) 0 0);
 }
 .lvl[data-tier='8'] {
-    --lvl: oklch(from var(--danger) 0.48 0.1 h);
+    --lvl: oklch(from var(--danger-base) 0.48 0.1 h);
 }
 .ring {
-    border-radius: calc(var(--radius-base) * var(--r-ring));
+    border-radius: calc(var(--radius) * var(--r-ring));
     box-shadow: inset 0 0 0 var(--ring-w) var(--lvl);
 }
 .avatar {
     overflow: hidden;
     background: oklch(var(--av-l) 0.11 var(--hue));
-    border-radius: calc(var(--radius-base) * var(--r-avatar));
+    border-radius: calc(var(--radius) * var(--r-avatar));
 }
 .lvl[data-ring] .avatar {
-    border-radius: calc(var(--radius-base) * var(--r-avatar-inset));
+    border-radius: calc(var(--radius) * var(--r-avatar-inset));
 }
 .lvl[data-anonymous] .avatar {
     background: oklch(var(--av-anon-l) 0 0);

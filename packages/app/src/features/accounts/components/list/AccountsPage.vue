@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { FpAsyncView, FpButton, FpIcon, useDesktopLayout } from '@so/ui'
+import { TwAsyncView, TwButton } from '@tweak/ui'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
-
 import PageTopbar from '#components/PageTopbar.vue'
+import { useDesktopLayout } from '#core'
 import { SyncStatus } from '#features/backups'
 import { NotificationsBell } from '#features/notifications'
 import { useAddAccountOverlay } from '../../composables/add/useAddAccountOverlay'
@@ -41,17 +41,14 @@ const bulk = reactive(useBulkRefresh())
                 :stopping="bulk.stopping"
                 @stop="bulk.stop" />
             <NotificationsBell :name-of="list.nameOf" />
-            <FpButton v-if="desktop" color="accent" @click="addOverlay.show()">
-                <FpIcon name="icon-[lucide--plus]" />
+            <TwButton v-if="desktop" icon="icon-[lucide--plus]" tone="accent" @click="addOverlay.show()">
                 {{ t('Add') }}
-            </FpButton>
-            <FpButton v-else square round size="xl" color="accent" :aria-label="t('Add account')" @click="addOverlay.show()">
-                <FpIcon name="icon-[lucide--plus]" />
-            </FpButton>
+            </TwButton>
+            <TwButton v-else icon="icon-[lucide--plus]" square round size="lg" tone="accent" :aria-label="t('Add account')" @click="addOverlay.show()" />
         </template>
     </PageTopbar>
 
-    <FpAsyncView :status="list.status.value">
+    <TwAsyncView :status="list.status.value">
         <AccountsEditGrid v-if="list.editing.value" :pinned="list.pinned.value" :rest="list.rest.value" />
         <AccountsGrid
             v-else
@@ -67,7 +64,7 @@ const bulk = reactive(useBulkRefresh())
         <template #empty>
             <AccountsEmpty :vault-empty="list.vaultEmpty.value" @add="addOverlay.show()" @reset="resetFilters" />
         </template>
-    </FpAsyncView>
+    </TwAsyncView>
     <AddAccountOverlay />
     <RemoveAccountsDialog :removal="removal" />
 </template>

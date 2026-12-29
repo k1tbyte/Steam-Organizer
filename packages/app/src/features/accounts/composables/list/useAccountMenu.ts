@@ -1,4 +1,4 @@
-import { type MenuGroup, useToast } from '@so/ui'
+import { type MenuGroup, useToast } from '@tweak/ui'
 import { shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -33,23 +33,23 @@ export function useAccountMenu(intents: AccountIntents) {
     let opener: Element | null = null
 
     async function copy(text: string | Promise<string>, done: string) {
-        if (await copyText(text)) toast.add({ title: done, color: 'success' })
+        if (await copyText(text)) toast.add({ title: done, tone: 'success' })
     }
-    // Acts on the account as the vault holds it now.
-    const act = (run: (account: Account) => void) => () => {
-        if (target.account.value) run(target.account.value)
-    }
-
-    function groupsFor({ guard, lock, locked, pinned }: Account): MenuGroup[] {
+    function groupsFor(shown: Account): MenuGroup[] {
+        const { guard, lock, locked, pinned } = shown
+        // Acts on the account as the vault holds it now; a press on another card may have moved the target since.
+        const act = (run: (account: Account) => void) => () => {
+            const now = target.account.value
+            if (now?.id === shown.id) run(now)
+        }
         return [
             {
                 items: [
                     {
                         label: t('Open profile'),
                         icon: 'icon-[lucide--user-round]',
-                        onSelect: act(
-                            ({ id }) => void router.push(`/accounts/${id}`),
-                        ),
+                        onSelect: () =>
+                            void router.push(`/accounts/${shown.id}`),
                     },
                     ...(locked
                         ? [
@@ -107,7 +107,7 @@ export function useAccountMenu(intents: AccountIntents) {
                         icon: pinned
                             ? 'icon-[lucide--pin-off]'
                             : 'icon-[lucide--pin]',
-                        onSelect: act(({ id }) => intents.togglePin(id)),
+                        onSelect: () => intents.togglePin(shown.id),
                     },
                     // An everything lock seals the tags with the rest.
                     ...(lock?.scope === 'everything'
@@ -130,8 +130,9 @@ export function useAccountMenu(intents: AccountIntents) {
                     {
                         label: t('Delete'),
                         icon: 'icon-[lucide--trash-2]',
-                        color: 'danger',
-                        onSelect: act(({ id }) => intents.delete(id)),
+                        tone: 'danger',
+                        opens: true,
+                        onSelect: () => intents.delete(shown.id),
                     },
                 ],
             },

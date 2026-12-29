@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpAlert, FpButton, FpCheckbox, FpModal } from '@so/ui'
+import { TwButton, TwCallout, TwCheckbox, TwModal } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import PasswordFields from '#components/PasswordFields.vue'
@@ -13,13 +13,13 @@ const view = useExportVault(open, () => props.ids)
 </script>
 
 <template>
-    <FpModal
+    <TwModal
         v-model:open="open"
         :title="view.title.value"
         :description="view.description.value"
-        width="min(92vw, 30rem)">
+        class="max-w-120!">
         <form id="export-vault" class="flex flex-col gap-4" @submit.prevent="view.submit">
-            <FpCheckbox
+            <TwCheckbox
                 v-model="view.ownPassword.value"
                 :label="t('Protect the file with its own password')"
                 :description="t('Otherwise it opens with the master password')" />
@@ -28,19 +28,20 @@ const view = useExportVault(open, () => props.ids)
                     :fields="view.fields"
                     :next-label="t('File password')"
                     :repeat-label="t('Repeat file password')" />
-                <FpAlert :description="t('Keep this password: without it the file can\'t be opened.')" />
+                <TwCallout
+                    icon="icon-[lucide--info]"
+                    :description="t('Keep this password: without it the file can\'t be opened.')" />
             </template>
         </form>
-        <template #footer>
-            <FpButton size="lg" variant="ghost" :label="t('Cancel')" @click="open = false" />
-            <FpButton
-                size="lg"
+        <template #actions>
+            <TwButton variant="outline" :label="t('Cancel')" @click="open = false" />
+            <TwButton
                 type="submit"
                 form="export-vault"
-                color="accent"
+                tone="accent"
                 :disabled="!view.canSubmit.value"
                 :loading="view.saving.value"
                 :label="t('Export')" />
         </template>
-    </FpModal>
+    </TwModal>
 </template>

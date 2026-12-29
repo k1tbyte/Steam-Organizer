@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpFormField, FpIcon, FpIconTile, FpInput, FpModal } from '@so/ui'
+import { TwButton, TwFormField, TwIcon, TwIconTile, TwInput, TwModal } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import type { UnlockDialogState } from '../../composables/list/useUnlockDialog'
@@ -11,13 +11,13 @@ const { t } = useI18n()
 </script>
 
 <template>
-    <FpModal
+    <TwModal
         v-model:open="dialog.open"
         :title="t('Unlock account')"
         bare
-        width="min(92vw, 25rem)">
+        class="max-w-100!">
         <div v-if="dialog.done" class="flex flex-col items-center gap-2.5 px-6 py-10 text-center">
-            <FpIconTile name="icon-[lucide--lock-open]" size="lg" color="success" />
+            <TwIconTile icon="icon-[lucide--lock-open]" size="lg" tone="success" />
             <span class="font-semibold text-16 text-fg-1">{{ t('Unlocked') }}</span>
             <span class="text-13 text-fg-3">{{ t('Locks again when you leave this page.') }}</span>
         </div>
@@ -30,8 +30,8 @@ const { t } = useI18n()
                     :avatar="dialog.account.avatar"
                     :level="dialog.account.level"
                     :anonymous="dialog.account.anonymous" />
-                <span class="absolute -right-1.5 -bottom-1.5 grid size-6 place-items-center rounded-full bg-surface-pop text-13 text-fg-2 ring-2 ring-surface-pop">
-                    <FpIcon name="icon-[lucide--lock]" />
+                <span class="absolute -right-1.5 -bottom-1.5 grid size-6 place-items-center rounded-full bg-pop text-13 text-fg-2 ring-2 ring-pop">
+                    <TwIcon name="icon-[lucide--lock]" />
                 </span>
             </div>
             <div class="flex flex-col items-center gap-1 text-center">
@@ -40,31 +40,30 @@ const { t } = useI18n()
             </div>
             <template v-if="dialog.recoveryOff">
                 <div class="flex items-start gap-2.5 rounded bg-danger-soft p-3.5 text-left">
-                    <FpIcon name="icon-[lucide--circle-alert]" class="mt-0.5 text-18 text-danger" />
+                    <TwIcon name="icon-[lucide--circle-alert]" class="mt-0.5 text-18 text-danger-ink" />
                     <span class="text-13 text-fg-2 leading-snug text-pretty">
                         {{ t("Recovery is off for this account: the master password can't open it.") }}
                     </span>
                 </div>
             </template>
             <template v-else>
-                <FpFormField :error="dialog.error">
-                    <FpInput
+                <TwFormField :error="dialog.error">
+                    <TwInput
                         v-model="dialog.password"
                         type="password"
-                        no-reveal
                         size="lg"
                         :placeholder="dialog.placeholder"
                         :aria-label="dialog.placeholder"
                         @input="dialog.clearError">
                         <template #leading>
-                            <FpIcon v-if="dialog.usesMaster" name="icon-[lucide--lock-keyhole]" />
-                            <FpIcon v-else name="icon-[lucide--key-round]" />
+                            <TwIcon v-if="dialog.usesMaster" name="icon-[lucide--lock-keyhole]" />
+                            <TwIcon v-else name="icon-[lucide--key-round]" />
                         </template>
-                    </FpInput>
-                </FpFormField>
-                <FpButton type="submit" color="accent" size="xl" block :loading="dialog.busy" :label="t('Unlock')" />
+                    </TwInput>
+                </TwFormField>
+                <TwButton type="submit" tone="accent" size="lg" block :loading="dialog.busy" :label="t('Unlock')" />
             </template>
-            <FpButton variant="link" color="accent" size="sm" :label="dialog.switchLabel" @click="dialog.switchMode" />
+            <TwButton variant="link" tone="accent" size="sm" :label="dialog.switchLabel" @click="dialog.switchMode" />
         </form>
-    </FpModal>
+    </TwModal>
 </template>

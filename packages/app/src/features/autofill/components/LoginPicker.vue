@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, FpInput, FpKbd, FpLogo } from '@so/ui'
+import { TwButton, TwIcon, TwInput } from '@tweak/ui'
 import { onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import AppLogo from '#components/AppLogo.vue'
+import EnterKey from '#components/EnterKey.vue'
 
 import { LISTBOX_ID, type PickerAccount, PickerList, PickerRow } from '#features/quick-access'
 
@@ -37,15 +39,15 @@ onMounted(() => search.value?.focus())
     <div
         role="dialog"
         :aria-label="t('Steam Organizer')"
-        class="surface-float pointer-events-auto fixed flex w-85 flex-col"
+        class="tw-pop rounded overflow-hidden pointer-events-auto fixed flex w-85 flex-col"
         @keydown="onKeydown">
         <header class="flex items-center gap-2 border-b border-stroke-1 py-2 pr-2 pl-2.5">
-            <FpLogo class="size-4" />
+            <AppLogo class="size-4" />
             <div
                 v-if="!notice"
-                class="flex h-7.5 min-w-0 flex-1 items-center rounded bg-surface-hi px-2 text-13">
-                <!-- biome-ignore lint/a11y/useAriaActivedescendantWithTabindex: FpInput renders a native, tabbable input -->
-                <FpInput
+                class="flex h-7.5 min-w-0 flex-1 items-center rounded bg-neutral-soft px-2 text-13">
+                <!-- biome-ignore lint/a11y/useAriaActivedescendantWithTabindex: TwInput renders a native, tabbable input -->
+                <TwInput
                     ref="search"
                     v-model="query"
                     bare
@@ -55,13 +57,11 @@ onMounted(() => search.value?.focus())
                     :aria-activedescendant="activeId"
                     :aria-expanded="true"
                     :placeholder="t('Search accounts')">
-                    <template #leading><FpIcon name="icon-[lucide--search]" class="text-13" /></template>
-                </FpInput>
+                    <template #leading><TwIcon name="icon-[lucide--search]" class="text-13" /></template>
+                </TwInput>
             </div>
             <span v-else class="flex-1 font-semibold text-13 text-fg-1">{{ t('Steam Organizer') }}</span>
-            <FpButton square size="sm" variant="ghost" class="text-fg-3!" :aria-label="t('Close')" @click="$emit('close')">
-                <FpIcon name="icon-[lucide--x]" />
-            </FpButton>
+            <TwButton icon="icon-[lucide--x]" square size="sm" variant="ghost" class="text-fg-3!" :aria-label="t('Close')" @click="$emit('close')" />
         </header>
         <LockedNotice
             v-if="notice"
@@ -79,18 +79,18 @@ onMounted(() => search.value?.focus())
                         :concealed="account.locked"
                         @hover="select(at)"
                         @choose="choose(account)">
-                        <FpIcon
+                        <TwIcon
                             v-if="account.guard"
                             name="icon-[lucide--shield-check]"
                             role="img"
                             :aria-label="t('Steam Guard code will be filled too')"
                             class="shrink-0 text-14 text-accent-ink" />
-                        <FpKbd v-if="at === index" value="Enter" class="px-1.25!" />
+                        <EnterKey v-if="at === index" class="px-1.25!" />
                     </PickerRow>
                 </template>
             </PickerList>
             <footer class="flex items-center gap-1.5 border-t border-stroke-1 px-3 py-2 text-11.5 text-fg-3">
-                <FpIcon name="icon-[lucide--shield-check]" class="text-12" />
+                <TwIcon name="icon-[lucide--shield-check]" class="text-12" />
                 {{ t('Fills login and password, then the Steam Guard code') }}
             </footer>
         </template>

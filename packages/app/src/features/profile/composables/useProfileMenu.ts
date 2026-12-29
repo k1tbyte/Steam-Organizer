@@ -1,4 +1,4 @@
-import type { MenuItem } from '@so/ui'
+import type { MenuItem } from '@tweak/ui'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -19,11 +19,13 @@ export function useProfileMenu(options: {
                   {
                       label: t('Change account password'),
                       icon: 'icon-[lucide--key-round]',
+                      opens: true,
                       onSelect: () => intent('change-password'),
                   },
                   {
                       label: t('Remove account password'),
                       icon: 'icon-[lucide--lock-open]',
+                      opens: true,
                       onSelect: () => intent('remove-password'),
                   },
               ]
@@ -31,6 +33,7 @@ export function useProfileMenu(options: {
                   {
                       label: t('Lock account'),
                       icon: 'icon-[lucide--lock-keyhole]',
+                      opens: true,
                       onSelect: options.lock,
                   },
               ]
@@ -40,7 +43,8 @@ export function useProfileMenu(options: {
                 {
                     label: t('Delete account'),
                     icon: 'icon-[lucide--trash-2]',
-                    color: 'danger',
+                    tone: 'danger',
+                    opens: true,
                     onSelect: () => intent('delete'),
                 },
             ],

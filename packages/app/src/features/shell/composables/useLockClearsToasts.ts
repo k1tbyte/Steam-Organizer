@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { onScopeDispose } from 'vue'
 
 import { useVaultSession } from '#features/vault'

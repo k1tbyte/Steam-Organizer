@@ -1,4 +1,3 @@
-import { useTimer } from '@so/ui/useTimer'
 import {
     onScopeDispose,
     ref,
@@ -7,7 +6,7 @@ import {
     watch,
 } from 'vue'
 
-import { usePageActive } from '#core'
+import { usePageActive, useTimer } from '#core'
 
 import type { Account } from '../../model'
 import { useAccountLocks } from '../secrets/useAccountLocks'

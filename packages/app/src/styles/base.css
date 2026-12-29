@@ -1,0 +1,97 @@
+@layer base {
+    html {
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+    }
+
+    /* Rows and cards are measured for the font's own line; a text role brings its own. */
+    body {
+        line-height: normal;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: 600;
+        letter-spacing: var(--tracking-title);
+        color: var(--text-1);
+        text-wrap: balance;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--stroke-2);
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--stroke-3);
+        background-clip: padding-box;
+        border: 2px solid transparent;
+    }
+}
+
+@layer components {
+    .tw-field {
+        background-color: var(--panel-fill);
+        border-color: var(--stroke-1);
+    }
+
+    /* A card of a long list: a blur is a backdrop pass per card every scroll frame. */
+    .list-card {
+        background-image: none, var(--panel-edge), var(--list-veil);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    /* A face that stays opaque over any stage (a lifted card). */
+    .surface-opaque {
+        border-color: var(--panel-stroke);
+        background: linear-gradient(var(--neutral-soft) 0 0), var(--stage-base);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* Motion off: every animation lands at once (transitions read zeroed tokens, motion.css). */
+:root[data-motion="none"],
+:root[data-motion="none"] *,
+:root[data-motion="none"] *::before,
+:root[data-motion="none"] *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+}
+
+:root[data-theme-swap] *,
+:root[data-theme-swap] *::before,
+:root[data-theme-swap] *::after {
+    transition: none !important;
+}
+
+/* The reveal owns the clip path, so disable the browser cross-fade. */
+:root:active-view-transition-type(theme)::view-transition-old(root),
+:root:active-view-transition-type(theme)::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+:root:active-view-transition-type(theme)::view-transition-old(root) {
+    z-index: 1;
+}
+:root:active-view-transition-type(theme)::view-transition-new(root) {
+    z-index: 2;
+}

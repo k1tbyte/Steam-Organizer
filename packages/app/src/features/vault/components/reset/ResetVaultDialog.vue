@@ -1,16 +1,8 @@
 <script setup lang="ts">
-import {
-    FpAlert,
-    FpButton,
-    FpCheckbox,
-    FpHoldButton,
-    FpIcon,
-    FpInput,
-    FpModal,
-    FpSegmentedMeter,
-} from '@so/ui'
+import { TwButton, TwCallout, TwCheckbox, TwHoldButton, TwIcon, TwInput, TwModal } from '@tweak/ui'
 import { toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import SegmentedMeter from '#components/SegmentedMeter.vue'
 
 import { useHelloLabel } from '../../composables/useHelloLabel'
 import { useResetVault } from '../../composables/useResetVault'
@@ -23,13 +15,13 @@ const view = useResetVault(open, toRef(props, 'vault'))
 </script>
 
 <template>
-    <FpModal
+    <TwModal
         v-model:open="open"
-        :dismissible="!view.resetting.value"
+        :persistent="view.resetting.value"
         :title="t('Reset vault')"
-        width="min(92vw, 30rem)">
+        class="max-w-120!">
         <div class="-mt-1 mb-4.5 flex items-center gap-3">
-            <FpSegmentedMeter
+            <SegmentedMeter
                 class="flex-1"
                 tone="danger"
                 :max="view.steps"
@@ -47,13 +39,13 @@ const view = useResetVault(open, toRef(props, 'vault'))
                     {{ t('Use it only when the master password is lost. Nothing below can be restored afterwards.') }}
                 </span>
             </div>
-            <ul class="flex flex-col gap-0.5 rounded bg-surface-hi p-1.5">
+            <ul class="flex flex-col gap-0.5 rounded bg-neutral-soft p-1.5">
                 <li class="flex items-start gap-2.5 p-2">
-                    <FpIcon name="icon-[lucide--users]" class="mt-px text-16 text-fg-3" />
+                    <TwIcon name="icon-[lucide--users]" class="mt-px text-16 text-fg-3" />
                     <span class="text-13.5 leading-snug text-fg-1">{{ view.accountsLabel.value }}</span>
                 </li>
                 <li v-if="view.authenticatorsLabel.value" class="flex items-start gap-2.5 p-2">
-                    <FpIcon name="icon-[lucide--shield-alert]" class="mt-px text-16 text-danger" />
+                    <TwIcon name="icon-[lucide--shield-alert]" class="mt-px text-16 text-danger-ink" />
                     <span class="flex flex-col gap-0.5">
                         <span class="text-13.5 leading-snug text-fg-1">{{ view.authenticatorsLabel.value }}</span>
                         <span class="text-12.5 leading-snug text-fg-3">
@@ -62,7 +54,7 @@ const view = useResetVault(open, toRef(props, 'vault'))
                     </span>
                 </li>
                 <li v-if="view.hasCopy.value" class="flex items-start gap-2.5 p-2">
-                    <FpIcon name="icon-[simple-icons--googledrive]" class="mt-px text-16 text-fg-3" />
+                    <TwIcon name="icon-[simple-icons--googledrive]" class="mt-px text-16 text-fg-3" />
                     <span class="flex flex-col gap-0.5">
                         <span class="text-13.5 leading-snug text-fg-1">{{ t('Its synced copy in Google Drive') }}</span>
                         <span class="text-12.5 leading-snug text-fg-3">
@@ -71,16 +63,15 @@ const view = useResetVault(open, toRef(props, 'vault'))
                     </span>
                 </li>
                 <li class="flex items-start gap-2.5 p-2">
-                    <FpIcon name="icon-[lucide--fingerprint]" class="mt-px text-16 text-fg-3" />
+                    <TwIcon name="icon-[lucide--fingerprint]" class="mt-px text-16 text-fg-3" />
                     <span class="text-13.5 leading-snug text-fg-1">
                         {{ t('PIN and {hello} unlock on this device', { hello }) }}
                     </span>
                 </li>
             </ul>
-            <FpCheckbox
+            <TwCheckbox
                 v-if="view.hasBackups.value"
                 v-model="view.alsoDeleteBackups.value"
-                color="danger"
                 :label="t('Also delete {count} backup from Google Drive | Also delete {count} backups from Google Drive', view.backupCount.value)"
                 :description="t('They\'re sealed with the same lost password')" />
             <span v-else-if="view.backupsUnknown.value" class="text-12.5 leading-snug text-fg-3">
@@ -93,20 +84,20 @@ const view = useResetVault(open, toRef(props, 'vault'))
                 <span class="font-semibold text-15 text-fg-1">{{ t('Type the vault name') }}</span>
                 <span class="flex flex-wrap items-center gap-1.5 text-13 text-fg-3">
                     {{ t('To continue, type') }}
-                    <span class="rounded bg-surface-hi px-1.75 py-px font-medium font-mono text-12.5 text-fg-1">
+                    <span class="rounded bg-neutral-soft px-1.75 py-px font-medium font-mono text-12.5 text-fg-1">
                         {{ view.vaultName.value }}
                     </span>
                 </span>
             </div>
-            <FpInput
+            <TwInput
                 v-model="view.typedName.value"
                 spellcheck="false"
                 :aria-label="t('Vault name')"
                 :placeholder="t('Vault name')"
                 :valid="view.nameMatches.value"
                 @keydown.enter.prevent="view.next">
-                <template #leading><FpIcon name="icon-[lucide--vault]" /></template>
-            </FpInput>
+                <template #leading><TwIcon name="icon-[lucide--vault]" /></template>
+            </TwInput>
         </div>
 
         <div v-else class="flex flex-col gap-3.5">
@@ -114,38 +105,42 @@ const view = useResetVault(open, toRef(props, 'vault'))
                 <span class="font-semibold text-15 text-fg-1">{{ t('Last step') }}</span>
                 <span class="text-13 leading-snug text-fg-3">{{ view.lastStepSummary.value }}</span>
             </div>
-            <FpHoldButton block :disabled="view.resetting.value" @confirm="view.reset">
-                <FpIcon name="icon-[lucide--trash-2]" />
-                {{ view.resetting.value ? t('Resetting…') : t('Hold to reset vault') }}
-            </FpHoldButton>
-            <FpAlert
+            <TwHoldButton
+                block
+                icon="icon-[lucide--trash-2]"
+                :label="view.resetting.value ? t('Resetting…') : t('Hold to reset vault')"
+                :disabled="view.resetting.value"
+                @confirm="view.reset" />
+            <TwCallout
                 v-if="view.problem.value"
-                color="danger"
+                tone="danger"
+                role="alert"
+                icon="icon-[lucide--circle-alert]"
                 :title="view.problem.value.title"
                 :description="view.problem.value.description" />
             <span v-else class="text-center text-12 text-fg-3">{{ t('Release to cancel') }}</span>
         </div>
 
-        <template v-if="view.hasBack.value" #footer-start>
-            <FpButton size="lg" variant="ghost" :disabled="view.resetting.value" @click="view.back">
-                <FpIcon name="icon-[lucide--chevron-left]" class="text-16" />
-                {{ t('Back') }}
-            </FpButton>
-        </template>
-        <template #footer>
-            <FpButton
-                size="lg"
+        <template #actions>
+            <TwButton
+                v-if="view.hasBack.value"
+                icon="icon-[lucide--chevron-left]"
                 variant="ghost"
+                class="mr-auto"
+                :disabled="view.resetting.value"
+                :label="t('Back')"
+                @click="view.back" />
+            <TwButton
+                variant="outline"
                 :disabled="view.resetting.value"
                 :label="t('Cancel')"
                 @click="open = false" />
-            <FpButton
+            <TwButton
                 v-if="!view.isLastStep.value"
-                size="lg"
-                color="danger"
+                tone="danger"
                 :disabled="!view.canContinue.value"
                 :label="t('Continue')"
                 @click="view.next" />
         </template>
-    </FpModal>
+    </TwModal>
 </template>

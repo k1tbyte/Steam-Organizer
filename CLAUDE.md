@@ -5,8 +5,7 @@ Steam account manager: encrypted vault, Steam profiles, Steam Guard codes, Drive
 | Path | Holds |
 |---|---|
 | `packages/core` | `@so/core`: plain TS under every shell (no Vue, no kit, no app): vault crypto, file format, IndexedDB working copy (`pnpm arch` guards it) |
-| `packages/ui` | `@so/ui`: the Fp* kit (Vue + Reka UI + Tailwind v4), tokens and theme engine |
-| `packages/app` | `@so/app`: features, core infra, router, i18n; `mountApp(el, { platform, history })` |
+| `packages/app` | `@so/app`: features, core infra, router, i18n; `mountApp(el, { platform, history })`. Its UI is the shared kit `@tweak/ui` (theme, `Tw*` components: Vue + Reka UI + Tailwind v4) |
 | `apps/web` | PWA shell |
 | `apps/extension` | WXT shell: full app as the unlisted page `app.html`, the toolbar popup (`mountPopup` from `@so/app/popup`), the autofill content script on Steam login pages (`mountAutofill` from `@so/app/autofill`, a shadow root), the background that opens the app for them |
 | `artifacts/` | local only: `mockup/` (design source of truth), `legacy/` (old React app, reference), `shots/`, `orch/` |
@@ -30,7 +29,7 @@ Steam account manager: encrypted vault, Steam profiles, Steam Guard codes, Drive
 | `structure.md` | feature slices, imports, what to reuse from core, routes and overlays (`packages/app/src/**`) |
 | `vue.md` | view-models, templates, kit primitives, cost on phones, Vapor constraints (`*.vue`) |
 | `styling.md` | tokens, surfaces, icons, phones, motion (`*.vue`, `*.css`) |
-| `ui-kit.md`, `ui-modal.md` | `packages/ui` internals: color derivation, components, modal stack |
+| `ui-kit.md` | the kit `@tweak/ui` in this app: theme, components, dialogs, menus (`packages/app/src/**/*.vue`, `styles/`) |
 | `appearance.md` | the nine appearance knobs, `core/appearance`, background image (`core/appearance/**`, the Appearance section) |
 | `testing.md` | unit test placement and mocking |
 

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpButton, FpFootnote, FpIcon, FpPopover, tip } from '@so/ui'
+import { TwButton, TwPopover, tip } from '@tweak/ui'
 import { reactive, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import CardFootnote from '#components/CardFootnote.vue'
 
 import { MAX_ACCOUNT_SERVICES, ServiceIcon } from '#features/linked-services'
 import { useCredentials } from '../../composables/credentials/useCredentials'
@@ -41,46 +42,43 @@ function remove() {
             <span class="font-mono font-normal text-12 text-fg-3">{{ creds.count }}</span>
         </template>
         <template #actions>
-            <FpButton v-if="gate.canRelock && !touch" v-bind="tip(t('Lock this account again'))" size="xs" variant="ghost" @click="gate.relock">
-                <FpIcon name="icon-[lucide--lock-keyhole]" />
+            <TwButton v-if="gate.canRelock && !touch" v-bind="tip(t('Lock this account again'))" icon="icon-[lucide--lock-keyhole]" size="sm" variant="ghost" @click="gate.relock">
                 {{ t('Lock now') }}
-            </FpButton>
-            <FpButton v-else-if="!gate.chip && !touch" v-bind="tip(t('Protect with its own password'))" size="xs" variant="ghost" @click="emit('lock')">
-                <FpIcon name="icon-[lucide--lock-keyhole]" />
+            </TwButton>
+            <TwButton v-else-if="!gate.chip && !touch" v-bind="tip(t('Protect with its own password'))" icon="icon-[lucide--lock-keyhole]" size="sm" variant="ghost" @click="emit('lock')">
                 {{ t('Lock') }}
-            </FpButton>
+            </TwButton>
         </template>
 
         <AccountLockGate v-if="gate.locked" :gate="gate" :touch="touch" />
         <div v-else class="flex flex-col gap-3.5 px-4 pb-4 max-lg:gap-3 max-lg:px-3 max-lg:pb-3.5">
             <div class="flex items-center gap-1.5 max-lg:-mx-3 max-lg:overflow-x-auto max-lg:px-3 lg:flex-wrap">
-                <FpButton
+                <TwButton
                     v-for="service in creds.services"
                     :key="service.key"
                     round
                     class="shrink-0"
-                    :size="touch ? 'sm' : 'xs'"
+                    size="sm"
                     :variant="service.selected ? 'soft' : 'outline'"
-                    :color="service.selected ? 'accent' : 'neutral'"
+                    :tone="service.selected ? 'accent' : 'neutral'"
                     @click="creds.select(service.key)">
                     <ServiceIcon :service="service.service" />
                     {{ service.service.name }}
-                </FpButton>
+                </TwButton>
                 <!-- The tip sits on a wrapper: a disabled button takes no pointer events. -->
                 <span
                     v-if="!gate.canRelock"
                     v-bind="tip(creds.full ? t('Up to {max} services per account', { max: MAX_ACCOUNT_SERVICES }) : t('Add linked service'), { disabled: touch })"
                     class="shrink-0">
-                    <FpButton
+                    <TwButton
+                        icon="icon-[lucide--plus]"
                         square
                         round
                         variant="outline"
-                        :size="touch ? 'sm' : 'xs'"
+                        size="sm"
                         :disabled="creds.full"
                         :aria-label="t('Add linked service')"
-                        @click="creds.add">
-                        <FpIcon name="icon-[lucide--plus]" />
-                    </FpButton>
+                        @click="creds.add" />
                 </span>
             </div>
             <div class="flex flex-col gap-1.5 max-lg:gap-3">
@@ -91,20 +89,19 @@ function remove() {
                     :touch="touch"
                     @toggle-reveal="creds.toggleReveal(field.id)" />
             </div>
-            <FpFootnote
+            <CardFootnote
                 v-if="gate.canRelock"
                 dashed
                 icon="icon-[lucide--timer]"
                 class="gap-1.5! text-12!">
                 {{ t('Locks again when you leave this account or lock the vault') }}
-            </FpFootnote>
+            </CardFootnote>
             <div v-else class="flex items-center gap-1 border-stroke-1 border-t border-dashed pt-3 max-lg:gap-1.5 max-lg:pt-2.5">
                 <span class="min-w-0 flex-1 text-12 text-fg-3">{{ creds.hint }}</span>
-                <FpPopover v-if="creds.removable" v-model:open="confirming" sheet width="16rem" placement="bottom-end" :label="t('Remove service')">
-                    <FpButton :size="touch ? 'lg' : 'xs'" variant="ghost" class="hover:bg-danger-soft! hover:text-danger!">
-                        <FpIcon name="icon-[lucide--trash-2]" />
+                <TwPopover v-if="creds.removable" v-model:open="confirming" sheet align="end" :aria-label="t('Remove service')">
+                    <TwButton icon="icon-[lucide--trash-2]" :size="touch ? 'lg' : 'sm'" variant="ghost" class="hover:bg-danger-soft! hover:text-danger-ink!">
                         {{ t('Remove') }}
-                    </FpButton>
+                    </TwButton>
                     <template #content>
                         <div class="flex flex-col gap-3">
                             <div class="flex flex-col gap-1">
@@ -116,16 +113,15 @@ function remove() {
                                 </span>
                             </div>
                             <div class="flex justify-end gap-1.5">
-                                <FpButton size="sm" variant="soft" :label="t('Cancel')" @click="confirming = false" />
-                                <FpButton size="sm" color="danger" :label="t('Delete')" @click="remove" />
+                                <TwButton size="sm" variant="soft" :label="t('Cancel')" @click="confirming = false" />
+                                <TwButton size="sm" tone="danger" :label="t('Delete')" @click="remove" />
                             </div>
                         </div>
                     </template>
-                </FpPopover>
-                <FpButton :size="touch ? 'lg' : 'xs'" variant="soft" @click="creds.edit">
-                    <FpIcon name="icon-[lucide--pencil]" />
+                </TwPopover>
+                <TwButton icon="icon-[lucide--pencil]" :size="touch ? 'lg' : 'sm'" variant="soft" @click="creds.edit">
                     {{ t('Edit') }}
-                </FpButton>
+                </TwButton>
             </div>
         </div>
     </CollapsibleSection>

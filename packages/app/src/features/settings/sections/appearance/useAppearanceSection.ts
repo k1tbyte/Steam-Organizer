@@ -1,10 +1,11 @@
-import { openFilePicker, type RevealOrigin } from '@so/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import {
     LANGUAGE_NAMES,
+    openFilePicker,
     type PrefValue,
+    type RevealOrigin,
     reportError,
     useAppearancePref,
     useBackgroundImage,

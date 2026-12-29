@@ -1,6 +1,6 @@
 import type { CardFlags } from '../model'
 
-/** Mirrors `--density-unit` per `data-density` in the kit's theme.css. */
+/** Mirrors `--unit` per `data-density` in the kit's theme.css. */
 export const DENSITY_UNITS = {
     compact: 3,
     comfortable: 4,
@@ -50,10 +50,10 @@ export function cardHeightPx(
 
 export function cardHeightCss(flags: CardFlags, touch: boolean): string {
     const { px, units } = cardMetrics(flags, touch)
-    return `calc(${px}px + var(--density-unit) * ${units})`
+    return `calc(${px}px + var(--unit) * ${units})`
 }
 
 /** The top-right corner control's inset: the pin, and the reorder handle over it. */
 export function cornerInsetCss(touch: boolean): string {
-    return `calc(var(--density-unit) * ${touch ? 1.5 : 2.5})`
+    return `calc(var(--unit) * ${touch ? 1.5 : 2.5})`
 }

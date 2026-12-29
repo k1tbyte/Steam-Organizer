@@ -1,6 +1,6 @@
 import { fetchProfiles, resolveSteamId, type SteamSnapshot } from '@so/core'
-import { useTimer } from '@so/ui/useTimer'
 import { onScopeDispose, shallowRef, watch } from 'vue'
+import { useTimer } from '#core'
 
 import {
     type SteamProblem,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpIcon } from '@so/ui'
+import { TwButton } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
@@ -20,15 +20,14 @@ const title = computed(() => find(props.section)?.title ?? '')
 <template>
     <PageTopbar :title="title">
         <template #back>
-            <FpButton
+            <TwButton
+                icon="icon-[lucide--chevron-left]"
                 :as="RouterLink"
                 to="/settings"
                 square
                 round
                 variant="soft"
-                :aria-label="t('Back to Settings')">
-                <FpIcon name="icon-[lucide--chevron-left]" />
-            </FpButton>
+                :aria-label="t('Back to Settings')" />
         </template>
     </PageTopbar>
     <div class="px-4 pb-5">

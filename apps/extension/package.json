@@ -19,8 +19,8 @@
         "vue-router": "^5.4.0"
     },
     "devDependencies": {
-        "@so/ui": "workspace:*",
         "@tailwindcss/vite": "^4.3.3",
+        "@tweak/ui": "github:tweak-for-me/tweak-ui#master&path:/web/ui",
         "@wxt-dev/module-vue": "^1.0.3",
         "tailwindcss": "^4.3.3",
         "typescript": "~6.0.3",

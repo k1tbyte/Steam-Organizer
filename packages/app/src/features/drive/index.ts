@@ -1,3 +1,4 @@
+export { default as DriveProblemView } from './components/DriveProblemView.vue'
 export { useDrive } from './composables/useDrive'
 export {
     type DriveProblem,

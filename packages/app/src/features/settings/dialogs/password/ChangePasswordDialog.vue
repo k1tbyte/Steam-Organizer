@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpAlert, FpButton, FpIconTile, FpModal } from '@so/ui'
+import { TwButton, TwCallout, TwIconTile, TwModal } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import PasswordFields from '#components/PasswordFields.vue'
@@ -14,7 +14,7 @@ const view = useChangePassword(open)
 </script>
 
 <template>
-    <FpModal v-model:open="open" :title="t('Change master password')" width="min(92vw, 30rem)">
+    <TwModal v-model:open="open" :title="t('Change master password')" class="max-w-120!">
         <form
             v-if="!view.done.value"
             id="change-master-password"
@@ -24,37 +24,37 @@ const view = useChangePassword(open)
                 :fields="view.fields"
                 :next-label="t('New password')"
                 :repeat-label="t('Repeat new password')" />
-            <FpAlert
+            <TwCallout
                 v-if="view.synced.value"
+                icon="icon-[lucide--info]"
                 :description="t('Accounts aren\'t re-encrypted, so this takes a moment. PIN and {hello} keep working. Other devices ask for the new password on their next unlock.', { hello })" />
-            <FpAlert
+            <TwCallout
                 v-else
+                icon="icon-[lucide--info]"
                 :description="t('Accounts aren\'t re-encrypted, so this takes a moment. PIN and {hello} keep working.', { hello })" />
         </form>
         <div v-else class="flex flex-col items-center gap-2.5 px-3 pt-4 text-center">
-            <FpIconTile name="icon-[lucide--circle-check]" size="lg" color="success" />
+            <TwIconTile icon="icon-[lucide--circle-check]" size="lg" tone="success" />
             <span class="font-semibold text-16 text-fg-1">{{ t('Master password changed') }}</span>
             <span v-if="view.synced.value" class="text-13 leading-snug text-fg-3">
                 {{ t('Synced to Google Drive. Other devices will ask for the new password next time.') }}
             </span>
         </div>
-        <template #footer>
-            <FpButton v-if="view.done.value" size="lg" color="accent" :label="t('Done')" @click="open = false" />
+        <template #actions>
+            <TwButton v-if="view.done.value" tone="accent" :label="t('Done')" @click="open = false" />
             <template v-else>
-                <FpButton
-                    size="lg"
-                    variant="ghost"
+                <TwButton
+                    variant="outline"
                     :label="t('Cancel')"
                     @click="open = false" />
-                <FpButton
-                    size="lg"
+                <TwButton
                     type="submit"
                     form="change-master-password"
-                    color="accent"
+                    tone="accent"
                     :disabled="!view.fields.complete.value"
                     :loading="view.saving.value"
                     :label="t('Change password')" />
             </template>
         </template>
-    </FpModal>
+    </TwModal>
 </template>

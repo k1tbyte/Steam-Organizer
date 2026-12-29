@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpFormField, FpIcon, FpInput, tip } from '@so/ui'
+import { TwButton, TwFormField, TwIcon, TwInput, tip } from '@tweak/ui'
 import { onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -14,32 +14,29 @@ onMounted(() => input.value?.focus())
 
 <template>
     <form
-        class="flex shrink-0 flex-col gap-2 border-t border-stroke-1 bg-canvas-elev p-2.5"
+        class="flex shrink-0 flex-col gap-2 border-t border-stroke-1 bg-bar p-2.5"
         @submit.prevent="$emit('submit')"
         @keydown.esc.stop="$emit('cancel')">
         <div class="flex items-center gap-2 pl-0.5">
-            <FpIcon name="icon-[lucide--lock]" class="text-14 text-fg-3" />
+            <TwIcon name="icon-[lucide--lock]" class="text-14 text-fg-3" />
             <span class="min-w-0 flex-1 truncate font-semibold text-13 text-fg-1">
                 {{ t('{name} is locked', { name }) }}
             </span>
-            <FpButton v-bind="tip(t('Cancel'))" square size="xs" variant="ghost" :aria-label="t('Cancel')" @click="$emit('cancel')">
-                <FpIcon name="icon-[lucide--x]" />
-            </FpButton>
+            <TwButton v-bind="tip(t('Cancel'))" icon="icon-[lucide--x]" square size="sm" variant="ghost" :aria-label="t('Cancel')" @click="$emit('cancel')" />
         </div>
-        <FpFormField :error="message">
-            <FpInput
+        <TwFormField :error="message">
+            <TwInput
                 ref="input"
                 v-model="password"
                 type="password"
-                no-reveal
                 size="sm"
                 :aria-label="t('Account password')"
                 :placeholder="t('Account password')">
-                <template #leading><FpIcon name="icon-[lucide--key-round]" /></template>
+                <template #leading><TwIcon name="icon-[lucide--key-round]" /></template>
                 <template #trailing>
-                    <FpButton type="submit" size="xs" color="accent" class="-mr-1.5">{{ t('Unlock') }}</FpButton>
+                    <TwButton type="submit" size="sm" tone="accent" class="touch-row -mr-3.25 h-field-sm! rounded-l-none">{{ t('Unlock') }}</TwButton>
                 </template>
-            </FpInput>
-        </FpFormField>
+            </TwInput>
+        </TwFormField>
     </form>
 </template>

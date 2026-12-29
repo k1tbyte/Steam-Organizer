@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpIcon } from '@so/ui'
+import { TwIcon } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { useHelloLabel } from '../../composables/useHelloLabel'
@@ -11,7 +11,7 @@ const { t } = useI18n()
 const hello = useHelloLabel()
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 const KEY =
-    'surface grid size-19 place-items-center rounded-full text-26 font-medium text-fg-1 transition-colors duration-press active:bg-surface-hi'
+    'tw-panel grid size-19 place-items-center rounded-full text-26 font-medium text-fg-1 transition-colors duration-press active:bg-neutral-soft'
 </script>
 
 <template>
@@ -31,7 +31,7 @@ const KEY =
             :class="waiting && 'bg-accent-soft'"
             :aria-label="t('Unlock with {hello}', { hello })"
             @click="$emit('bio')">
-            <FpIcon name="icon-[lucide--fingerprint]" />
+            <TwIcon name="icon-[lucide--fingerprint]" />
         </button>
         <span v-else />
         <button type="button" :class="KEY" @click="$emit('digit', '0')">0</button>
@@ -40,7 +40,7 @@ const KEY =
             class="grid size-19 place-items-center rounded-full text-22 text-fg-2"
             :aria-label="t('Delete')"
             @click="$emit('delete')">
-            <FpIcon name="icon-[lucide--delete]" />
+            <TwIcon name="icon-[lucide--delete]" />
         </button>
     </div>
 </template>

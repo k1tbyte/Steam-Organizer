@@ -1,5 +1,5 @@
 import { STEAM_CURRENCIES, type SteamCurrency } from '@so/core'
-import type { ToggleOption } from '@so/ui'
+import type { Option } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -38,7 +38,7 @@ export function useSteamSection() {
         })),
     )
 
-    const currencies = computed<ToggleOption<SteamCurrency>[]>(() => {
+    const currencies = computed<Option<SteamCurrency>[]>(() => {
         const names = new Intl.DisplayNames(locale.value, { type: 'currency' })
         return (Object.keys(STEAM_CURRENCIES) as SteamCurrency[]).map(
             (code) => ({ value: code, label: `${code} · ${names.of(code)}` }),

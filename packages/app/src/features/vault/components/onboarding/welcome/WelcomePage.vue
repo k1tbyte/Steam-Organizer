@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpIcon } from '@so/ui'
+import { TwIcon } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { useWelcome } from '../../../composables/onboarding/useWelcome'
@@ -27,7 +27,7 @@ const { options, intro, assurance, webOnlyNotice, back, choose, getExtension } =
         </div>
         <template #footer>
             <p class="flex items-center justify-center gap-2 text-12.5 text-fg-3 lg:justify-start">
-                <FpIcon name="icon-[lucide--lock]" class="text-13" aria-hidden="true" />
+                <TwIcon name="icon-[lucide--lock]" class="text-13" aria-hidden="true" />
                 {{ assurance }}
             </p>
         </template>

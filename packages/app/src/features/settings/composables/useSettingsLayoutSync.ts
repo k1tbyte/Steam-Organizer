@@ -1,6 +1,6 @@
-import { useDesktopLayout } from '@so/ui'
 import { watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useDesktopLayout } from '#core'
 
 import type { SectionKey } from '../model'
 import { useSettingsOverlay } from './useSettingsOverlay'

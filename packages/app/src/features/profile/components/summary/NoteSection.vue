@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpTextarea } from '@so/ui'
+import { TwButton, TwTextarea } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import type { Account } from '#features/accounts'
@@ -18,11 +18,11 @@ const { note, count, status, faded, save, retry } = useProfileNote(() => props.a
     <CollapsibleSection section="note" :title="t('Note')" icon="icon-[lucide--sticky-note]">
         <template #actions>
             <span class="flex items-center gap-3 text-12">
-                <span v-if="status === 'failed'" class="text-danger">
+                <span v-if="status === 'failed'" class="text-danger-ink">
                     {{ t('Not saved') }} ·
-                    <FpButton variant="link" color="danger" class="text-12! hover:text-danger! hover:underline" @click="retry">
+                    <TwButton variant="link" tone="danger" class="text-12! hover:text-danger-ink! hover:underline" @click="retry">
                         {{ t('Retry') }}
-                    </FpButton>
+                    </TwButton>
                 </span>
                 <span v-else-if="status === 'saving'" class="text-fg-3">{{ t('Saving…') }}</span>
                 <span v-else-if="status === 'saved'" class="text-fg-3 transition-opacity duration-slow" :class="faded && 'opacity-0'">
@@ -32,7 +32,7 @@ const { note, count, status, faded, save, retry } = useProfileNote(() => props.a
             </span>
         </template>
         <div class="px-3 pb-3 lg:px-4 lg:pb-4">
-            <FpTextarea
+            <TwTextarea
                 v-model="note"
                 :rows="3"
                 :maxlength="NOTE_MAX_LENGTH"

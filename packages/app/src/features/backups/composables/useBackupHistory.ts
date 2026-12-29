@@ -1,5 +1,5 @@
 import { type Backup, saveBackup } from '@so/core'
-import { type AsyncStatus, useToast } from '@so/ui'
+import { type AsyncStatus, useToast } from '@tweak/ui'
 import { computed, reactive, ref, toRaw, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -83,7 +83,7 @@ export function useBackupHistory() {
 
     function fail(title: string, error: unknown) {
         toast.add({
-            color: 'danger',
+            tone: 'danger',
             title,
             description: problemOf(error).description,
         })

@@ -1,8 +1,8 @@
-import { useTimer } from '@so/ui/useTimer'
-import { useToast } from '@so/ui/useToast'
+import { useToast } from '@tweak/ui/toast'
 import { useEventListener } from '@vueuse/core'
 import { onScopeDispose, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useTimer } from '#core'
 
 import { useDrive } from '#features/drive'
 import { useVaultSession } from '#features/vault'
@@ -43,7 +43,7 @@ export function useAutoSync() {
     const stopNotices = engine.onNotice((notice) => {
         if (notice.kind === 'gone')
             toast.add({
-                color: 'warning',
+                tone: 'warning',
                 title: t('{name} is no longer in Google Drive', {
                     name: notice.vaultName,
                 }),
@@ -53,7 +53,7 @@ export function useAutoSync() {
             })
         else
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: t('Drive sync failed'),
                 description: t('Changes are saved on this device.'),
                 action: {

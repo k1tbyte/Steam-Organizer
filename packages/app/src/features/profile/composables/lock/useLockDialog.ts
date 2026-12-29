@@ -1,5 +1,5 @@
 import type { LockScope } from '@so/core'
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, ref, type UnwrapNestedRefs, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -62,7 +62,7 @@ export function useLockDialog(accountId: () => string) {
                 } catch (error) {
                     reportError(error, 'account-lock')
                     toast.add({
-                        color: 'danger',
+                        tone: 'danger',
                         title: t("Couldn't lock the account"),
                     })
                     return false

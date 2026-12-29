@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpAsyncView, FpButton, FpEmpty, FpIcon, FpInput, useDesktopLayout } from '@so/ui'
+import { TwAsyncView, TwButton, TwEmpty, TwIcon, TwInput } from '@tweak/ui'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useDesktopLayout } from '#core'
 
 import type { Account } from '#features/accounts'
 import { useGamesTable } from '../../composables/library/useGamesTable'
@@ -31,47 +32,43 @@ const table = reactive(
     <div class="flex flex-col gap-u-3">
         <div v-if="status === 'ready'" class="flex flex-wrap items-center gap-2">
             <div class="max-lg:w-full lg:w-70">
-                <FpInput v-model="table.query" :size="desktop ? 'sm' : 'md'" :placeholder="t('Search games')">
-                    <template #leading><FpIcon name="icon-[lucide--search]" /></template>
-                </FpInput>
+                <TwInput v-model="table.query" :size="desktop ? 'sm' : 'md'" :placeholder="t('Search games')">
+                    <template #leading><TwIcon name="icon-[lucide--search]" /></template>
+                </TwInput>
             </div>
             <div class="flex min-w-0 flex-1 items-center gap-1.5">
-                <FpButton
+                <TwButton
                     v-for="chip in table.filters"
                     :key="chip.value"
                     round
-                    :size="desktop ? 'xs' : 'md'"
+                    :size="desktop ? 'sm' : 'md'"
                     :variant="chip.on ? 'soft' : 'outline'"
-                    :color="chip.on ? 'accent' : 'neutral'"
+                    :tone="chip.on ? 'accent' : 'neutral'"
                     class="shrink-0"
                     @click="table.filter = chip.value">
                     {{ chip.label }}
-                </FpButton>
+                </TwButton>
                 <span class="flex-1" />
                 <span v-if="desktop" class="text-12.5 text-fg-3 tabular-nums">{{ table.totals }}</span>
                 <template v-else>
-                    <FpButton
+                    <TwButton
+                        :icon="table.sortIcon"
                         square
                         variant="ghost"
-                        size="md"
                         class="shrink-0 text-fg-2!"
                         :aria-label="t('Reverse order')"
-                        @click="table.reverse">
-                        <FpIcon :name="table.sortIcon" />
-                    </FpButton>
-                    <FpButton variant="ghost" size="md" class="-ml-1.5 shrink-0 text-fg-2!" @click="table.cycleSort">
+                        @click="table.reverse" />
+                    <TwButton variant="ghost" class="-ml-1.5 shrink-0 text-fg-2!" @click="table.cycleSort">
                         {{ table.sortLabel }}
-                    </FpButton>
+                    </TwButton>
                 </template>
             </div>
         </div>
-        <FpAsyncView :status="status">
+        <TwAsyncView :status="status">
             <GamesTable :table="table" :desktop="desktop" />
             <template #empty>
-                <FpEmpty :title="table.empty.title" :description="table.empty.description">
-                    <template #leading><FpIcon name="icon-[lucide--gamepad-2]" /></template>
-                </FpEmpty>
+                <TwEmpty icon="icon-[lucide--gamepad-2]" :title="table.empty.title" :description="table.empty.description" />
             </template>
-        </FpAsyncView>
+        </TwAsyncView>
     </div>
 </template>

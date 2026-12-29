@@ -1,5 +1,5 @@
 import { UnsupportedVaultError } from '@so/core'
-import { openFilePicker, useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import {
     computed,
     ref,
@@ -10,7 +10,7 @@ import {
 } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { reportError } from '#core'
+import { openFilePicker, reportError } from '#core'
 
 import {
     type ImportResult,
@@ -53,7 +53,7 @@ export function useImportVault() {
     })
 
     const refuse = (title: string, description?: string) =>
-        toast.add({ color: 'danger', title, description })
+        toast.add({ tone: 'danger', title, description })
     const unreadable = () =>
         refuse(
             t("This file can't be opened"),
@@ -146,7 +146,7 @@ export function useImportVault() {
                 : []),
         ].join(' · ')
         toast.add({
-            color: 'success',
+            tone: 'success',
             title,
             description: result.locked ? lockedNote(result.locked) : undefined,
         })
@@ -170,7 +170,7 @@ export function useImportVault() {
             close()
             if (typeof result === 'number')
                 toast.add({
-                    color: 'success',
+                    tone: 'success',
                     title: t('Vault imported'),
                     description: t(
                         '{count} account | {count} accounts',

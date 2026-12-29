@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpAlert, FpButton, useDesktopLayout } from '@so/ui'
+import { TwButton, TwCallout } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useDesktopLayout } from '#core'
 
 import { useDriveAccount } from '../composables/useDriveAccount'
 import { useSyncStatus } from '../composables/useSyncStatus'
@@ -15,9 +16,10 @@ const cause = computed(() => status.value?.cause)
 </script>
 
 <template>
-    <FpAlert
+    <TwCallout
         v-if="cause === 'expired'"
-        color="danger"
+        tone="danger"
+        role="alert"
         icon="icon-[lucide--cloud-alert]"
         :title="t(`Couldn't reach Google Drive`)"
         :description="
@@ -25,39 +27,29 @@ const cause = computed(() => status.value?.cause)
                 ? t('Sign-in expired. Changes stay on this device until you sign in again.')
                 : t('Sign-in expired. Changes stay on this device.')
         ">
-        <template v-if="desktop" #trailing>
-            <FpButton
-                color="danger"
+        <template #actions>
+            <TwButton
+                tone="danger"
                 size="sm"
                 :label="t('Sign in again')"
                 :loading="connecting"
                 @click="connect" />
         </template>
-        <template v-else #actions>
-            <FpButton
-                block
-                color="danger"
-                size="xl"
-                :label="t('Sign in again')"
-                :loading="connecting"
-                @click="connect" />
-        </template>
-    </FpAlert>
-    <FpAlert
+    </TwCallout>
+    <TwCallout
         v-else-if="cause === 'failed'"
-        color="danger"
+        tone="danger"
+        role="alert"
         icon="icon-[lucide--cloud-alert]"
         :title="t('Drive sync failed')"
         :description="t('Changes are saved on this device.')">
-        <template v-if="desktop" #trailing>
-            <FpButton color="danger" size="sm" :label="t('Retry')" @click="retrySync" />
+        <template #actions>
+            <TwButton tone="danger" size="sm" :label="t('Retry')" @click="retrySync" />
         </template>
-        <template v-else #actions>
-            <FpButton block color="danger" size="xl" :label="t('Retry')" @click="retrySync" />
-        </template>
-    </FpAlert>
-    <FpAlert
+    </TwCallout>
+    <TwCallout
         v-else-if="state === 'offline'"
+        role="status"
         icon="icon-[lucide--wifi-off]"
         :title="t(`You're offline`)"
         :description="

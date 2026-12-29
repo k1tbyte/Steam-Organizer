@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpCard, FpCollapsible, FpIcon } from '@so/ui'
+import { TwCard, TwCollapsible, TwIcon } from '@tweak/ui'
 
 import { useProfileSection } from '../../composables/useProfileSection'
 import type { ProfileSection } from '../../model'
@@ -10,10 +10,10 @@ const { open, toggle } = useProfileSection(() => props.section)
 </script>
 
 <template>
-    <FpCard flush>
+    <TwCard flush>
         <!-- The title button stretches over the row; only buttons rise above it, so text and chevron toggle too. -->
         <div class="relative flex h-12.5 items-center gap-2.5 pr-3 pl-4 max-lg:h-13 max-lg:pr-3.5">
-            <FpIcon :name="icon" class="text-16 text-fg-3" />
+            <TwIcon :name="icon" class="text-16 text-fg-3" />
             <button
                 type="button"
                 :aria-expanded="open"
@@ -26,13 +26,13 @@ const { open, toggle } = useProfileSection(() => props.section)
             <div class="pointer-events-none relative z-1 [&_button]:pointer-events-auto">
                 <slot name="actions" />
             </div>
-            <FpIcon
+            <TwIcon
                 name="icon-[lucide--chevron-down]"
                 class="pointer-events-none text-16 text-fg-3 transition-transform duration-fast"
                 :class="!open && '-rotate-90'" />
         </div>
-        <FpCollapsible :open="open">
+        <TwCollapsible :open>
             <slot />
-        </FpCollapsible>
-    </FpCard>
+        </TwCollapsible>
+    </TwCard>
 </template>

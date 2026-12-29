@@ -1,7 +1,7 @@
 import type { VaultFile } from '@so/core'
-import { useTimer } from '@so/ui/useTimer'
 import { type ComputedRef, computed, type Ref, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useTimer } from '#core'
 
 import type { Credential, UnlockMethod, UnlockResult } from '../model'
 import {

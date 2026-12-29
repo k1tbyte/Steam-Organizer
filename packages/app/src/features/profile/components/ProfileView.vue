@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpButton, FpCard, FpIcon, FpTabs, useDesktopLayout } from '@so/ui'
+import { TwButton, TwCard, TwTabs } from '@tweak/ui'
 import { reactive, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useDesktopLayout } from '#core'
 
 import { type Account, AccountTagPicker, RemoveAccountsDialog, useRemoveAccounts } from '#features/accounts'
 import { useAuthenticator } from '../composables/guard/useAuthenticator'
@@ -127,16 +128,14 @@ const alias = reactive(
             @edit-tags="editTags"
             @import-ma-file="authenticator.pick" />
 
-        <FpCard v-if="gate.hidesProfile">
+        <TwCard v-if="gate.hidesProfile">
             <AccountLockGate standalone :gate="gate" :touch="!desktop" />
-        </FpCard>
-        <FpTabs
+        </TwCard>
+        <TwTabs
             v-else
             v-model="tabs.active"
             :items="tabs.items"
-            :variant="desktop ? 'underline' : 'pills'"
-            divider
-            :class="desktop ? 'gap-u-4' : 'mt-1'">
+            :aria-label="t('Profile sections')">
             <template #summary>
                 <ProfileSummary
                     :account="account"
@@ -158,17 +157,17 @@ const alias = reactive(
                     :revocation-code="details.revocationCode"
                     @remove-authenticator="authenticator.removeOpen = true" />
             </template>
-        </FpTabs>
+        </TwTabs>
 
-        <FpButton
+        <TwButton
             v-if="!desktop && gate.canRelock"
+            icon="icon-[lucide--lock-keyhole]"
             variant="outline"
-            size="xl"
+            size="lg"
             block
             @click="gate.relock">
-            <FpIcon name="icon-[lucide--lock-keyhole]" />
             {{ t('Lock now') }}
-        </FpButton>
+        </TwButton>
     </div>
 
     <LockAccountDialog :account="account" :dialog="lockDialog" />

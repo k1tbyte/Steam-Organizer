@@ -1,6 +1,7 @@
-import { type AsyncStatus, useDesktopLayout } from '@so/ui'
+import type { AsyncStatus } from '@tweak/ui'
 import { storeToRefs } from 'pinia'
 import { computed, watch } from 'vue'
+import { useDesktopLayout } from '#core'
 
 import {
     filterAccounts,

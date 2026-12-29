@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, type Ref, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -37,7 +37,7 @@ export function useRemoveVault(vault: Ref<Target | undefined>) {
             await session.remove(asked.id)
             open.value = false
             toast.add({
-                color: 'success',
+                tone: 'success',
                 title: t('{name} removed from this device', {
                     name: asked.name,
                 }),

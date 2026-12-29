@@ -13,7 +13,7 @@ const DOTS: Record<SyncState, string> = {
     synced: 'bg-success',
     syncing: 'bg-accent',
     error: 'bg-danger',
-    offline: 'bg-fg-faint',
+    offline: 'bg-fg-4',
 }
 </script>
 

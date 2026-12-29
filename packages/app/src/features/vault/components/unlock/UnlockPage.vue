@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-    FpAsyncView,
-    FpConfirmModal,
-    FpEmpty,
-    FpIcon,
-    FpLogo,
-    FpToggleGroup,
-    useDesktopLayout,
-} from '@so/ui'
+import { TwAsyncView, TwConfirm, TwEmpty, TwSegmented } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import AppLogo from '#components/AppLogo.vue'
+import { useDesktopLayout } from '#core'
 
 import { useUnlock } from '../../composables/useUnlock'
 import BrandFrame from '../BrandFrame.vue'
@@ -48,7 +42,7 @@ const {
 
 <template>
     <BrandFrame>
-        <FpAsyncView :status class="min-h-0 flex-1 justify-center">
+        <TwAsyncView :status class="min-h-0 flex-1 justify-center">
             <div
                 :class="
                     desktop
@@ -56,8 +50,8 @@ const {
                         : 'flex min-h-0 flex-1 flex-col'
                 ">
                 <div v-if="desktop" class="flex flex-col items-center gap-3.5 pb-1.5 text-center">
-                    <span class="surface grid size-16 place-items-center rounded">
-                        <FpLogo class="size-8.5" />
+                    <span class="tw-panel grid size-16 place-items-center rounded">
+                        <AppLogo class="size-8.5" />
                     </span>
                     <h2 class="font-title text-26 text-fg-1 leading-[1.15]">{{ t('Welcome back') }}</h2>
                 </div>
@@ -73,19 +67,12 @@ const {
                         @remove="removeFromDevice" />
                 </div>
 
-                <FpToggleGroup
+                <TwSegmented
                     v-if="desktop && methods.length > 1"
                     v-model="method"
-                    block
                     size="lg"
-                    :items="methods">
-                    <template #default="{ option }">
-                        <span class="flex items-center gap-1.5 whitespace-nowrap">
-                            <FpIcon :name="option.icon ?? ''" class="text-15" aria-hidden="true" />
-                            {{ option.label }}
-                        </span>
-                    </template>
-                </FpToggleGroup>
+                    :items="methods"
+                    class="w-full" />
 
                 <UnlockHello
                     v-if="view === 'bio'"
@@ -122,21 +109,19 @@ const {
             </div>
 
             <template #empty>
-                <FpEmpty
+                <TwEmpty
+                    icon="icon-[lucide--vault]"
                     :title="t('No vault on this device')"
-                    :description="t('Create or restore a vault to get started.')">
-                    <template #leading><FpIcon name="icon-[lucide--vault]" /></template>
-                </FpEmpty>
+                    :description="t('Create or restore a vault to get started.')" />
             </template>
-        </FpAsyncView>
+        </TwAsyncView>
         <ResetVaultDialog v-model:open="resetOpen" :vault />
-        <FpConfirmModal
+        <TwConfirm
             v-model:open="removal.open"
             :title="removal.title"
             :description="t('Its accounts are deleted from this browser. Backups in Google Drive and exported files stay, and can bring it back.')"
             :confirm-label="t('Remove')"
-            :cancel-label="t('Cancel')"
-            confirm-color="danger"
+            tone="danger"
             :error="removal.error"
             :pending="removal.pending"
             @confirm="removal.confirm" />

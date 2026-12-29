@@ -1,4 +1,4 @@
-import type { ToggleOption } from '@so/ui'
+import type { Option } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -8,7 +8,7 @@ import type { LockAfter } from '#features/vault'
 export function useLockAfterOptions() {
     const { t } = useI18n()
 
-    const items = computed<ToggleOption<LockAfter>[]>(() => [
+    const items = computed<Option<LockAfter>[]>(() => [
         { value: 'now', label: t('Immediately') },
         { value: '1m', label: t('1 minute') },
         { value: '5m', label: t('5 minutes') },

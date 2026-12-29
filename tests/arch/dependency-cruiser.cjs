@@ -1,7 +1,6 @@
 // The UI kit and the framework packages: pulling any of them in makes a module Vue-bound.
 const FRAMEWORK_MODULES = [
-    '(^|/)node_modules/(vue|vue-router|pinia|vue-i18n|reka-ui|@vue|@pinia|@vueuse)(/|$)',
-    '^packages/ui/',
+    '(^|/)node_modules/(vue|vue-router|pinia|vue-i18n|reka-ui|@tweak|@vue|@pinia|@vueuse)(/|$)',
     '\\.vue$',
 ]
 
@@ -79,14 +78,6 @@ module.exports = {
             severity: 'error',
             from: { path: '^packages/core/' },
             to: { path: [...FRAMEWORK_MODULES, '^(packages/app|apps)/'] },
-        },
-        {
-            name: 'ui-package-app-independent',
-            comment:
-                'packages/ui is the kit: it never depends on the app or a shell',
-            severity: 'error',
-            from: { path: '^packages/ui/' },
-            to: { path: '^(packages/app|apps)/' },
         },
         {
             name: 'app-not-into-shells',

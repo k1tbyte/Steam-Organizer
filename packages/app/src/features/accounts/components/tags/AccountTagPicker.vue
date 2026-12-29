@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpIcon, FpOptionRow, FpPopover } from '@so/ui'
+import { TwIcon, TwPopover } from '@tweak/ui'
 import { reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import OptionRow from '#components/OptionRow.vue'
 
 import { useTagPicker } from '../../composables/tags/useTagPicker'
 import type { Account } from '../../model'
@@ -22,23 +23,22 @@ watch(open, (shown) => {
 </script>
 
 <template>
-    <FpPopover
+    <TwPopover
         v-model:open="open"
         :anchor="anchor"
         sheet
-        :padded="false"
-        width="17rem"
-        max-height="24rem"
-        placement="bottom-start"
-        :label="t('Edit tags')">
+        flush
+        align="start"
+        :aria-label="t('Edit tags')"
+        class="w-68! max-h-96">
         <template #content>
             <TagSearchPanel :search="picker.search" @submit="picker.submit" @create="picker.create">
-                <FpOptionRow v-for="row in picker.rows" :key="row.id" :aria-pressed="row.on" @click="picker.toggle(row.id)">
+                <OptionRow v-for="row in picker.rows" :key="row.id" :aria-pressed="row.on" @click="picker.toggle(row.id)">
                     <span class="tag-dot size-2 rounded-full" :style="{ '--hue': row.hue }" />
                     <span class="min-w-0 flex-1 truncate">{{ row.label }}</span>
-                    <FpIcon v-if="row.on" name="icon-[lucide--check]" class="text-14 text-accent-ink" />
-                </FpOptionRow>
+                    <TwIcon v-if="row.on" name="icon-[lucide--check]" class="text-14 text-accent-ink" />
+                </OptionRow>
             </TagSearchPanel>
         </template>
-    </FpPopover>
+    </TwPopover>
 </template>

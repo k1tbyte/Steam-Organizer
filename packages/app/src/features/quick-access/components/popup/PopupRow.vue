@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, tip } from '@so/ui'
+import { TwButton, tip } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import type { Account } from '#features/accounts'
@@ -41,15 +41,9 @@ const { t } = useI18n()
             :locked="concealed"
             @unlock="$emit('unlock')" />
         <div v-if="selected" class="flex shrink-0 gap-px">
-            <FpButton v-bind="tip(t('Copy login'), { label: true })" square size="xs" variant="ghost" @click.stop="$emit('copyLogin')">
-                <FpIcon :name="copiedLogin ? 'icon-[lucide--check]' : 'icon-[lucide--user-round]'" />
-            </FpButton>
-            <FpButton v-bind="tip(t('Copy password'), { label: true })" square size="xs" variant="ghost" @click.stop="$emit('copyPassword')">
-                <FpIcon :name="copiedPassword ? 'icon-[lucide--check]' : 'icon-[lucide--key-round]'" />
-            </FpButton>
-            <FpButton v-bind="tip(t('Open in app'), { label: true })" square size="xs" variant="ghost" @click.stop="$emit('openApp')">
-                <FpIcon name="icon-[lucide--arrow-up-right]" />
-            </FpButton>
+            <TwButton v-bind="tip(t('Copy login'), { label: true })" :icon="copiedLogin ? 'icon-[lucide--check]' : 'icon-[lucide--user-round]'" square size="sm" variant="ghost" @click.stop="$emit('copyLogin')" />
+            <TwButton v-bind="tip(t('Copy password'), { label: true })" :icon="copiedPassword ? 'icon-[lucide--check]' : 'icon-[lucide--key-round]'" square size="sm" variant="ghost" @click.stop="$emit('copyPassword')" />
+            <TwButton v-bind="tip(t('Open in app'), { label: true })" icon="icon-[lucide--arrow-up-right]" square size="sm" variant="ghost" @click.stop="$emit('openApp')" />
         </div>
     </PickerRow>
 </template>

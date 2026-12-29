@@ -1,4 +1,4 @@
-import type { SemanticColor } from '@so/ui'
+import type { Tone } from '@tweak/ui'
 import { computed } from 'vue'
 
 import { usePlatform } from '#core'
@@ -7,7 +7,7 @@ import { useAutoLock, useVaultSession } from '#features/vault'
 
 const VIEW = { unlocked: 'accounts', locked: 'locked', new: 'setup' } as const
 
-const DOT: Record<SyncState, SemanticColor> = {
+const DOT: Record<SyncState, Tone> = {
     synced: 'success',
     syncing: 'accent',
     error: 'danger',

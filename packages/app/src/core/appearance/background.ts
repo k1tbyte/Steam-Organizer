@@ -128,8 +128,10 @@ const jpeg = (canvas: HTMLCanvasElement) =>
         canvas.toBlob(resolve, 'image/jpeg', 0.85),
     )
 
+export const dimValue = (dim: number) => String(dim / 100)
+
 function applyDim(dim: number) {
-    document.documentElement.style.setProperty('--stage-dim', `${dim}%`)
+    document.documentElement.style.setProperty('--dim', dimValue(dim))
 }
 
 // A function, so the else branch keeps the full context type.
@@ -137,7 +139,7 @@ function hasCanvasFilter(context: CanvasRenderingContext2D): boolean {
     return 'filter' in context
 }
 
-/** Paints the blurred source into `--stage-image`, resolving once it or a newer render is there; the kit's `data-bg="image"` stage reads it. */
+/** Paints the blurred source into `--stage-image`, resolving once it or a newer render is there; the `data-stage="image"` stage reads it. */
 function renderBackground(blur: number): Promise<void> {
     latest = paint(blur)
     return latest

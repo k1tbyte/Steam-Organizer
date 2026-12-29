@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { tip } from '@so/ui'
+import { tip } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 import { useBanLabels } from '../../composables/useBanLabels'
 import { BAN_KINDS, type BanKind } from '../../model'
@@ -21,7 +21,7 @@ const labels = useBanLabels()
                     : t('{ban}: clean', { ban: labels[kind] })
             )"
             class="letter grid h-4 cursor-default place-items-center font-mono font-semibold text-10"
-            :class="bans.includes(kind) ? 'bg-danger-soft text-danger' : 'bg-surface-hi text-fg-faint'">
+            :class="bans.includes(kind) ? 'bg-danger-soft text-danger-ink' : 'bg-neutral-soft text-fg-4'">
             {{ kind.charAt(0).toUpperCase() }}
         </li>
     </ul>
@@ -29,6 +29,6 @@ const labels = useBanLabels()
 
 <style scoped>
 .letter {
-    border-radius: calc(var(--radius-base) * 0.22);
+    border-radius: calc(var(--radius) * 0.22);
 }
 </style>

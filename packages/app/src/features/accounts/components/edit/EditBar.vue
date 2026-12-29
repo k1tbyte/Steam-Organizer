@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpBadge, FpButton, FpDropdownMenu, FpIcon, tip } from '@so/ui'
+import { TwBadge, TwButton, TwIcon, TwMenu, tip } from '@tweak/ui'
 import { reactive, shallowRef, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -41,25 +41,24 @@ const bar = useEditBar({
             <BanFilterChips />
             <TagFilterMenu />
             <span class="mx-0.5 h-5 w-px shrink-0 bg-stroke-1 lg:mx-1.5 lg:h-4.5" />
-            <FpIcon name="icon-[lucide--grip-vertical]" class="shrink-0 text-fg-3" />
+            <TwIcon name="icon-[lucide--grip-vertical]" class="shrink-0 text-fg-3" />
             <span class="whitespace-nowrap text-12.5 text-fg-2 lg:min-w-0 lg:truncate">{{ bar.label.value }}</span>
         </div>
         <!-- Phones scroll the status out of view: the count rides on Clear. -->
-        <FpButton v-if="bar.picking.value" size="sm" variant="ghost" @click="bar.clear()">
+        <TwButton v-if="bar.picking.value" size="sm" variant="ghost" @click="bar.clear()">
             {{ t('Clear') }}
-            <FpBadge color="accent" :label="bar.count.value" class="lg:hidden" />
-        </FpButton>
-        <FpDropdownMenu :items="bar.menu.value" placement="bottom-end">
-            <FpButton
+            <TwBadge tone="accent" :label="bar.count.value" class="lg:hidden" />
+        </TwButton>
+        <TwMenu :items="bar.menu.value" align="end">
+            <TwButton
                 v-bind="tip(t('Selection actions'), { label: true })"
+                icon="icon-[lucide--ellipsis]"
                 square
                 size="sm"
                 variant="ghost"
-                class="shrink-0 text-fg-3!">
-                <FpIcon name="icon-[lucide--ellipsis]" />
-            </FpButton>
-        </FpDropdownMenu>
-        <FpButton size="sm" color="accent" @click="bar.close()">{{ t('Done') }}</FpButton>
+                class="shrink-0 text-fg-3!" />
+        </TwMenu>
+        <TwButton size="sm" tone="accent" @click="bar.close()">{{ t('Done') }}</TwButton>
         <RemoveAccountsDialog :removal="removal" />
         <BatchTagPicker v-model:open="tagsOpen" :ids="tagging" :anchor="root ?? undefined" />
         <ExportVaultDialog v-model:open="exportOpen" :ids="exporting" />

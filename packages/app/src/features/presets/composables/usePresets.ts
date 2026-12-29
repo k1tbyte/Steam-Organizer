@@ -1,9 +1,14 @@
 import { type LiveRecord, readPreset, sealRecord, updateData } from '@so/core'
-import type { RevealOrigin } from '@so/ui/theme-reveal'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { backgroundImage, parseLook, sameLook, useLook } from '#core'
+import {
+    backgroundImage,
+    parseLook,
+    type RevealOrigin,
+    sameLook,
+    useLook,
+} from '#core'
 import {
     useUndoDelete,
     useVaultSession,

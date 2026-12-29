@@ -2,7 +2,7 @@ export const MIN_MASTER_LENGTH = 8
 
 export type StrengthLevel = 0 | 1 | 2 | 3 | 4
 
-/** `FpSegmentedMeter` tones and source-English labels (for `t()`) per level. */
+/** `SegmentedMeter` tones and source-English labels (for `t()`) per level. */
 export const STRENGTH_TONES = [
     'neutral',
     'danger',

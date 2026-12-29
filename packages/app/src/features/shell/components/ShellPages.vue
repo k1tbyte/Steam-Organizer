@@ -105,9 +105,9 @@ html[data-route-motion^='hero']::view-transition-new(root) {
 html[data-route-motion^='hero']::view-transition-group(account-hero) {
     overflow: clip;
     border-radius: var(--radius-lg);
-    /* The card's own surface, not the float tint of --surf-pop. */
-    background: var(--surf-bg);
-    backdrop-filter: var(--surf-filter);
+    /* The card's own surface, not the float tint of --pop-fill. */
+    background: var(--panel-fill);
+    backdrop-filter: var(--panel-backdrop);
     animation-duration: var(--dur-slow);
     animation-timing-function: var(--ease-move);
 }

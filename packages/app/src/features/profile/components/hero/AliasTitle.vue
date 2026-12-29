@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, FpInput, FpKbd, tip } from '@so/ui'
+import { TwButton, TwInput, TwKbd, tip } from '@tweak/ui'
 import { useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import EnterKey from '#components/EnterKey.vue'
 
 import type { Account } from '#features/accounts'
 
@@ -24,12 +25,12 @@ watch(
 <template>
     <div v-if="editor.editing" class="flex min-w-0 flex-col gap-1.5">
         <div class="-ml-2.75 max-w-96">
-            <FpInput
+            <TwInput
                 ref="input"
                 v-model="editor.draft"
                 :size="touch ? 'lg' : 'md'"
-                class="font-title tracking-title"
-                :class="touch ? 'text-20' : 'text-26'"
+                class="[&>input]:font-title! [&>input]:tracking-title!"
+                :class="touch ? '[&>input]:text-20!' : '[&>input]:text-26!'"
                 :placeholder="account.steamNickname ?? ''"
                 :aria-label="t('Alias')"
                 @submit="editor.save"
@@ -37,8 +38,8 @@ watch(
                 @blur="editor.save" />
         </div>
         <span v-if="!touch" class="flex items-center gap-1.5 text-12 text-fg-3">
-            <FpKbd value="Enter" />{{ t('save') }}
-            <FpKbd value="Esc" class="ml-1" />{{ t('cancel') }}
+            <EnterKey />{{ t('save') }}
+            <TwKbd label="Esc" class="ml-1" />{{ t('cancel') }}
             <span v-if="editor.clears" class="ml-1">{{ t('Empty shows the Steam name') }}</span>
         </span>
     </div>
@@ -50,16 +51,15 @@ watch(
                 :class="touch ? 'text-20' : 'text-26'">
                 {{ account.nickname }}
             </component>
-            <FpButton
+            <TwButton
                 v-if="editor.allowed"
                 v-bind="tip(t('Rename (F2)'), { label: true })"
+                icon="icon-[lucide--pencil]"
                 square
-                size="xs"
+                size="sm"
                 variant="ghost"
                 class="text-fg-3!"
-                @click="editor.start">
-                <FpIcon name="icon-[lucide--pencil]" />
-            </FpButton>
+                @click="editor.start" />
             <div v-if="$slots.default" class="ml-1 flex items-center gap-2.5">
                 <slot />
             </div>
@@ -68,15 +68,15 @@ watch(
             <span class="truncate">{{ editor.steamName }}</span>
             <span class="shrink-0 font-mono text-12">· {{ t('Steam name') }}</span>
         </span>
-        <FpButton
+        <TwButton
             v-else-if="editor.offersAlias"
-            size="xs"
+            icon="icon-[lucide--plus]"
+            size="sm"
             variant="ghost"
-            color="accent"
+            tone="accent"
             class="-ml-2 self-start"
             @click="editor.start">
-            <FpIcon name="icon-[lucide--plus]" />
             {{ t('Add alias') }}
-        </FpButton>
+        </TwButton>
     </div>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useDesktopLayout } from '@so/ui'
 import { ref } from 'vue'
+import { useDesktopLayout } from '#core'
 import EnableHelloDialog from '../../dialogs/hello/EnableHelloDialog.vue'
 import ChangePasswordDialog from '../../dialogs/password/ChangePasswordDialog.vue'
 import SetPinDialog from '../../dialogs/pin/SetPinDialog.vue'

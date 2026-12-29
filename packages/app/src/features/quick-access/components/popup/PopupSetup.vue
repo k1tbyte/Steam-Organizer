@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpEmpty, FpIcon } from '@so/ui'
+import { TwButton, TwEmpty } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 defineEmits<{ openApp: [] }>()
@@ -8,13 +8,13 @@ const { t } = useI18n()
 </script>
 
 <template>
-    <FpEmpty
+    <TwEmpty
+        icon="icon-[lucide--vault]"
         class="flex-1"
         :title="t('No vault yet')"
         :description="t('Create one in Steam Organizer to keep your accounts here.')">
-        <template #leading><FpIcon name="icon-[lucide--vault]" /></template>
         <template #actions>
-            <FpButton color="accent" size="lg" @click="$emit('openApp')">{{ t('Open Steam Organizer') }}</FpButton>
+            <TwButton tone="accent" size="lg" @click="$emit('openApp')">{{ t('Open Steam Organizer') }}</TwButton>
         </template>
-    </FpEmpty>
+    </TwEmpty>
 </template>

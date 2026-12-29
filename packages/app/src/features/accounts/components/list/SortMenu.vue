@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { FpButton, FpDropdownMenu, FpIcon, useDesktopLayout } from '@so/ui'
+import { TwButton, TwIcon, TwMenu } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import { useDesktopLayout } from '#core'
 
 import { useAccountsFilters } from '../../composables/list/useAccountsFilters'
 
@@ -10,20 +11,18 @@ const { sortItems, sortLabel, descending } = useAccountsFilters()
 </script>
 
 <template>
-    <FpDropdownMenu :items="sortItems" placement="bottom-start" width="14.5rem">
-        <FpButton v-if="desktop" round size="xs" variant="outline" class="shrink-0">
+    <TwMenu :items="sortItems" class="w-58">
+        <TwButton v-if="desktop" round size="sm" variant="outline" class="shrink-0">
             {{ t('Sort:') }}
             <span class="font-medium text-fg-1">{{ sortLabel }}</span>
-            <FpIcon v-if="descending !== undefined" :name="descending ? 'icon-[lucide--arrow-down]' : 'icon-[lucide--arrow-up]'" />
-        </FpButton>
-        <FpButton v-else round size="xs" variant="soft" class="shrink-0 text-fg-1!">
-            <FpIcon
-                :name="
+            <TwIcon v-if="descending !== undefined" :name="descending ? 'icon-[lucide--arrow-down]' : 'icon-[lucide--arrow-up]'" />
+        </TwButton>
+        <TwButton v-else :icon="
                     descending === false
                         ? 'icon-[lucide--arrow-up-narrow-wide]'
                         : 'icon-[lucide--arrow-down-wide-narrow]'
-                " />
+                " round size="sm" variant="soft" class="shrink-0 text-fg-1!">
             {{ sortLabel }}
-        </FpButton>
-    </FpDropdownMenu>
+        </TwButton>
+    </TwMenu>
 </template>

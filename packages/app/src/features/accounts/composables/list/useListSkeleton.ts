@@ -21,7 +21,7 @@ export function useListSkeleton() {
             ),
         ),
         gridStyle: computed(() => {
-            const gap = `calc(var(--density-unit) * ${metrics.gapUnits.value})`
+            const gap = `calc(var(--unit) * ${metrics.gapUnits.value})`
             return {
                 gridTemplateColumns: `repeat(auto-fill, minmax(min(${CARD_MIN_WIDTH_PX}px, 100%), 1fr))`,
                 gap,

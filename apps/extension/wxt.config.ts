@@ -1,5 +1,5 @@
-import { fpIcons } from '@so/ui/vite'
 import tailwindcss from '@tailwindcss/vite'
+import { tweakUi } from '@tweak/ui/vite'
 import { defineConfig } from 'wxt'
 
 import { version } from '../../package.json'
@@ -25,9 +25,10 @@ export default defineConfig({
     vite: () => ({
         plugins: [
             tailwindcss(),
-            fpIcons({ sources: ['../../packages/app/src'] }),
+            tweakUi({ sources: ['../../packages/app/src'] }),
             {
                 // WXT rewrites :root to :host, but a shadow host is featureless: `:host[attr]` never matches, `:host([attr])` does.
+                // The theme's choices (`:where([data-surface])`) sit on any element: the host is one more.
                 name: 'shadow-host-selectors',
                 enforce: 'post',
                 generateBundle(_, bundle) {
@@ -40,8 +41,12 @@ export default defineConfig({
                         file.source = String(file.source)
                             .replace(/:root((?:\[[^\]]+\])+)/g, ':host($1)')
                             .replace(
-                                /:root:not\((\[[^\]]+\])\)/g,
+                                /:root:not\(((?:\[[^\]]+\],?\s*)+)\)/g,
                                 ':host(:not($1))',
+                            )
+                            .replace(
+                                /:where\(((?:\[data-[^\]]+\])+)\)/g,
+                                ':where($1,:host($1))',
                             )
                     }
                 },

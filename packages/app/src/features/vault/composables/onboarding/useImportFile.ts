@@ -1,9 +1,8 @@
 import { parseVaultFile, type VaultFile } from '@so/core'
-import { openFilePicker } from '@so/ui'
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { formatSize, reportError } from '#core'
+import { formatSize, openFilePicker, reportError } from '#core'
 
 import { MAX_VAULT_NAME_LENGTH } from '../../model'
 import { useVaultSession } from '../../stores/useVaultSession'

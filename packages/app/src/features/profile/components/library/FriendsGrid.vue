@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpCard, FpIcon } from '@so/ui'
+import { TwButton, TwCard } from '@tweak/ui'
 import { computed, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
@@ -26,7 +26,7 @@ const shown = computed(() =>
 <!-- Only the rows near the viewport render, keyed by slot; a card opens the friend's Steam profile, In vault its
      account here. -->
 <template>
-    <component :is="desktop ? 'div' : FpCard" :flush="desktop ? undefined : true" class="max-lg:py-1">
+    <component :is="desktop ? 'div' : TwCard" :flush="desktop ? undefined : true" class="max-lg:py-1">
         <div ref="body" class="relative" :style="{ height: `${grid.totalSize.value}px` }">
             <div
                 v-for="item in shown"
@@ -35,12 +35,12 @@ const shown = computed(() =>
                 :class="desktop && 'grid grid-cols-3 gap-2'"
                 :style="{ transform: `translateY(${item.top}px)` }">
                 <component
-                    :is="desktop ? FpCard : 'div'"
+                    :is="desktop ? TwCard : 'div'"
                     v-for="(card, column) in item.cards"
                     :key="column"
                     :flush="desktop ? true : undefined"
                     class="flex-row items-center gap-3 pr-3 pl-3.5"
-                    :class="desktop ? 'friend h-16' : 'flex h-16.5'">
+                    :class="desktop ? 'list-card h-16' : 'flex h-16.5'">
                     <a
                         :href="card.profile"
                         target="_blank"
@@ -56,18 +56,18 @@ const shown = computed(() =>
                             </span>
                         </span>
                     </a>
-                    <FpButton
+                    <TwButton
                         v-if="card.vaultPath"
+                        icon="icon-[lucide--vault]"
                         :as="RouterLink"
                         :to="card.vaultPath"
                         round
-                        size="xs"
+                        size="sm"
                         variant="soft"
-                        color="accent"
+                        tone="accent"
                         class="shrink-0">
-                        <FpIcon name="icon-[lucide--vault]" />
                         {{ t('In vault') }}
-                    </FpButton>
+                    </TwButton>
                 </component>
             </div>
         </div>
@@ -76,12 +76,3 @@ const shown = computed(() =>
         </p>
     </component>
 </template>
-
-<style scoped>
-/* No blur: in a long list it is a backdrop pass per card every scroll frame. */
-.friend {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background-image: linear-gradient(var(--surf-veil), var(--surf-veil));
-}
-</style>

@@ -1,0 +1,109 @@
+:where(:root, [data-theme]) {
+    --scrim: rgb(0 0 0 / 50%);
+    --list-veil: none;
+    /* A step of light on an opaque face, a denser wash on a translucent one. */
+    --panel-hover: oklch(
+        from var(--panel-fill) calc(l + 0.015) c h /
+        calc(alpha * 1.35)
+    );
+}
+
+:where([data-surface="subtle"]),
+:where([data-surface="glass"]) {
+    --list-veil: linear-gradient(
+        color-mix(in oklch, var(--stage-base) 35%, transparent) 0 0
+    );
+}
+
+:root {
+    --font-ui:
+        "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono:
+        "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+    /* A form's main button is as tall as its fields. */
+    --control-h-lg: 40px;
+
+    /* Phones are read up close: every text size grows by the same 10%. */
+    @variant max-lg {
+        @media (pointer: coarse) {
+            --text: 15.4px;
+        }
+    }
+}
+
+/* The theme resets Tailwind's own weights and line heights; its roles carry theirs. */
+@theme {
+    /* On a picture or its color, in either mode. */
+    --color-on-media: white;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-title: 650;
+    --leading-snug: 1.375;
+    --leading-normal: 1.5;
+    --tracking-title: -0.01em;
+}
+
+/* The default step. A utility, not a token: `--radius` is the theme's own knob. */
+@utility rounded {
+    border-radius: var(--radius-md);
+}
+
+/* The `lg` button a phone screen is there for: taller than its fields. */
+@utility main-button {
+    @variant max-lg {
+        --control-h-lg: 52px;
+        --control-text-lg: --theme(--text-15);
+    }
+}
+
+@theme inline {
+    --color-panel-hover: var(--panel-hover);
+
+    /* Text steps are named by their px at the theme's default `--text` and scale with it. */
+    --text-10: calc(10 / 14 * var(--text));
+    --text-10\.5: calc(10.5 / 14 * var(--text));
+    --text-11: calc(11 / 14 * var(--text));
+    --text-11\.5: calc(11.5 / 14 * var(--text));
+    --text-12: calc(12 / 14 * var(--text));
+    --text-12\.5: calc(12.5 / 14 * var(--text));
+    --text-13: calc(13 / 14 * var(--text));
+    --text-13\.5: calc(13.5 / 14 * var(--text));
+    --text-14: var(--text);
+    --text-14\.5: calc(14.5 / 14 * var(--text));
+    --text-15: calc(15 / 14 * var(--text));
+    --text-15\.5: calc(15.5 / 14 * var(--text));
+    --text-16: calc(16 / 14 * var(--text));
+    --text-17: calc(17 / 14 * var(--text));
+    --text-17--letter-spacing: -0.015em;
+    --text-18: calc(18 / 14 * var(--text));
+    --text-18--line-height: 1;
+    --text-19: calc(19 / 14 * var(--text));
+    --text-19--line-height: 1;
+    --text-20: calc(20 / 14 * var(--text));
+    --text-20--letter-spacing: -0.02em;
+    --text-22: calc(22 / 14 * var(--text));
+    --text-22--letter-spacing: -0.025em;
+    --text-26: calc(26 / 14 * var(--text));
+    --text-26--letter-spacing: -0.03em;
+    --text-28: calc(28 / 14 * var(--text));
+    --text-28--letter-spacing: -0.035em;
+}
+
+/* `lg:` starts the desktop layout. Static: useDesktopLayout reads it. */
+@theme static {
+    --breakpoint-lg: 64rem;
+}
+
+/* Root of a fixed-size panel (extension popup, injected picker): the page's own html/body defaults, and px
+   spacing so a host page's root font size cannot resize it. */
+@utility panel-base {
+    --spacing: 4px;
+    font-family: var(--font-ui);
+    font-size: var(--type-body-size);
+    line-height: normal;
+    color: var(--text-2);
+    color-scheme: var(--color-scheme);
+    -webkit-font-smoothing: antialiased;
+}

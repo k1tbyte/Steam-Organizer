@@ -1,5 +1,5 @@
-import { useTimer } from '@so/ui/useTimer'
 import { shallowRef } from 'vue'
+import { useTimer } from '#core'
 
 const FILLED_MS = 1500
 

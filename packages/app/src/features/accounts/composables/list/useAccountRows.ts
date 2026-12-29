@@ -118,7 +118,7 @@ export function useAccountRows(
         })),
         rowStyle: computed(() => ({
             gridTemplateColumns: `repeat(${columns.value}, minmax(0, 1fr))`,
-            columnGap: `calc(var(--density-unit) * ${metrics.gapUnits.value})`,
+            columnGap: `calc(var(--unit) * ${metrics.gapUnits.value})`,
         })),
         margin,
         totalSize: computed(() => virtualizer.value.getTotalSize()),

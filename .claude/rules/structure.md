@@ -28,7 +28,7 @@ A folder holds at most 12 modules, tests excluded (`crowded-folder`). Past that,
 ## Imports
 
 - Subpath imports from `package.json#imports`: `#core`, `#core/<module>` (services only, below), `#features/<name>`, `#components/<File>.vue`. Inside a feature or `core/`, relative paths.
-- `@so/app` and `@so/ui` declare `sideEffects` for CSS only, so an import from a facade or the kit keeps just what is used: a module never relies on running at import.
+- `@so/app` declares `sideEffects` for CSS only, so an import from a facade keeps just what is used: a module never relies on running at import.
 - `core/` (`core/index.ts`) is shared infra and never imports features or components. Code moves there when a second feature needs it. A `services/` file imports a Vue-free core module by its subpath (`#core/storage`): the index pulls Vue in.
 - App-root `components/` holds app-wide components with no feature owner (`MockPanel`, `PageTopbar`, `NotFound`).
 - Dependencies point one way, no cycles (`pnpm arch`).
@@ -38,12 +38,12 @@ A folder holds at most 12 modules, tests excluded (`crowded-folder`). Past that,
 | Need | Use |
 |---|---|
 | modal, drawer, a section or id inside one | `useQueryOverlay` (Routes below) |
-| loading, empty, error states | `FpAsyncView` fed by one `status` |
+| loading, empty, error states | `TwAsyncView` fed by one `status` |
 | sample data for a block without a source | `defineMock` + `useMock` (`core/mock/README.md`) |
 | client state that survives a reload | `readStored` / `writeStored` with a key constant in `core/storage.ts`, read back with `parseRecord` / `oneOf` / `flag` (never a `JSON.parse` of your own); `localStorage` fails lint. A store writes in its actions, never from a `watch`: Vue ties a watcher to the component whose setup first used the store and keeps that page alive |
 | async work that must run one at a time (writes over one file, a sync lane) | `serialQueue()` from `#core`: a failed task rejects its caller and never blocks the next; across pages of the origin, `acrossPages(name, work)` (a Web Lock), never `navigator.locks` directly |
 | failure | `reportError(error, scope, context?)`, the only `console.error` (`noConsole` fails lint) |
-| debounce, interval | `useTimer` from `@so/ui/useTimer` |
+| debounce, interval | `useTimer` from `#core` |
 | an age label that moves with the time ("2 min ago", "2 h") | `useMinuteClock()` from `#core`: one interval for every reader, never a clock of your own |
 | telling the user something happened to the vault (a refresh, a ban, a backup) | `useNotificationLog().push(vaultId, event, { route })` from `#features/notifications`: kinds, numbers and ids only, names resolve when the bell shows them |
 | Google sign-in, a request to Drive | `useDrive()` from `#features/drive` (`run(work)` with `@so/core`'s `driveApi`), `useDriveProblem()` for a failure's copy; never `Platform.google` directly |
@@ -59,7 +59,7 @@ A folder holds at most 12 modules, tests excluded (`crowded-folder`). Past that,
 | whether the page is current (a resident page stays mounted behind another) | `usePageActive()` from `#core`: a ticker pauses on it; `useQueryOverlay`, `PageTopbar` and the kit overlays already follow it |
 | a strip pinned above the page's scroll (filters) | the route's `header` named view (`components: { default, header }`): `ShellLayer` renders it outside the scroller, so it moves with its page and nothing scrolls under it |
 | the running version, a new build waiting to replace it (web) | `useAppUpdate()` from `#core` (`version`, `update`, `apply`); the shell's `useUpdatePrompt` starts the watch once, never a service worker listener of your own |
-| desktop or phone layout in script | `useDesktopLayout()` from `@so/ui`; prefer `lg:` CSS when markup alone differs |
+| desktop or phone layout in script | `useDesktopLayout()` from `#core`; prefer `lg:` CSS when markup alone differs |
 | the injected autofill UI (the content script) reading accounts, a login, a Guard code or the lock state | `useAutofillVault()` from `features/autofill` over `Platform.vaultHost`; never `useVaultSession`, `useVaultAccounts`, `useAccountCredentials` or `useGuardCodes` there: the vault opens in the vault host only |
 | the popup reading or filling the active tab (what it asks, a fill) | `Platform.activeTab` and the `tab:*` messages of `quick-access`; never `browser.tabs` or a message of your own |
 

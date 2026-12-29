@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { FpButton, FpDropdownMenu, FpIcon, FpInput, FpKbd, tip, useDesktopLayout } from '@so/ui'
+import { TwButton, TwIcon, TwInput, TwKbd, TwMenu, tip } from '@tweak/ui'
 import { onKeyStroke } from '@vueuse/core'
 import { useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { usePageActive } from '#core'
+import { useDesktopLayout, usePageActive } from '#core'
 
 import { useAccountsFilters } from '../../composables/list/useAccountsFilters'
 
@@ -23,23 +23,23 @@ onKeyStroke('k', (event) => {
 </script>
 
 <template>
-    <FpInput
+    <TwInput
         ref="input"
         :model-value="query"
         :placeholder="desktop ? t('Search accounts…') : t('Search…')"
         @update:model-value="setQuery(String($event))">
         <template #leading>
-            <FpIcon name="icon-[lucide--search]" />
+            <TwIcon name="icon-[lucide--search]" />
         </template>
         <template #trailing>
-            <FpDropdownMenu :items="fieldItems" placement="bottom-end">
-                <FpButton v-bind="tip(t('Search in'))" size="xs" variant="soft" class="-mr-1.5">
+            <TwMenu :items="fieldItems" align="end">
+                <TwButton v-bind="tip(t('Search in'))" :size="desktop ? 'xs' : 'sm'" variant="soft" class="max-lg:-mr-1.75">
                     <template v-if="desktop">{{ t('in') }}</template>
                     <span class="font-medium text-fg-1">{{ searchField }}</span>
-                    <FpIcon name="icon-[lucide--chevron-down]" />
-                </FpButton>
-            </FpDropdownMenu>
-            <FpKbd v-if="desktop" value="⌘K" size="md" class="ml-2" />
+                    <TwIcon name="icon-[lucide--chevron-down]" />
+                </TwButton>
+            </TwMenu>
+            <TwKbd v-if="desktop" label="⌘K" class="ml-2" />
         </template>
-    </FpInput>
+    </TwInput>
 </template>

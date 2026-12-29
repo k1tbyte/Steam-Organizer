@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpCard, FpIcon } from '@so/ui'
+import { TwCard, TwIcon } from '@tweak/ui'
 import { computed, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -28,7 +28,7 @@ function hideBroken(event: Event) {
 <!-- Only the rows near the viewport render, keyed by slot. The image keys by its URL, so a row taking another game
      never inherits a hidden broken image. -->
 <template>
-    <FpCard flush class="pb-1">
+    <TwCard flush class="pb-1">
         <div v-if="desktop" class="games-grid h-9.5 border-stroke-1 border-b px-4">
             <button
                 v-for="column in table.columns"
@@ -38,7 +38,7 @@ function hideBroken(event: Event) {
                 :class="[column.on ? 'text-fg-1' : 'text-fg-3', column.key === 'price' && 'justify-end']"
                 @click="table.sortBy(column.key)">
                 {{ column.label }}
-                <FpIcon v-if="column.on" :name="table.sortIcon" class="text-accent-ink" />
+                <TwIcon v-if="column.on" :name="table.sortIcon" class="text-accent-ink" />
             </button>
         </div>
         <div ref="list" class="relative" :style="{ height: `${rows.totalSize.value}px` }">
@@ -74,7 +74,7 @@ function hideBroken(event: Event) {
                 </span>
                 <template v-if="desktop">
                     <span class="flex flex-col gap-1.5">
-                        <span class="font-medium font-mono text-13" :class="item.game.played ? 'text-fg-1' : 'text-fg-faint'">
+                        <span class="font-medium font-mono text-13" :class="item.game.played ? 'text-fg-1' : 'text-fg-4'">
                             {{ item.game.playtime }}
                         </span>
                         <span class="block h-0.75 overflow-hidden rounded-full bg-stroke-1">
@@ -93,7 +93,7 @@ function hideBroken(event: Event) {
         <p v-if="table.noMatch" class="px-4 pt-10 pb-9 text-center text-13 text-fg-3">
             {{ t('No games match this search') }}
         </p>
-    </FpCard>
+    </TwCard>
 </template>
 
 <style scoped>
@@ -106,7 +106,7 @@ function hideBroken(event: Event) {
 .game-tile {
     --tile-l: 0.3;
     background: oklch(var(--tile-l) 0.04 var(--hue));
-    border-radius: calc(var(--radius-base) * 0.3);
+    border-radius: calc(var(--radius) * 0.3);
 }
 :global([data-mode='light']) .game-tile {
     --tile-l: 0.86;

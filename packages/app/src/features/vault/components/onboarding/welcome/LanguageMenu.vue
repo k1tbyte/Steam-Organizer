@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpDropdownMenu } from '@so/ui'
+import { TwButton, TwMenu } from '@tweak/ui'
 
 import { useLanguageMenu } from '../../../composables/onboarding/useLanguageMenu'
 
@@ -7,9 +7,9 @@ const { items, current } = useLanguageMenu()
 </script>
 
 <template>
-    <FpDropdownMenu :items placement="bottom-end">
-        <FpButton variant="ghost" size="sm" class="text-fg-3!">
+    <TwMenu :items align="end">
+        <TwButton variant="ghost" size="sm" class="text-fg-3!">
             {{ current }}
-        </FpButton>
-    </FpDropdownMenu>
+        </TwButton>
+    </TwMenu>
 </template>

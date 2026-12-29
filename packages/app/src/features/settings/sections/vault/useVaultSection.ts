@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -42,7 +42,7 @@ export function useVaultSection() {
         session.rename(name).catch((error) => {
             reportError(error, 'settings')
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: t("Couldn't rename the vault"),
             })
         })

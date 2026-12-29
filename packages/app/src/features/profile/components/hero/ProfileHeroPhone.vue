@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpIcon } from '@so/ui'
+import { TwIcon } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { type Account, AccountTagChip, AgeChip, LevelAvatar } from '#features/accounts'
@@ -71,7 +71,7 @@ const editTags = (event: MouseEvent) => emit('editTags', event.currentTarget as 
                     :aria-label="t('Edit tags')"
                     class="grid size-7.5 cursor-pointer place-items-center rounded-full text-14 text-fg-3 ring-1 ring-stroke-2 ring-inset"
                     @click="editTags">
-                    <FpIcon name="icon-[lucide--plus]" />
+                    <TwIcon name="icon-[lucide--plus]" />
                 </button>
             </div>
             <SteamIdField v-if="!account.anonymous" :field="idField" touch />

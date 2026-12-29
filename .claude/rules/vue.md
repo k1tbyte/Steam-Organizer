@@ -11,10 +11,10 @@ A component renders state and emits intent: `View = fn(ViewModel)`. The view-mod
 
 - No data access, non-trivial transforms or business branching in `<script setup>`. Move them to a composable; framework-free logic goes to `services/`.
 - Templates read like a book. A condition that needs a second look becomes a named `computed` in the view-model: `v-if="canCopyCode"`, not `v-if="account.guard && !locked && !anonymous"`.
-- In the app, build from `@so/ui` (`FpButton`, `FpInput`, `FpSelect`, `FpModal`, ...). Raw `<input>`, `<select>`, `<textarea>`, `<dialog>` and a `<button>` with its own fill and padding fail `raw-control`. A plain `<button>` as a custom pressable surface (a card, a row) is fine.
-- Hints are `v-bind="tip(text)"` from `@so/ui` on the trigger itself, never a native `title` (`native-tooltip`): `{ label: true }` also names an icon-only trigger; inside a menu or popover trigger it goes on the button. It mounts nothing, so a list row can carry many. A touch-only control gets an `aria-label` instead (touch shows no tooltips).
-- In the app, every user-facing string goes through `t()` from `useI18n()` (`raw-text`), in source English. Kit primitives own native controls and take their copy as props with English defaults.
-- Data-dependent regions render through `FpAsyncView` fed by one `status`. No hand-rolled spinners, empty states or error blocks.
+- Build from the kit `@tweak/ui` (`TwButton`, `TwInput`, `TwSelect`, `TwModal`, ...; `ui-kit.md`). Raw `<input>`, `<select>`, `<textarea>`, `<dialog>` and a `<button>` with its own fill and padding fail `raw-control`. A plain `<button>` as a custom pressable surface (a card, a row) is fine.
+- Hints are `v-bind="tip(text)"` from `@tweak/ui` on the trigger itself, never a native `title` (`native-tooltip`): `{ label: true }` also names an icon-only trigger; inside a menu or popover trigger it goes on the button. It mounts nothing, so a list row can carry many. A touch-only control gets an `aria-label` instead (touch shows no tooltips).
+- Every user-facing string goes through `t()` from `useI18n()` (`raw-text`), in source English; a `TwKbd`'s key name is not copy.
+- Data-dependent regions render through `TwAsyncView` fed by one `status`. No hand-rolled spinners, empty states or error blocks.
 - UI-only state (an expanded row, a hover, a held reveal) stays in the component; a modal or drawer follows the overlay rule in `structure.md`. State shared across routes goes to a store; a page-owned composable beats a store.
 - Prop drilling hurts at three hops: pass a slot, `provide`/`inject` for a subtree context, or a store, in that order.
 - A config-heavy control repeated across features gets a domain wrapper named for why it exists (`SteamIdFormatSelect`), never an `AppDiv`.
@@ -22,8 +22,8 @@ A component renders state and emits intent: `View = fn(ViewModel)`. The view-mod
 ## Cost on phones
 
 - A view that differs between phone and desktop mounts one variant: `v-if` on `useDesktopLayout()` for anything stateful or heavy (a nav, a list), `lg:` CSS when only styling differs. Never both with one hidden by CSS: the twin keeps its observers and state.
-- A panel popover (notifications, card fields) passes `sheet` to `FpPopover`: a bottom sheet below `lg`, anchored above. Never branch a popover into `FpDrawer` yourself.
-- Mount a scroll container only where it scrolls. Under `lg` the modal wrapper scrolls, so `FpScrollArea` inside a modal panel is desktop-only.
+- A panel popover (notifications, card fields) passes `sheet` to `TwPopover`: a bottom sheet under `sm`, anchored above. Never branch a popover into `TwDrawer` yourself, nor a dialog: on a phone `TwModal` is a sheet already.
+- Mount a scroll container only where it scrolls. Under `lg` the modal wrapper scrolls, so `TwScrollArea` inside a modal panel is desktop-only.
 - Shared state beats a per-call resource: a composable that opens a listener, observer or timer every caller would also open keeps it in module state (`useDesktopLayout`), so a list row can call it. One clock for every Steam Guard countdown, not one interval per card.
 - Layout reads (`offsetHeight`, `getComputedStyle`) flush style and layout. Keep them out of setup, watchers and per-frame callbacks.
 

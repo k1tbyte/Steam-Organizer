@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { FpButton, FpDropdownMenu, FpIcon, tip, useDesktopLayout } from '@so/ui'
+import { TwButton, TwMenu, tip } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
-
 import PageTopbar from '#components/PageTopbar.vue'
+import { useDesktopLayout } from '#core'
 import { SyncStatus } from '#features/backups'
 
 import { type ProfileIntent, useProfileMenu } from '../composables/useProfileMenu'
@@ -28,41 +28,37 @@ const menu = useProfileMenu({
 <template>
     <PageTopbar :title="desktop ? nickname : ''">
         <template #back>
-            <FpButton
+            <TwButton
+                icon="icon-[lucide--chevron-left]"
                 :as="RouterLink"
                 to="/"
                 :square="!desktop"
                 :round="!desktop"
                 :variant="desktop ? 'ghost' : 'soft'"
-                :size="desktop ? 'sm' : 'xl'"
+                :size="desktop ? 'sm' : 'lg'"
                 :aria-label="t('Back to accounts')">
-                <FpIcon name="icon-[lucide--chevron-left]" />
                 <template v-if="desktop">{{ t('Accounts') }}</template>
-            </FpButton>
-            <span v-if="desktop" class="text-15 text-fg-faint">/</span>
+            </TwButton>
+            <span v-if="desktop" class="text-15 text-fg-4">/</span>
         </template>
         <template v-if="desktop" #status><SyncStatus /></template>
         <template #actions>
-            <FpButton v-if="refreshable && desktop" v-bind="tip(t('Refresh from Steam'))" variant="soft" :loading="refreshing" @click="emit('refresh')">
-                <FpIcon name="icon-[lucide--refresh-cw]" />
+            <TwButton v-if="refreshable && desktop" v-bind="tip(t('Refresh from Steam'))" icon="icon-[lucide--refresh-cw]" variant="soft" :loading="refreshing" @click="emit('refresh')">
                 {{ t('Refresh') }}
-            </FpButton>
-            <FpButton
+            </TwButton>
+            <TwButton
                 v-else-if="refreshable"
+                icon="icon-[lucide--refresh-cw]"
                 square
                 round
                 variant="ghost"
-                size="xl"
+                size="lg"
                 :aria-label="t('Refresh from Steam')"
                 :loading="refreshing"
-                @click="emit('refresh')">
-                <FpIcon v-if="!refreshing" name="icon-[lucide--refresh-cw]" />
-            </FpButton>
-            <FpDropdownMenu :items="menu.items.value" placement="bottom-end">
-                <FpButton v-bind="tip(t('More'), { label: true })" square :round="!desktop" variant="ghost" :size="desktop ? 'md' : 'xl'">
-                    <FpIcon name="icon-[lucide--ellipsis]" />
-                </FpButton>
-            </FpDropdownMenu>
+                @click="emit('refresh')" />
+            <TwMenu :items="menu.items.value" align="end">
+                <TwButton v-bind="tip(t('More'), { label: true })" icon="icon-[lucide--ellipsis]" square :round="!desktop" variant="ghost" :size="desktop ? 'md' : 'lg'" />
+            </TwMenu>
         </template>
     </PageTopbar>
 </template>

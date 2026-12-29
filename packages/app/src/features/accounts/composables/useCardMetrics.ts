@@ -1,7 +1,6 @@
-import { useDesktopLayout } from '@so/ui'
 import { computed, type Ref } from 'vue'
 
-import { useAppearancePref } from '#core'
+import { useAppearancePref, useDesktopLayout } from '#core'
 
 import type { CardFlags } from '../model'
 import { cardHeightPx, DENSITY_UNITS } from '../services/cardLayout'

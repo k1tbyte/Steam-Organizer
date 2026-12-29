@@ -1,0 +1,82 @@
+/* Motion the theme has no word for: easings, durations by role, level variants and the keyframes components share. */
+
+/* Static: component styles and scripts (easingToken) read these without a utility. */
+@theme static {
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-move: cubic-bezier(0.3, 0, 0, 1);
+}
+
+/* Durations by role (`duration-*`); plain literals so scripts can read them (motion.ts). */
+@theme static {
+    --dur-press: 90ms;
+    --dur-fast: 120ms;
+    --dur-base: 220ms;
+    --dur-slow: 340ms;
+    --dur-reveal: 600ms;
+    --dur-cycle: 1200ms;
+    --dur-stagger: 20ms;
+}
+
+/* The theme's motion level (`data-motion` on <html>): `full` (the default) plays everything, `reduced` keeps
+   cheap fades and shifts without overshoot, `none` lands every change at once. The host resolves the OS. */
+@custom-variant motion-reduced (:root[data-motion="reduced"] &);
+@custom-variant motion-on (:root:not([data-motion="none"]) &);
+
+:root[data-motion="reduced"] {
+    --ease-spring: var(--ease-out);
+}
+
+/* None zeroes what transitions read; a `transition-duration` on every element gave each one transition
+   data and doubled every style recalc. `--dur-cycle` stays for the loaders' pulse. */
+:root[data-motion="none"] {
+    --dur-press: 0.001ms;
+    --dur-fast: 0.001ms;
+    --dur-base: 0.001ms;
+    --dur-slow: 0.001ms;
+    --dur-reveal: 0.001ms;
+    --dur-stagger: 0s;
+}
+
+/* A reduced move's travel: a hint of direction without carrying the page. */
+:root {
+    --shift-travel: 1.5rem;
+}
+
+@theme {
+    /* Feedback: something arrives, a value changes. */
+    --animate-pop: pop var(--dur-slow) var(--ease-spring);
+    --animate-bump: bump var(--dur-slow) var(--ease-spring);
+    /* Wrong password or PIN: the field shakes along X. */
+    --animate-shake: shake var(--dur-slow) var(--ease-out);
+
+    @keyframes pop {
+        from {
+            opacity: 0;
+            scale: 0.5;
+        }
+    }
+
+    @keyframes bump {
+        from {
+            scale: 1.25;
+        }
+    }
+
+    @keyframes shake {
+        20% {
+            translate: -8px 0;
+        }
+        40% {
+            translate: 7px 0;
+        }
+        60% {
+            translate: -5px 0;
+        }
+        80% {
+            translate: 3px 0;
+        }
+    }
+}

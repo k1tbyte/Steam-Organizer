@@ -1,6 +1,6 @@
 # shell
 
-The unlocked app's frame. Desktop: 64px rail (Accounts, Backups, Bots soon, Lock, Settings) and a 60px topbar. Phone: header with title, status and actions, then a floating tab bar, the dock (Accounts, Backups, Bots soon, Settings). The stage behind it is `.bg-stage` in `App.vue`.
+The unlocked app's frame. Desktop: 64px rail (Accounts, Backups, Bots soon, Lock, Settings) and a 60px topbar. Phone: header with title, status and actions, then a floating tab bar, the dock (Accounts, Backups, Bots soon, Settings). The stage behind it is `tw-stage` in `App.vue`.
 
 - `shellRoute` is the layout route; `router.ts` nests every screen under it as children.
 - Pages are layers (`ShellPages`, `useShellLayers`, `ShellLayer`), each with its own scroller and `providePage` context (`core/shell/page.ts`): the layer reads the scroller's offset once per scroll, in the capture phase, for every `useScrollTop()` reader. A section root with `meta.resident` mounts on its first visit and stays until the shell unmounts (a lock leaves the shell route): hidden with `content-visibility: hidden` and `inert`, it keeps its scroll, rows and filters. Any other page lives while current and starts at the top. A route's `header` named view (the Accounts filters) renders above the layer's scroller: it travels with its page, and nothing scrolls under its blur. A switch plays CSS keyframes on the two layers and settles when their animations finish.

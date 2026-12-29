@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { FpBadge, FpButton, FpCheckbox, FpEyebrow, FpIcon, FpOptionRow, FpPopover, FpToggleGroup } from '@so/ui'
+import { TwBadge, TwButton, TwCheckbox, TwEyebrow, TwPopover, TwSegmented } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import OptionRow from '#components/OptionRow.vue'
 
 import { useTagFilter } from '../../composables/tags/useTagFilter'
 
@@ -9,21 +10,21 @@ const filter = useTagFilter()
 </script>
 
 <template>
-    <FpPopover sheet :padded="false" width="min(92vw, 16rem)" max-height="26rem" placement="bottom-start" :label="t('Tags')">
-        <FpButton
+    <TwPopover sheet flush align="start" :aria-label="t('Tags')" class="max-h-104">
+        <TwButton
+            icon="icon-[lucide--tag]"
             round
-            size="xs"
+            size="sm"
             :variant="filter.count.value ? 'soft' : 'outline'"
-            :color="filter.count.value ? 'accent' : 'neutral'"
+            :tone="filter.count.value ? 'accent' : 'neutral'"
             class="shrink-0">
-            <FpIcon name="icon-[lucide--tag]" />
             {{ t('Tags') }}
-            <FpBadge v-if="filter.count.value" color="accent" :label="filter.count.value" />
-        </FpButton>
+            <TwBadge v-if="filter.count.value" tone="accent" :label="filter.count.value" />
+        </TwButton>
         <template #content>
             <div class="flex items-center justify-between gap-2 px-3.5 pt-3 pb-1.5">
-                <FpEyebrow class="ml-0!">{{ t('Tags') }}</FpEyebrow>
-                <FpToggleGroup
+                <TwEyebrow>{{ t('Tags') }}</TwEyebrow>
+                <TwSegmented
                     size="sm"
                     :items="filter.matchItems.value"
                     :model-value="filter.match.value"
@@ -34,18 +35,18 @@ const filter = useTagFilter()
                 {{ t('No tags yet. Add them from a card or a profile.') }}
             </p>
             <div class="flex flex-col gap-px p-1.5">
-                <FpOptionRow v-for="row in filter.rows.value" :key="row.id" as="label">
-                    <FpCheckbox :model-value="row.on" size="sm" @update:model-value="filter.toggle(row.id)" />
+                <OptionRow v-for="row in filter.rows.value" :key="row.id" as="label">
+                    <TwCheckbox :model-value="row.on" @update:model-value="filter.toggle(row.id)" />
                     <span class="tag-dot size-2 rounded-full" :style="{ '--hue': row.hue }" />
                     <span class="min-w-0 flex-1 truncate">{{ row.label }}</span>
                     <span class="font-mono text-11.5 text-fg-3">{{ row.count }}</span>
-                </FpOptionRow>
+                </OptionRow>
             </div>
             <div v-if="filter.count.value" class="border-t border-stroke-1 p-1.5">
-                <FpButton size="sm" variant="ghost" block class="justify-start!" @click="filter.clear()">
+                <TwButton size="sm" variant="ghost" block class="justify-start!" @click="filter.clear()">
                     {{ t('Clear tags') }}
-                </FpButton>
+                </TwButton>
             </div>
         </template>
-    </FpPopover>
+    </TwPopover>
 </template>

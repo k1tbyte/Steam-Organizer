@@ -1,4 +1,4 @@
-import type { AsyncStatus } from '@so/ui'
+import type { AsyncStatus } from '@tweak/ui'
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 

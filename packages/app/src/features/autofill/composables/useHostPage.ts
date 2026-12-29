@@ -1,6 +1,6 @@
-import { durationToken, easingToken } from '@so/ui'
 import { useDebounceFn, useMutationObserver } from '@vueuse/core'
 import { onMounted, type Ref, shallowRef } from 'vue'
+import { durationToken, easingToken } from '#core'
 
 import { classifyPage, type FieldInfo } from '../services/classify'
 

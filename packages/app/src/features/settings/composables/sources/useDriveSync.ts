@@ -1,4 +1,4 @@
-import type { SemanticColor } from '@so/ui'
+import type { Tone } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -12,7 +12,7 @@ const COLORS = {
     syncing: 'accent',
     error: 'danger',
     offline: 'neutral',
-} as const satisfies Record<string, SemanticColor>
+} as const satisfies Record<string, Tone>
 
 /** The Google identity and the open vault's sync line, with Sync now for a synced vault. */
 export function useDriveSync() {
@@ -42,7 +42,7 @@ export function useDriveSync() {
             : t('Synced')
     })
 
-    const statusColor = computed<SemanticColor>(() => {
+    const statusColor = computed<Tone>(() => {
         if (drive.state.value === 'expired') return 'danger'
         if (drive.state.value !== 'connected') return 'neutral'
         return status.value ? COLORS[status.value.state] : 'success'

@@ -32,7 +32,7 @@
             "a11y": {
                 "noLabelWithoutControl": {
                     "level": "error",
-                    "options": { "inputComponents": ["FpCheckbox"] }
+                    "options": { "inputComponents": ["TwCheckbox", "TwSwitch"] }
                 }
             }
         }
@@ -80,20 +80,7 @@
             }
         },
         {
-            "includes": ["packages/ui/src/components/**/*.vue"],
-            "linter": {
-                "rules": {
-                    "style": {
-                        "useVueMultiWordComponentNames": "off"
-                    }
-                }
-            }
-        },
-        {
-            "includes": [
-                "packages/ui/src/base.css",
-                "packages/ui/src/components/fields/ErrorTip.vue"
-            ],
+            "includes": ["packages/app/src/styles/base.css"],
             "linter": {
                 "rules": {
                     "complexity": {

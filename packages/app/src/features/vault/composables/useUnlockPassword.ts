@@ -1,9 +1,8 @@
 import { DriveError, listCopies, readCopy, type VaultFile } from '@so/core'
-import { useTimer } from '@so/ui/useTimer'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { reportError } from '#core'
+import { reportError, useTimer } from '#core'
 import { useDrive, useDriveSignIn } from '#features/drive'
 
 import { useVaultSession } from '../stores/useVaultSession'

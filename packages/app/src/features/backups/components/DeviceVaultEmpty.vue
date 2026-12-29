@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, FpIconTile } from '@so/ui'
+import { TwButton, TwIconTile } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { useMoveToDrive } from '../composables/useMoveToDrive'
@@ -18,7 +18,7 @@ const { moveToDrive, moving, connect, connecting, exportFile } = useMoveToDrive(
 <template>
     <div class="flex min-h-full items-center justify-center px-6 pb-15 lg:min-h-[calc(100dvh-3.75rem)]">
         <div class="flex w-full max-w-105 flex-col items-center gap-4 text-center">
-            <FpIconTile size="xl" name="icon-[lucide--cloud-off]" class="size-14! text-24!" />
+            <TwIconTile size="lg" icon="icon-[lucide--cloud-off]" class="size-14! *:size-6!" />
             <div v-if="disconnected" class="flex flex-col gap-1.5">
                 <h2 class="font-title text-20 text-fg-1 tracking-title">
                     {{ t("Google Drive isn't connected") }}
@@ -36,18 +36,15 @@ const { moveToDrive, moving, connect, connecting, exportFile } = useMoveToDrive(
                 </p>
             </div>
             <div class="flex flex-wrap justify-center gap-2 pt-1">
-                <FpButton v-if="disconnected" color="accent" size="xl" :loading="connecting" @click="connect">
-                    <FpIcon name="icon-[simple-icons--googledrive]" aria-hidden="true" />
+                <TwButton v-if="disconnected" icon="icon-[simple-icons--googledrive]" tone="accent" size="lg" :loading="connecting" @click="connect">
                     {{ t('Connect Google Drive') }}
-                </FpButton>
-                <FpButton v-else color="accent" size="xl" :loading="moving" @click="moveToDrive">
-                    <FpIcon name="icon-[simple-icons--googledrive]" aria-hidden="true" />
+                </TwButton>
+                <TwButton v-else icon="icon-[simple-icons--googledrive]" tone="accent" size="lg" :loading="moving" @click="moveToDrive">
                     {{ t('Move to Google Drive') }}
-                </FpButton>
-                <FpButton variant="soft" size="xl" @click="exportFile">
-                    <FpIcon name="icon-[lucide--download]" aria-hidden="true" />
+                </TwButton>
+                <TwButton icon="icon-[lucide--download]" variant="soft" size="lg" @click="exportFile">
                     {{ t('Export file') }}
-                </FpButton>
+                </TwButton>
             </div>
         </div>
     </div>

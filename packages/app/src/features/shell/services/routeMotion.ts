@@ -23,7 +23,7 @@ export interface RouteMotionContext {
     order: readonly string[]
     desktop: boolean
     /** Gamify slides, drills and morphs whole pages; Simple shifts them a little and fades. */
-    level: 'gamify' | 'simple'
+    level: 'full' | 'reduced'
     /** The browser can run the shared-element transition a hero page needs. */
     morph: boolean
 }
@@ -41,12 +41,12 @@ export function pickRouteMotion(
         const delta = depth(to.path) - depth(from.path)
         if (delta === 0) return null
         const dir = delta > 0 ? 1 : -1
-        if (level === 'simple') return { kind: 'shift-x', dir }
+        if (level === 'reduced') return { kind: 'shift-x', dir }
         if (!desktop || !(to.hero || from.hero)) return { kind: 'drill', dir }
         return morph ? { kind: 'hero', dir } : null
     }
     const dir =
         order.indexOf(to.nav ?? '') >= order.indexOf(from.nav ?? '') ? 1 : -1
     const axis = desktop ? 'y' : 'x'
-    return { kind: `${level === 'gamify' ? 'slide' : 'shift'}-${axis}`, dir }
+    return { kind: `${level === 'full' ? 'slide' : 'shift'}-${axis}`, dir }
 }

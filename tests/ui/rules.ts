@@ -33,23 +33,22 @@ type Visit = (node: TemplateChildNode) => string[]
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const APP = 'packages/app/src'
-const UI = 'packages/ui/src'
+const STYLES = `${APP}/styles`
+const TWEAK = 'packages/app/node_modules/@tweak/ui/src'
 // Shells hold no features, but their markup and styles still obey the kit.
 const SHELLS = ['apps/*/src', 'apps/extension/entrypoints']
-const UI_SOURCES = [APP, UI]
 // Token sources hold the literals every other file must reference.
 const TOKEN_SOURCES = new Set([
-    `${UI}/theme.css`,
-    `${UI}/motion.css`,
-    `${UI}/base.css`,
-    `${UI}/accents.ts`,
+    `${STYLES}/theme.css`,
+    `${STYLES}/motion.css`,
+    `${STYLES}/base.css`,
+    `${APP}/core/appearance/accents.ts`,
 ])
 // The only places that read the motion level or the OS motion setting directly.
 const MOTION_LEVEL_SOURCES = new Set([
-    `${UI}/theme.css`,
-    `${UI}/motion.css`,
-    `${UI}/base.css`,
-    `${UI}/motion.ts`,
+    `${STYLES}/motion.css`,
+    `${STYLES}/base.css`,
+    `${APP}/core/browser/motion.ts`,
 ])
 const APPEARANCE = `${APP}/core/appearance/`
 // Fixed brand marks (Steam, Google, service logos) keep their literal colors.
@@ -71,7 +70,7 @@ const TEXT_ATTR =
     /^(?:label|placeholder|title|alt|text|description|aria-label)$|-(?:label|title|text|description)$/
 const RAW_CONTROLS = new Set(['input', 'select', 'textarea', 'dialog'])
 // A raw <button> is fine as a custom pressable surface; one dressed as a button (own fill
-// plus padding) is a hand-rolled FpButton.
+// plus padding) is a hand-rolled TwButton.
 const BUTTON_FILL = /(?:^|\s)bg-(?!transparent\b)[\w/-]+/
 const BUTTON_PADDING = /(?:^|\s)p[xy]?-\d/
 const COLOR_PROPS =
@@ -185,7 +184,8 @@ function rawText(node: TemplateChildNode): string[] {
             ? [`{{ ${node.content.loc.source} }}`]
             : []
     }
-    if (node.type !== NodeTypes.ELEMENT) return []
+    // A keycap names a key as the keyboard does.
+    if (node.type !== NodeTypes.ELEMENT || node.tag === 'TwKbd') return []
     return node.props.flatMap((p) => {
         if (p.type === NodeTypes.ATTRIBUTE) {
             return TEXT_ATTR.test(p.name) && LETTER.test(p.value?.content ?? '')
@@ -236,15 +236,18 @@ function propsKeys(src: string): string {
 /** Components declaring a `title` prop; on any other a `title` falls through to an element as a native tooltip. */
 function titlePropComponents(): Set<string> {
     return new Set(
-        sources([APP, UI], ['vue'])
-            .filter((file) =>
-                /(?:^|[;,\n])\s*title\??:/.test(propsKeys(read(file))),
-            )
-            .map(
-                (file) =>
-                    (file.startsWith(UI) ? 'Fp' : '') +
-                    posix.basename(file, '.vue'),
-            ),
+        Object.entries({ '': APP, Tw: TWEAK }).flatMap(([prefix, dir]) =>
+            sources([dir], ['vue'])
+                .filter((file) => {
+                    const src = read(file)
+                    // The kit's dialogs share theirs.
+                    return (
+                        /defineProps<\s*OverlayParts\b/.test(src) ||
+                        /(?:^|[;,\n{])\s*title\??:/.test(propsKeys(src))
+                    )
+                })
+                .map((file) => prefix + posix.basename(file, '.vue')),
+        ),
     )
 }
 
@@ -271,7 +274,7 @@ function hoverOnlyReveal(el: ElementNode): string | null {
 
 /** One hit per module of a folder holding more than FOLDER_CAP; tests are not counted. */
 function crowdedFolders(): Hit[] {
-    const folders = Map.groupBy(sources(UI_SOURCES, ['vue', 'ts']), (file) =>
+    const folders = Map.groupBy(sources([APP], ['vue', 'ts']), (file) =>
         posix.dirname(file),
     )
     return [...folders]
@@ -288,7 +291,7 @@ function crowdedFolders(): Hit[] {
 export const RULES: Rule[] = [
     {
         id: 'raw-control',
-        why: 'Use the @so/ui primitive (FpButton, FpInput, FpSelect, FpModal) instead of a raw control.',
+        why: 'Use the @tweak/ui primitive (TwButton, TwInput, TwSelect, TwModal) instead of a raw control.',
         scan: template(
             [APP, ...SHELLS],
             element((el) => {
@@ -304,11 +307,11 @@ export const RULES: Rule[] = [
     },
     {
         id: 'native-tooltip',
-        why: 'Bind `tip(text)` from @so/ui on the trigger (`{ label: true }` also names an icon-only control) instead of a native title.',
+        why: 'Bind `tip(text)` from @tweak/ui on the trigger (`{ label: true }` also names an icon-only control) instead of a native title.',
         scan: () => {
             const titled = titlePropComponents()
             return template(
-                [APP, UI, ...SHELLS],
+                [APP, ...SHELLS],
                 element((el) =>
                     hasAttr(el, 'title') &&
                     (el.tagType === ElementTypes.ELEMENT ||
@@ -334,7 +337,7 @@ export const RULES: Rule[] = [
         id: 'layer-literal',
         why: `z-index ${LAYER_FLOOR}+ is a global layer: use a layer-* utility.`,
         scan: pattern(
-            UI_SOURCES,
+            [APP],
             [
                 re(/\bz-(\d+)\b/g),
                 re(/\bz-\[(\d+)\]/g),
@@ -347,31 +350,39 @@ export const RULES: Rule[] = [
     },
     {
         id: 'token-class',
-        why: 'Use the named utilities (layer-*, safe-*, duration-*, delay-*, ease-*) instead of arbitrary token classes.',
-        scan: pattern(UI_SOURCES, [
-            re(/[\w:-]+-\(--(?:layer|safe|dur|ease)-[\w-]+\)/g),
-            re(/[\w:-]+-\[[^\]\s]*var\(--(?:layer|safe|dur|ease)-[^\]\s]*\]/g),
-        ]),
+        why: 'Use the named utilities (layer-*, safe-*, duration-*, ease-*) instead of arbitrary token classes.',
+        scan: pattern(
+            [APP],
+            [
+                re(/[\w:-]+-\(--(?:layer|safe|dur|ease)-[\w-]+\)/g),
+                re(
+                    /[\w:-]+-\[[^\]\s]*var\(--(?:layer|safe|dur|ease)-[^\]\s]*\]/g,
+                ),
+            ],
+        ),
     },
     {
         id: 'motion-literal',
         why: 'Use --dur-* / --ease-* tokens from theme.css or motion.css instead of literal timing or easing.',
-        scan: pattern(UI_SOURCES, [
-            re(/\b(?:duration|delay)-(?:[1-9]\d*|\[(?!var\()[^\]]+\])/g),
-            re(/\bease-\[(?!var\()[^\]]+\]/g),
-            re(/cubic-bezier\(/g),
-            re(/\beasing:\s*['"`](?!var\()/g),
-            decl(
-                'transition[\\w-]*|animation[\\w-]*',
-                /(?<![\w.-])(?:\d*\.)?\d*[1-9]\d*m?s\b|(?<![\w-])ease(?:-in-out|-in|-out)?(?![\w-])/g,
-            ),
-        ]),
+        scan: pattern(
+            [APP],
+            [
+                re(/\b(?:duration|delay)-(?:[1-9]\d*|\[(?!var\()[^\]]+\])/g),
+                re(/\bease-\[(?!var\()[^\]]+\]/g),
+                re(/cubic-bezier\(/g),
+                re(/\beasing:\s*['"`](?!var\()/g),
+                decl(
+                    'transition[\\w-]*|animation[\\w-]*',
+                    /(?<![\w.-])(?:\d*\.)?\d*[1-9]\d*m?s\b|(?<![\w-])ease(?:-in-out|-in|-out)?(?![\w-])/g,
+                ),
+            ],
+        ),
     },
     {
         id: 'motion-level-source',
-        why: 'Read the motion level through the kit: the motion-off:/motion-simple:/motion-on: variants or motionLevel().',
+        why: 'Read the motion level through the kit: the motion-*: variants or motionLevel().',
         scan: pattern(
-            UI_SOURCES,
+            [APP],
             [re(/prefers-reduced-motion|data-motion\b|dataset\.motion\b/g)],
             {
                 exempt: (file) =>
@@ -384,7 +395,7 @@ export const RULES: Rule[] = [
         id: 'color-literal',
         why: 'Use color tokens; literal colors break accent, mode and surface switching.',
         scan: pattern(
-            [...UI_SOURCES, ...SHELLS],
+            [APP, ...SHELLS],
             [
                 re(/#[0-9a-fA-F]{3,8}\b(?![=>\w-])/g),
                 re(/\b(?:rgba?|hsla?)\(/g),
@@ -416,10 +427,13 @@ export const RULES: Rule[] = [
     {
         id: 'text-off-scale',
         why: 'Use the text-* scale; arbitrary font sizes drift from the type ramp.',
-        scan: pattern(UI_SOURCES, [
-            re(/\btext-\[(?:\d|calc|clamp)[^\]]*\]/g),
-            decl('font-size', LENGTH),
-        ]),
+        scan: pattern(
+            [APP],
+            [
+                re(/\btext-\[(?:\d|calc|clamp)[^\]]*\]/g),
+                decl('font-size', LENGTH),
+            ],
+        ),
     },
     {
         id: 'crowded-folder',

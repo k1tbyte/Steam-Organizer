@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { FpButton, FpDropZone, FpIcon, openFilePicker, tip, useDesktopLayout } from '@so/ui'
+import { TwButton, TwIcon, tip } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-
+import { openFilePicker, useDesktopLayout } from '#core'
 import type { MaFilePick } from '#features/steam-guard'
+import DropZone from './DropZone.vue'
 
 const ACCEPT = '.mafile,.json'
 
@@ -29,18 +30,16 @@ const replace = () => openFilePicker({ accept: ACCEPT, onPick: (files) => emit('
 </script>
 
 <template>
-    <div v-if="pick && shown" class="flex min-h-11.5 items-center gap-2.5 rounded bg-surface-hi py-1.5 pr-1 pl-3">
-        <FpIcon :name="shown.icon" class="shrink-0 text-16" :class="shown.danger ? 'text-danger' : 'text-success'" />
+    <div v-if="pick && shown" class="flex min-h-11.5 items-center gap-2.5 rounded bg-neutral-soft py-1.5 pr-1 pl-3">
+        <TwIcon :name="shown.icon" class="shrink-0 text-16" :class="shown.danger ? 'text-danger-ink' : 'text-success-ink'" />
         <span class="flex min-w-0 flex-1 flex-col">
             <span class="truncate font-medium font-mono text-12.5 text-fg-1">{{ pick.name }}</span>
-            <span class="text-12" :class="shown.danger ? 'text-danger' : 'text-fg-3'">{{ shown.note }}</span>
+            <span class="text-12" :class="shown.danger ? 'text-danger-ink' : 'text-fg-3'">{{ shown.note }}</span>
         </span>
-        <FpButton v-if="shown.danger" size="xs" variant="soft" :label="t('Replace')" @click="replace" />
-        <FpButton v-bind="tip(t('Remove'), { label: true })" square size="md" variant="ghost" class="text-fg-3!" @click="emit('remove')">
-            <FpIcon name="icon-[lucide--x]" />
-        </FpButton>
+        <TwButton v-if="shown.danger" size="sm" variant="soft" :label="t('Replace')" @click="replace" />
+        <TwButton v-bind="tip(t('Remove'), { label: true })" icon="icon-[lucide--x]" square variant="ghost" class="text-fg-3!" @click="emit('remove')" />
     </div>
-    <FpDropZone
+    <DropZone
         v-else
         compact
         :accept="ACCEPT"
@@ -48,7 +47,7 @@ const replace = () => openFilePicker({ accept: ACCEPT, onPick: (files) => emit('
         :title="t('Import authenticator from a .maFile')"
         @files="emit('attach', $event)">
         <template #default="{ dragging }">
-            <FpIcon name="icon-[lucide--file-key-2]" class="shrink-0 text-16 text-fg-3" />
+            <TwIcon name="icon-[lucide--file-key-2]" class="shrink-0 text-16 text-fg-3" />
             <span class="min-w-0 flex-1 text-13">
                 {{ dragging ? t('Drop to attach') : t('Import authenticator from a .maFile') }}
             </span>
@@ -56,5 +55,5 @@ const replace = () => openFilePicker({ accept: ACCEPT, onPick: (files) => emit('
                 {{ desktop ? t('Drop or browse') : t('Browse') }}
             </span>
         </template>
-    </FpDropZone>
+    </DropZone>
 </template>

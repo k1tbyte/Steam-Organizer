@@ -1,5 +1,5 @@
 import { type SteamFriend, toAccountId } from '@so/core'
-import type { MenuGroup } from '@so/ui'
+import type { MenuGroup } from '@tweak/ui'
 import { computed, type Ref, ref, type UnwrapNestedRefs } from 'vue'
 import { useI18n } from 'vue-i18n'
 

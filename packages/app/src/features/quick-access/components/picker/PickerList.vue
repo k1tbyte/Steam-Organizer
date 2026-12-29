@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends PickerAccount">
-import { type AsyncStatus, FpAsyncView, FpIcon, FpScrollArea } from '@so/ui'
+import { type AsyncStatus, TwAsyncView, TwIcon, TwScrollArea } from '@tweak/ui'
 import { computed, toRef, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -34,8 +34,8 @@ const { totalSize, items } = usePickerRows(
 
 <!-- The parent sizes the scroller; rows come in the slot. -->
 <template>
-    <FpScrollArea :id="LISTBOX_ID" ref="scroll" role="listbox" :aria-label="t('Accounts')">
-        <FpAsyncView :status class="min-h-full">
+    <TwScrollArea :id="LISTBOX_ID" ref="scroll" role="listbox" :aria-label="t('Accounts')">
+        <TwAsyncView :status class="min-h-full">
             <div
                 class="relative shrink-0"
                 :class="compact ? 'mx-1' : 'mx-1.5'"
@@ -50,12 +50,12 @@ const { totalSize, items } = usePickerRows(
             </div>
             <template #empty>
                 <div class="flex flex-col items-center gap-2 py-12 text-13 text-fg-3">
-                    <FpIcon
+                    <TwIcon
                         class="text-22"
                         :name="hasAccounts ? 'icon-[lucide--search-x]' : 'icon-[lucide--user-round-plus]'" />
                     {{ hasAccounts ? t('No accounts match') : t('No accounts in this vault yet') }}
                 </div>
             </template>
-        </FpAsyncView>
-    </FpScrollArea>
+        </TwAsyncView>
+    </TwScrollArea>
 </template>

@@ -27,7 +27,7 @@ describe('cardHeightPx', () => {
 describe('cardHeightCss', () => {
     it('writes the same height against the density unit', () => {
         expect(cardHeightCss(noTags, false)).toBe(
-            'calc(89px + var(--density-unit) * 13)',
+            'calc(89px + var(--unit) * 13)',
         )
     })
 })

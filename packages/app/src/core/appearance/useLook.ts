@@ -1,8 +1,8 @@
-import { type RevealOrigin, revealThemeChange } from '@so/ui/theme-reveal'
 import { computed } from 'vue'
-
 import type { PrefValue } from './appearance'
 import { LOOK_PREFS, type Look, type LookPref } from './look'
+import type { RevealOrigin } from './themeReveal'
+import { revealThemeChange } from './themeReveal'
 import { storePrefs, useAppearancePref } from './useAppearancePref'
 import { backgroundImage } from './useBackgroundImage'
 

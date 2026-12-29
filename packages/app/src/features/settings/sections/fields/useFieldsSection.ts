@@ -1,5 +1,5 @@
 import type { FieldDefaults, FieldPlacement, MovableField } from '@so/core'
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -63,7 +63,7 @@ export function useFieldsSection() {
         } catch (error) {
             reportError(error, 'field-placement')
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: t("Couldn't move the fields"),
                 description: t('Apply again to finish.'),
             })
@@ -147,7 +147,7 @@ export function useFieldsSection() {
                     done: run.done,
                     total: run.total,
                 }),
-                value: run.total === 0 ? 100 : (run.done / run.total) * 100,
+                value: run.total === 0 ? 1 : run.done / run.total,
             }
         }),
         done: computed(() => {

@@ -14,7 +14,7 @@ const { tiles } = useCommunity(() => props.details)
 <template>
     <CollapsibleSection section="community" :title="t('Community')" icon="icon-[lucide--trophy]">
         <div class="grid grid-cols-2 gap-1.5 px-2.5 pb-2.5 lg:px-3 lg:pb-3">
-            <div v-for="tile in tiles" :key="tile.label" class="flex min-w-0 flex-col gap-1 rounded bg-surface-hi px-3 pt-3 pb-2.75">
+            <div v-for="tile in tiles" :key="tile.label" class="flex min-w-0 flex-col gap-1 rounded bg-neutral-soft px-3 pt-3 pb-2.75">
                 <span class="truncate text-12 text-fg-3">{{ tile.label }}</span>
                 <span
                     class="font-mono font-semibold text-19 tracking-[-0.02em] max-lg:text-15.5"

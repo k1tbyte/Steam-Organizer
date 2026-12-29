@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { FpIcon, FpInput, FpKbd, FpOptionRow } from '@so/ui'
+import { TwIcon, TwInput } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import EnterKey from '#components/EnterKey.vue'
+import OptionRow from '#components/OptionRow.vue'
 
 import type { TagSearchState } from '../../composables/tags/useTagSearch'
 import TagSwatches from './TagSwatches.vue'
@@ -15,28 +17,27 @@ const { t } = useI18n()
 <template>
     <div class="flex min-h-0 flex-col">
         <div class="flex h-10 items-center border-b border-stroke-1 px-3">
-            <FpInput
+            <TwInput
                 v-model="search.query"
                 bare
-                size="sm"
                 data-autofocus
                 :placeholder="t('Find or create a tag')"
                 :aria-label="t('Find or create a tag')"
                 @submit="emit('submit')">
                 <template #leading>
-                    <FpIcon name="icon-[lucide--search]" class="text-14" />
+                    <TwIcon name="icon-[lucide--search]" class="text-14" />
                 </template>
-            </FpInput>
+            </TwInput>
         </div>
         <div v-if="search.found.length > 0" class="flex flex-col gap-px p-1.5">
             <slot />
         </div>
         <div v-if="search.fresh" class="flex flex-col gap-2.5 border-t border-stroke-1 px-3.5 pt-2 pb-3">
-            <FpOptionRow class="-mx-1.5 gap-2! px-1.5!" @click="emit('create')">
-                <FpIcon name="icon-[lucide--plus]" class="text-14 text-accent-ink" />
+            <OptionRow class="-mx-1.5 gap-2! px-1.5!" @click="emit('create')">
+                <TwIcon name="icon-[lucide--plus]" class="text-14 text-accent-ink" />
                 <span class="min-w-0 flex-1 truncate">{{ t('Create “{label}”', { label: search.fresh }) }}</span>
-                <FpKbd value="Enter" />
-            </FpOptionRow>
+                <EnterKey />
+            </OptionRow>
             <TagSwatches :swatches="search.swatches" @pick="search.pick" />
         </div>
     </div>

@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { FpCountdownRing, tip, useDesktopLayout } from '@so/ui'
+import { tip } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import CountdownRing from '#components/CountdownRing.vue'
+import { useDesktopLayout } from '#core'
 
 defineProps<{ remaining: number; progress: number; stopping: boolean }>()
 const emit = defineEmits<{ stop: [] }>()
@@ -18,7 +20,7 @@ const desktop = useDesktopLayout()
         :disabled="stopping"
         class="flex h-7 cursor-pointer items-center gap-1.5 rounded-full pr-2.25 pl-1.5 font-medium font-mono text-12 text-fg-2 ring-1 ring-stroke-1 ring-inset transition-colors duration-fast hover:bg-hover disabled:cursor-default disabled:opacity-60"
         @click="emit('stop')">
-        <FpCountdownRing :value="progress" :size="14" />
+        <CountdownRing :value="progress" :size="14" />
         {{ remaining }}
     </button>
     <button
@@ -28,8 +30,8 @@ const desktop = useDesktopLayout()
         class="grid size-11 place-items-center rounded-full disabled:opacity-60"
         :aria-label="t('Stop refreshing · {count} left', { count: remaining })"
         @click="emit('stop')">
-        <FpCountdownRing :value="progress" :size="26" :thickness="2.5">
+        <CountdownRing :value="progress" :size="26" :thickness="2.5">
             <span class="font-mono font-semibold text-10 text-fg-1">{{ remaining }}</span>
-        </FpCountdownRing>
+        </CountdownRing>
     </button>
 </template>

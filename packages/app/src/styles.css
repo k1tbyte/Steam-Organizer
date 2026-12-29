@@ -1,5 +1,10 @@
 @import "tailwindcss";
-@import "@so/ui/styles.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@tweak/ui/styles.css";
+@import "./styles/theme.css";
+@import "./styles/motion.css";
+@import "./styles/base.css";
 
 /* Required: Tailwind cannot scan workspace packages without it. */
 @source ".";

@@ -1,5 +1,5 @@
 import { steamCache } from '@so/core'
-import type { AsyncStatus } from '@so/ui'
+import type { AsyncStatus } from '@tweak/ui'
 import {
     computed,
     type MaybeRefOrGetter,

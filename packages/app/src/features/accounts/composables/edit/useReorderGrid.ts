@@ -1,9 +1,13 @@
-import { durationToken } from '@so/ui'
-import { useTimer } from '@so/ui/useTimer'
 import { computed, onScopeDispose, type Ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { assignSlots, useScrollRoot, useScrollTop } from '#core'
+import {
+    assignSlots,
+    durationToken,
+    useScrollRoot,
+    useScrollTop,
+    useTimer,
+} from '#core'
 
 import type { Account } from '../../model'
 import { cornerInsetCss } from '../../services/cardLayout'

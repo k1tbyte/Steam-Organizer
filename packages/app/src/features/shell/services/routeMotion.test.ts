@@ -13,7 +13,7 @@ describe('pickRouteMotion', () => {
         const ctx = {
             order,
             desktop: true,
-            level: 'gamify',
+            level: 'full',
             morph: true,
         } as const
         expect(pickRouteMotion(backups, accounts, ctx)).toEqual({
@@ -30,7 +30,7 @@ describe('pickRouteMotion', () => {
         const ctx = {
             order,
             desktop: false,
-            level: 'simple',
+            level: 'reduced',
             morph: true,
         } as const
         expect(pickRouteMotion(settings, backups, ctx)).toEqual({
@@ -43,7 +43,7 @@ describe('pickRouteMotion', () => {
         const ctx = {
             order,
             desktop: false,
-            level: 'gamify',
+            level: 'full',
             morph: true,
         } as const
         expect(pickRouteMotion(security, settings, ctx)).toEqual({
@@ -61,7 +61,7 @@ describe('pickRouteMotion', () => {
         const desktop = {
             order,
             desktop: true,
-            level: 'gamify',
+            level: 'full',
             morph: true,
         } as const
         expect(pickRouteMotion(profile, accounts, desktop)).toEqual({
@@ -85,7 +85,7 @@ describe('pickRouteMotion', () => {
         const ctx = {
             order,
             desktop: true,
-            level: 'simple',
+            level: 'reduced',
             morph: true,
         } as const
         expect(pickRouteMotion(profile, accounts, ctx)).toEqual({
@@ -102,7 +102,7 @@ describe('pickRouteMotion', () => {
         const ctx = {
             order,
             desktop: true,
-            level: 'gamify',
+            level: 'full',
             morph: true,
         } as const
         expect(

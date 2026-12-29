@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import {
     computed,
     type MaybeRefOrGetter,
@@ -59,7 +59,7 @@ export function useServicePicker(
             if (ticket === picks) pick(id)
         } catch (error) {
             reportError(error, 'services')
-            toast.add({ color: 'danger', title: t("Couldn't add the service") })
+            toast.add({ tone: 'danger', title: t("Couldn't add the service") })
         }
     }
 

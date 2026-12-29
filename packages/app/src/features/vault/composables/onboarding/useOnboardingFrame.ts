@@ -1,7 +1,7 @@
-import { useDesktopLayout } from '@so/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import { useDesktopLayout } from '#core'
 
 const STEPS = 3
 
@@ -37,9 +37,6 @@ export function useOnboardingFrame() {
     return {
         desktop,
         fieldSize: computed(() => (desktop.value ? 'md' : 'lg') as 'md' | 'lg'),
-        buttonSize: computed(
-            () => (desktop.value ? 'xl' : '2xl') as 'xl' | '2xl',
-        ),
         onWelcome,
         headerLabel,
         stepCounter,

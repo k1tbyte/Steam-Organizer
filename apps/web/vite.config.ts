@@ -1,5 +1,5 @@
-import { fpIcons } from '@so/ui/vite'
 import tailwindcss from '@tailwindcss/vite'
+import { tweakUi } from '@tweak/ui/vite'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -22,7 +22,7 @@ export default defineConfig({
     plugins: [
         vue(),
         tailwindcss(),
-        fpIcons({ sources: ['../../packages/app/src'] }),
+        tweakUi({ sources: ['../../packages/app/src'] }),
         versionFile,
         VitePWA({
             registerType: 'prompt',

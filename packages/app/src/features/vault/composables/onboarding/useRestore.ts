@@ -8,7 +8,7 @@ import {
     UnsupportedVaultError,
     type VaultCopy,
 } from '@so/core'
-import type { AsyncStatus } from '@so/ui'
+import type { AsyncStatus } from '@tweak/ui'
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 

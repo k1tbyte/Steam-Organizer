@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpDropdownMenu, FpIcon, tip } from '@so/ui'
+import { TwButton, TwMenu, tip } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { useTransferMenu } from '../../composables/transfer/useTransferMenu'
@@ -11,16 +11,15 @@ const view = useTransferMenu()
 </script>
 
 <template>
-    <FpDropdownMenu :items="view.menu.value" placement="bottom-end">
-        <FpButton
+    <TwMenu :items="view.menu.value" align="end">
+        <TwButton
             v-bind="tip(t('Import / export'), { label: true })"
+            icon="icon-[lucide--ellipsis]"
             square
             size="sm"
             variant="ghost"
-            class="text-fg-3!">
-            <FpIcon name="icon-[lucide--ellipsis]" />
-        </FpButton>
-    </FpDropdownMenu>
+            class="text-fg-3!" />
+    </TwMenu>
     <ExportVaultDialog v-model:open="view.exportOpen.value" />
     <ImportVaultDialog :importing="view.importing" />
 </template>

@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import {
     computed,
     type MaybeRefOrGetter,
@@ -36,7 +36,7 @@ export function useProfileRefresh(
                 toast.add({
                     title: t('Steam has no profile with this ID'),
                     description: t('It may have been deleted.'),
-                    color: 'warning',
+                    tone: 'warning',
                 })
         } catch (error) {
             const problem = problemOf(error)
@@ -44,7 +44,7 @@ export function useProfileRefresh(
             toast.add({
                 title: problem.title,
                 description: problem.description,
-                color: 'warning',
+                tone: 'warning',
                 icon: problem.icon,
                 action:
                     problem.fix === 'settings'

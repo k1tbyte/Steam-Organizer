@@ -6,7 +6,7 @@ The UI the extension injects into Steam login pages: a button in the login field
 - `services/placement.ts` puts the floats: below the login field or above the Guard boxes, flipping when the side is too short, kept inside the viewport. Pure, node-tested.
 - `useHostPage` is the only DOM glue: it scans the page (debounced MutationObserver), and fills fields by setting the value and dispatching `input` and `change`, which React inputs accept from the isolated world.
 - The picker is `quick-access`'s `PickerList` in a compact skin over the host's rows (`useAccountPicker(vault.accounts)`); Enter or a click fills the login and password, then the Guard prompt follows with the code of the account just filled.
-- The shadow root is closed, so the page cannot click the controls or read them; outside-click detection goes through the host (`getRootNode().host`). Controls here take an `aria-label` and no `tip()`: the injected UI mounts no `FpTooltipHost`, whose bubble would portal to the page body, outside the shadow root and its styles.
+- The shadow root is closed, so the page cannot click the controls or read them; outside-click detection goes through the host (`getRootNode().host`). Controls here take an `aria-label` and no `tip()`: the injected UI mounts no `TwTipLayer`, whose bubble would portal to the page body, outside the shadow root and its styles.
 - A website never takes a password: a locked vault or no vault shows a notice with a button that opens the extension (`Platform.openApp`), where the password is typed. An account with its own password is never filled from the page: its notice says to fill it from Steam Organizer in the toolbar, where the popup's account gate asks the password and fills the tab (login and Guard code).
 
 ## The vault host

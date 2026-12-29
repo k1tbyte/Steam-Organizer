@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpButton, FpCheckbox, FpOptionRow, FpPopover } from '@so/ui'
+import { TwButton, TwCheckbox, TwPopover } from '@tweak/ui'
 import { reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import OptionRow from '#components/OptionRow.vue'
 
 import { useBatchTags } from '../../composables/tags/useBatchTags'
 import TagSearchPanel from './TagSearchPanel.vue'
@@ -25,36 +26,35 @@ function apply() {
 </script>
 
 <template>
-    <FpPopover
+    <TwPopover
         v-model:open="open"
         :anchor="anchor"
         sheet
-        :padded="false"
-        width="min(92vw, 19rem)"
-        max-height="28rem"
-        placement="bottom-end"
-        :label="t('Edit tags')">
+        flush
+        align="end"
+        :aria-label="t('Edit tags')"
+        class="w-76! max-h-112">
         <template #content>
             <TagSearchPanel :search="batch.search" @submit="batch.submit" @create="batch.create">
                 <!-- The label passes a press anywhere on the row to the box; the box's own next state is ignored for the tag's cycle. -->
-                <FpOptionRow v-for="row in batch.rows" :key="row.id" as="label">
-                    <FpCheckbox :model-value="row.checked" size="sm" @update:model-value="batch.toggle(row.id)" />
+                <OptionRow v-for="row in batch.rows" :key="row.id" as="label">
+                    <TwCheckbox :model-value="row.checked" @update:model-value="batch.toggle(row.id)" />
                     <span class="tag-dot size-2 rounded-full" :style="{ '--hue': row.hue }" />
                     <span class="min-w-0 flex-1 truncate">{{ row.label }}</span>
                     <span class="font-mono text-11.5" :class="row.changed ? 'text-accent-ink' : 'text-fg-3'">
                         {{ row.count }}
                     </span>
-                </FpOptionRow>
+                </OptionRow>
             </TagSearchPanel>
             <div class="flex items-center gap-1.5 border-t border-stroke-1 py-2 pr-2 pl-3.5">
                 <span class="min-w-0 flex-1 truncate text-12 text-fg-3">{{ batch.note }}</span>
-                <FpButton size="sm" variant="ghost" :disabled="!batch.changed" @click="batch.reset()">
+                <TwButton size="sm" variant="ghost" :disabled="!batch.changed" @click="batch.reset()">
                     {{ t('Reset') }}
-                </FpButton>
-                <FpButton size="sm" color="accent" :disabled="!batch.changed" @click="apply">
+                </TwButton>
+                <TwButton size="sm" tone="accent" :disabled="!batch.changed" @click="apply">
                     {{ t('Apply') }}
-                </FpButton>
+                </TwButton>
             </div>
         </template>
-    </FpPopover>
+    </TwPopover>
 </template>

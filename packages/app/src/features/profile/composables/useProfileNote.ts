@@ -1,4 +1,3 @@
-import { useTimer } from '@so/ui/useTimer'
 import {
     computed,
     type MaybeRefOrGetter,
@@ -7,6 +6,7 @@ import {
     shallowRef,
     toValue,
 } from 'vue'
+import { useTimer } from '#core'
 
 import { type Account, useVaultAccounts } from '#features/accounts'
 import { useVaultSession } from '#features/vault'

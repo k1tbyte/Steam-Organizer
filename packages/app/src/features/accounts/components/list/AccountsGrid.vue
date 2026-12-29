@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpContextMenu } from '@so/ui'
+import { TwContextMenu } from '@tweak/ui'
 import { reactive, toRef, useTemplateRef } from 'vue'
 
 import { useAccountMenu } from '../../composables/list/useAccountMenu'
@@ -41,7 +41,7 @@ const menu = useAccountMenu({
      every card, one tag picker every card's tags. -->
 <template>
     <div class="px-u-6 pb-u-6 max-lg:px-4 max-lg:pb-4">
-        <FpContextMenu
+        <TwContextMenu
             v-model:open="menu.open.value"
             :items="menu.items.value"
             :accept="menu.accept"
@@ -70,7 +70,7 @@ const menu = useAccountMenu({
                     </div>
                 </div>
             </div>
-        </FpContextMenu>
+        </TwContextMenu>
         <AccountTagPicker v-model:open="tagging.open.value" :anchor="tagging.anchor.value" :account="tagging.account.value" />
         <UnlockAccountDialog :dialog="unlocking" />
     </div>

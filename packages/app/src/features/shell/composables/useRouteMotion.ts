@@ -1,8 +1,7 @@
-import { motionLevel, useDesktopLayout } from '@so/ui'
 import { nextTick, onScopeDispose, shallowRef } from 'vue'
 import { type RouteLocationNormalized, useRouter } from 'vue-router'
 
-import { setRouteHero } from '#core'
+import { motionLevel, setRouteHero, useDesktopLayout } from '#core'
 
 import { pickRouteMotion, type RouteMotion } from '../services/routeMotion'
 import { useShellNav } from './useShellNav'
@@ -21,7 +20,7 @@ export function useRouteMotion() {
         if (
             from.matched.length === 0 ||
             to.path === from.path ||
-            level === 'off'
+            level === 'none'
         )
             return null
         return pickRouteMotion(

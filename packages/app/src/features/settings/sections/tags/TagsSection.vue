@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpCard, FpConfirmModal, FpIcon, FpPopover, tip } from '@so/ui'
+import { TwButton, TwCard, TwConfirm, TwPopover, tip } from '@tweak/ui'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -16,12 +16,11 @@ const view = reactive(useTagsSection())
     <div>
         <div class="flex items-center gap-3 pt-1.5 pb-3">
             <span class="flex-1 text-13 text-fg-3">{{ view.summary }}</span>
-            <FpButton size="sm" variant="soft" @click="view.start('new')">
-                <FpIcon name="icon-[lucide--plus]" />
+            <TwButton icon="icon-[lucide--plus]" size="sm" variant="soft" @click="view.start('new')">
                 {{ t('New tag') }}
-            </FpButton>
+            </TwButton>
         </div>
-        <FpCard flush class="divide-y divide-stroke-1">
+        <TwCard flush class="divide-y">
             <div v-if="view.adding" class="flex min-h-12 items-center gap-3 bg-hover px-4 py-2">
                 <span class="grid size-5 shrink-0 place-items-center">
                     <span class="tag-dot size-2.5 rounded-full" :style="{ '--hue': view.newHue }" />
@@ -40,7 +39,7 @@ const view = reactive(useTagsSection())
                 :key="row.id"
                 class="flex min-h-12 items-center gap-3 px-4 py-2"
                 :class="row.editing && 'bg-hover'">
-                <FpPopover placement="bottom-start" width="auto" :label="t('Color')">
+                <TwPopover align="start" :aria-label="t('Color')" class="w-auto!">
                     <button
                         v-bind="tip(t('Color'), { label: true })"
                         type="button"
@@ -57,7 +56,7 @@ const view = reactive(useTagsSection())
                                 }
                             " />
                     </template>
-                </FpPopover>
+                </TwPopover>
                 <NameField
                     v-if="row.editing"
                     v-model="view.draft"
@@ -75,36 +74,33 @@ const view = reactive(useTagsSection())
                     {{ row.label }}
                 </button>
                 <span class="shrink-0 font-mono text-12 text-fg-3">{{ row.count }}</span>
-                <FpButton
+                <TwButton
                     v-bind="tip(t('Rename'), { label: true })"
+                    icon="icon-[lucide--pencil]"
                     square
-                    size="xs"
+                    size="sm"
                     variant="ghost"
                     class="shrink-0 text-fg-3!"
-                    @click="view.start(row.id)">
-                    <FpIcon name="icon-[lucide--pencil]" />
-                </FpButton>
-                <FpButton
+                    @click="view.start(row.id)" />
+                <TwButton
                     v-bind="tip(t('Delete'), { label: true })"
+                    icon="icon-[lucide--trash-2]"
                     square
-                    size="xs"
+                    size="sm"
                     variant="ghost"
                     class="shrink-0 text-fg-3!"
-                    @click="view.removal.ask(row)">
-                    <FpIcon name="icon-[lucide--trash-2]" />
-                </FpButton>
+                    @click="view.removal.ask(row)" />
             </div>
             <p v-if="view.empty" class="px-4 py-6 text-center text-13 text-fg-3">
                 {{ t('No tags yet. Make one here, or from a card or a profile.') }}
             </p>
-        </FpCard>
-        <FpConfirmModal
+        </TwCard>
+        <TwConfirm
             v-model:open="view.removal.open"
             :title="view.removal.title"
             :description="view.removal.note"
             :confirm-label="t('Delete tag')"
-            :cancel-label="t('Cancel')"
-            confirm-color="danger"
+            tone="danger"
             @confirm="view.removal.confirm" />
     </div>
 </template>

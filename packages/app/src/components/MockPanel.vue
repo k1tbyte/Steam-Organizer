@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, FpLabel, FpPopover, FpSelect } from '@so/ui'
+import { TwButton, TwFormField, TwPopover, TwSelect } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -20,42 +20,37 @@ const modeLabel = computed(
 
 <!-- Design-first scaffolding: goes away with core/mock. -->
 <template>
-    <FpPopover
+    <TwPopover
         v-if="enabled && mocks.length > 0"
         sheet
-        :label="t('Mock data')"
-        placement="top-end"
-        width="min(92vw, 20rem)"
-        max-height="min(36rem, calc(100svh - 6rem))">
+        side="top"
+        align="end"
+        :aria-label="t('Mock data')"
+        class="w-80! max-h-144">
         <!-- Rides above the phone dock, like toasts. -->
-        <FpButton
+        <TwButton
+            icon="icon-[lucide--flask-conical]"
             size="sm"
             round
             variant="soft"
-            color="accent"
+            tone="accent"
             class="fixed right-3 bottom-3 mb-(--toast-offset-bottom) layer-float">
-            <FpIcon name="icon-[lucide--flask-conical]" aria-hidden="true" />
             {{ modeLabel }}
-        </FpButton>
+        </TwButton>
 
         <template #content>
             <div class="flex flex-col gap-3">
-                <div class="flex flex-col gap-1.5">
-                    <FpLabel>{{ t('Mode') }}</FpLabel>
-                    <FpSelect v-model="mode" :items="modes" size="sm" />
-                </div>
-                <div
-                    v-for="mock in mocks"
-                    :key="mock.key"
-                    class="flex flex-col gap-1.5">
-                    <FpLabel>{{ mock.label }}</FpLabel>
-                    <FpSelect
+                <TwFormField :label="t('Mode')">
+                    <TwSelect v-model="mode" :items="modes" size="sm" />
+                </TwFormField>
+                <TwFormField v-for="mock in mocks" :key="mock.key" :label="mock.label">
+                    <TwSelect
                         :items="Object.keys(mock.variants)"
                         :model-value="pickOf(mock)"
                         size="sm"
                         @update:model-value="pick(mock.key, $event)" />
-                </div>
+                </TwFormField>
             </div>
         </template>
-    </FpPopover>
+    </TwPopover>
 </template>

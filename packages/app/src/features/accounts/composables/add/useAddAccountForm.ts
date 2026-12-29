@@ -1,5 +1,5 @@
 import { detectSteamId, type SteamIdFormat, toAccountId } from '@so/core'
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, type Ref, ref, type UnwrapNestedRefs, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -244,7 +244,7 @@ export function useAddAccountForm(open: Ref<boolean>) {
                 } catch (error) {
                     reportError(error, 'add-account')
                     toast.add({
-                        color: 'danger',
+                        tone: 'danger',
                         title: t("Couldn't save the account"),
                     })
                     return false

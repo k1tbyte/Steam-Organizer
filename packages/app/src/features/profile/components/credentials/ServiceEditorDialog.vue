@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ServiceCredentials } from '@so/core'
-import { FpButton, FpFormField, FpIcon, FpInput, FpModal } from '@so/ui'
+import { TwButton, TwFormField, TwIcon, TwInput, TwModal } from '@tweak/ui'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -15,57 +15,57 @@ const view = reactive(useServiceEditor(props, open))
 </script>
 
 <template>
-    <FpModal
+    <TwModal
         v-model:open="open"
         :title="view.adding ? t('Add service') : t('Edit service')"
         :description="view.adding ? view.count : undefined"
-        width="min(92vw, 27rem)">
+        class="max-w-108!">
         <form id="service-editor" class="flex flex-col gap-4" @submit.prevent="view.save">
-            <FpFormField :label="t('Service')">
+            <TwFormField :label="t('Service')">
                 <ServicePicker v-model="view.service" :taken="view.taken" />
-            </FpFormField>
-            <FpFormField :label="t('Fields')">
+            </TwFormField>
+            <TwFormField :label="t('Fields')">
                 <div class="flex flex-wrap gap-1.5">
-                    <FpButton
+                    <TwButton
                         v-for="chip in view.chips"
                         :key="chip.kind"
+                        :icon="chip.icon"
                         round
-                        size="xs"
+                        size="sm"
                         :variant="chip.on ? 'soft' : 'outline'"
                         :aria-pressed="chip.on"
                         @click="view.toggle(chip.kind)">
-                        <FpIcon :name="chip.icon" />
                         {{ chip.label }}
-                    </FpButton>
+                    </TwButton>
                 </div>
-            </FpFormField>
+            </TwFormField>
             <div v-if="view.inputs.length > 0" class="flex flex-col gap-2">
-                <FpFormField v-for="input in view.inputs" :key="input.kind" :error="input.error">
-                    <FpInput
+                <TwFormField v-for="input in view.inputs" :key="input.kind" :error="input.error">
+                    <TwInput
                         v-model="view.values[input.kind]"
                         :type="input.type"
+                        reveal
                         :aria-label="input.label"
                         :placeholder="t(input.placeholder)">
                         <template #leading>
                             <span class="flex items-center gap-2">
-                                <FpIcon :name="input.icon" />
+                                <TwIcon :name="input.icon" />
                                 <span class="w-21 text-12.5">{{ input.label }}</span>
                             </span>
                         </template>
-                    </FpInput>
-                </FpFormField>
+                    </TwInput>
+                </TwFormField>
             </div>
         </form>
-        <template #footer>
-            <FpButton size="lg" variant="ghost" :label="t('Cancel')" @click="open = false" />
-            <FpButton
-                size="lg"
+        <template #actions>
+            <TwButton variant="outline" :label="t('Cancel')" @click="open = false" />
+            <TwButton
                 type="submit"
                 form="service-editor"
-                color="accent"
+                tone="accent"
                 :disabled="!view.canSave"
                 :loading="view.saving"
                 :label="view.adding ? t('Add service') : t('Save')" />
         </template>
-    </FpModal>
+    </TwModal>
 </template>

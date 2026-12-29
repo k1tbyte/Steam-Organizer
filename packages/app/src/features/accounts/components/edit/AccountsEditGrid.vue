@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpChip, FpIcon } from '@so/ui'
+import { TwIcon } from '@tweak/ui'
 import { toRef, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import CountBadge from '#components/CountBadge.vue'
 
 import { useReorderGrid } from '../../composables/edit/useReorderGrid'
 import type { Account } from '../../model'
@@ -58,27 +59,23 @@ const grid = useReorderGrid(
                     :account="cell.account"
                     :flags="grid.flags.value"
                     :touch="grid.touch.value"
-                    :class="cell.state === 'lifted' && 'surface-opaque shadow-2'" />
+                    :class="cell.state === 'lifted' && 'surface-opaque shadow-pop'" />
                 <span
                     aria-hidden="true"
                     class="absolute z-10 flex touch-none items-center justify-center text-fg-3"
                     :class="grid.touch.value ? 'size-8.5 text-13' : 'size-7 text-12.5'"
                     :style="{ top: grid.cornerInset.value, right: grid.cornerInset.value }"
                     @pointerdown="grid.press($event, cell, true)">
-                    <FpIcon name="icon-[lucide--grip-vertical]" />
+                    <TwIcon name="icon-[lucide--grip-vertical]" />
                 </span>
                 <template v-if="cell.stack">
                     <span
                         v-for="layer in cell.stack.plates"
                         :key="layer"
                         aria-hidden="true"
-                        class="plate surface surface-opaque"
+                        class="plate tw-panel surface-opaque"
                         :class="`plate-${layer}`" />
-                    <FpChip
-                        standalone
-                        size="lg"
-                        :text="cell.stack.count"
-                        class="absolute -top-2 -left-2 z-20 animate-pop" />
+                    <CountBadge :count="cell.stack.count" tone="accent" class="-top-2 -left-2 z-20 h-5! min-w-5! animate-pop text-11! ring-0!" />
                 </template>
             </div>
             <div v-if="grid.marquee.value" class="marquee" :style="grid.marquee.value" />
@@ -110,8 +107,8 @@ const grid = useReorderGrid(
         box-shadow var(--dur-fast) var(--ease-out);
 }
 .picked::after {
-    background-color: color-mix(in oklch, var(--accent) 10%, transparent);
-    box-shadow: inset 0 0 0 2px var(--accent);
+    background-color: color-mix(in oklch, var(--accent-base) 10%, transparent);
+    box-shadow: inset 0 0 0 2px var(--accent-base);
 }
 
 /* The ring follows the card's radius, not the cell's square box. */
@@ -119,7 +116,7 @@ const grid = useReorderGrid(
     outline: none;
 }
 .cell:focus-visible > :first-child {
-    outline: 2px solid var(--accent-ring);
+    outline: 2px solid var(--accent-edge);
     outline-offset: 2px;
 }
 
@@ -154,9 +151,9 @@ const grid = useReorderGrid(
     top: 0;
     left: 0;
     z-index: 3;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--accent-base);
     border-radius: var(--radius-xs);
-    background-color: color-mix(in oklch, var(--accent) 12%, transparent);
+    background-color: color-mix(in oklch, var(--accent-base) 12%, transparent);
     pointer-events: none;
 }
 

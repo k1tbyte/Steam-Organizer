@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, FpPopover, FpScrollArea, tip, useDesktopLayout } from '@so/ui'
+import { TwButton, TwIcon, TwPopover, TwScrollArea, tip } from '@tweak/ui'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useDesktopLayout } from '#core'
 
 import { useCardFields } from '../../composables/useCardFields'
 import CardFieldRows from './CardFieldRows.vue'
@@ -13,50 +14,48 @@ const open = ref(false)
 </script>
 
 <template>
-    <FpPopover
+    <TwPopover
         v-model:open="open"
         sheet
-        :padded="false"
-        placement="bottom-end"
-        width="min(92vw, 21.25rem)"
-        max-height="41rem"
-        :label="t('Card fields')">
-        <FpButton
+        flush
+        align="end"
+        :aria-label="t('Card fields')"
+        class="w-85! max-h-164">
+        <TwButton
             v-if="desktop"
             v-bind="tip(t('Choose what cards show'), { disabled: open })"
-            size="xs"
+            icon="icon-[lucide--panels-top-left]"
+            size="sm"
             variant="ghost"
-            :class="open ? 'bg-hover-hi! text-fg-1!' : 'text-fg-2!'">
-            <FpIcon name="icon-[lucide--panels-top-left]" />
+            :class="open ? 'bg-selected! text-fg-1!' : 'text-fg-2!'">
             {{ t('Card fields') }}
-        </FpButton>
-        <FpButton v-else round size="xs" variant="outline" class="shrink-0" :aria-label="t('Card fields')">
-            <FpIcon name="icon-[lucide--panels-top-left]" />
+        </TwButton>
+        <TwButton v-else icon="icon-[lucide--panels-top-left]" round size="sm" variant="outline" class="shrink-0" :aria-label="t('Card fields')">
             {{ t('Card') }}
-        </FpButton>
+        </TwButton>
 
         <template #content="{ close }">
             <div class="flex items-center gap-2 pt-1 pr-3 pb-2 pl-5 lg:pt-3.5 lg:pr-3.5 lg:pb-2.5 lg:pl-4">
                 <span class="flex-1 font-semibold text-15.5 text-fg-1 lg:text-14">{{ t('Card fields') }}</span>
-                <FpButton variant="ghost" :size="desktop ? 'xs' : 'md'" class="text-fg-3!" @click="reset">
+                <TwButton variant="ghost" :size="desktop ? 'sm' : 'md'" class="text-fg-3!" @click="reset">
                     {{ t('Reset') }}
-                </FpButton>
-                <FpButton v-if="!desktop" size="md" color="accent" :label="t('Done')" @click="close" />
+                </TwButton>
+                <TwButton v-if="!desktop" tone="accent" :label="t('Done')" @click="close" />
             </div>
-            <FpScrollArea v-if="desktop" class="max-h-140">
+            <TwScrollArea v-if="desktop" class="max-h-140">
                 <CardFieldRows />
-            </FpScrollArea>
+            </TwScrollArea>
             <div v-else class="max-h-[calc(76dvh-8.5rem)] overflow-y-auto">
                 <CardFieldRows />
             </div>
             <div
                 v-if="desktop"
                 class="flex items-center gap-2 border-stroke-1 border-t px-4 py-2.5 text-12 text-fg-3">
-                <FpIcon name="icon-[lucide--ruler]" />
+                <TwIcon name="icon-[lucide--ruler]" />
                 {{ t('Card height') }}
                 <span class="flex-1" />
                 <span class="font-mono text-fg-2">{{ cardHeight }}</span>
             </div>
         </template>
-    </FpPopover>
+    </TwPopover>
 </template>

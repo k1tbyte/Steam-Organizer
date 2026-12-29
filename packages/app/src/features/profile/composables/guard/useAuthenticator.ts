@@ -1,8 +1,8 @@
-import { openFilePicker, useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, ref, type UnwrapNestedRefs, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useCloseOnSuccess } from '#core'
+import { openFilePicker, useCloseOnSuccess } from '#core'
 import type { Account } from '#features/accounts'
 import { useMaFile } from '#features/steam-guard'
 
@@ -37,7 +37,7 @@ export function useAuthenticator(account: () => Account) {
         )
         if (done)
             toast.add({
-                color: 'success',
+                tone: 'success',
                 icon: 'icon-[lucide--shield-check]',
                 title: t('Authenticator added'),
                 description: t('Codes now show on the card and in the popup.'),

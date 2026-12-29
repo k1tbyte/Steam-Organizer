@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpCard, FpDropdownMenu, FpEyebrow, FpIcon, tip } from '@so/ui'
+import { TwButton, TwCard, TwEyebrow, TwIcon, TwMenu, tip } from '@tweak/ui'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -17,15 +17,14 @@ const view = reactive(useServicesSection())
         <div>
             <div class="flex items-center gap-3 pt-1.5 pb-3">
                 <span class="flex-1 text-13 text-fg-3">{{ view.summary }}</span>
-                <FpButton size="sm" variant="soft" @click="view.start('new')">
-                    <FpIcon name="icon-[lucide--plus]" />
+                <TwButton icon="icon-[lucide--plus]" size="sm" variant="soft" @click="view.start('new')">
                     {{ t('New service') }}
-                </FpButton>
+                </TwButton>
             </div>
-            <FpCard flush class="divide-y divide-stroke-1">
+            <TwCard flush class="divide-y">
                 <div v-if="view.adding" class="flex min-h-12 items-center gap-3 bg-hover px-4 py-2">
                     <span class="grid size-7 shrink-0 place-items-center text-16 text-fg-3">
-                        <FpIcon name="icon-[lucide--globe]" />
+                        <TwIcon name="icon-[lucide--globe]" />
                     </span>
                     <NameField
                         v-model="view.draft"
@@ -41,11 +40,11 @@ const view = reactive(useServicesSection())
                     :key="row.service.id"
                     class="flex min-h-12 items-center gap-3 px-4 py-2"
                     :class="row.editing && 'bg-hover'">
-                    <FpDropdownMenu :items="row.iconMenu" placement="bottom-start">
-                        <FpButton v-bind="tip(t('Icon'), { label: true })" square size="xs" variant="ghost" class="shrink-0 text-16">
+                    <TwMenu :items="row.iconMenu">
+                        <TwButton v-bind="tip(t('Icon'), { label: true })" square size="sm" variant="ghost" class="shrink-0 text-16">
                             <ServiceIcon :service="row.service" />
-                        </FpButton>
-                    </FpDropdownMenu>
+                        </TwButton>
+                    </TwMenu>
                     <NameField
                         v-if="row.editing"
                         v-model="view.draft"
@@ -62,37 +61,35 @@ const view = reactive(useServicesSection())
                         @click="view.start(row.service.id)">
                         {{ row.service.name }}
                     </button>
-                    <FpButton
+                    <TwButton
                         v-bind="tip(t('Rename'), { label: true })"
+                        icon="icon-[lucide--pencil]"
                         square
-                        size="xs"
+                        size="sm"
                         variant="ghost"
                         class="shrink-0 text-fg-3!"
-                        @click="view.start(row.service.id)">
-                        <FpIcon name="icon-[lucide--pencil]" />
-                    </FpButton>
-                    <FpButton
+                        @click="view.start(row.service.id)" />
+                    <TwButton
                         v-bind="tip(t('Delete'), { label: true })"
+                        icon="icon-[lucide--trash-2]"
                         square
-                        size="xs"
+                        size="sm"
                         variant="ghost"
                         class="shrink-0 text-fg-3!"
-                        @click="view.remove(row.service)">
-                        <FpIcon name="icon-[lucide--trash-2]" />
-                    </FpButton>
+                        @click="view.remove(row.service)" />
                 </div>
                 <p v-if="view.empty" class="px-4 py-6 text-center text-13 text-fg-3">
                     {{ t('Nothing added yet. Add a service the built-in list lacks; an SVG gives it an icon.') }}
                 </p>
-            </FpCard>
+            </TwCard>
         </div>
         <div class="flex flex-col gap-2.5">
-            <FpEyebrow class="ml-0!">{{ t('Built in') }}</FpEyebrow>
+            <TwEyebrow>{{ t('Built in') }}</TwEyebrow>
             <div class="flex flex-wrap gap-1.5">
                 <span
                     v-for="service in view.builtIn"
                     :key="service.id"
-                    class="inline-flex h-7 items-center gap-1.5 rounded-full bg-surface-hi px-2.5 text-12.5 text-fg-2">
+                    class="inline-flex h-7 items-center gap-1.5 rounded-full bg-neutral-soft px-2.5 text-12.5 text-fg-2">
                     <ServiceIcon :service="service" />
                     {{ service.name }}
                 </span>

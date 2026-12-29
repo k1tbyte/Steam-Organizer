@@ -1,8 +1,7 @@
-import { useTimer } from '@so/ui/useTimer'
 import { useEventListener } from '@vueuse/core'
 import { watch } from 'vue'
 
-import { reportError, SECURITY_SETTINGS_STORAGE_KEY } from '#core'
+import { reportError, SECURITY_SETTINGS_STORAGE_KEY, useTimer } from '#core'
 
 import { readActive, writeActive } from '../services/device/keptEntry'
 import { idleLeft, readSecuritySettings } from '../services/device/lockPolicy'

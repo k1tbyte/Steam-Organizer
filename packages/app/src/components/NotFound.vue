@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpEmpty, FpIcon } from '@so/ui'
+import { TwButton, TwEmpty } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 
@@ -8,11 +8,10 @@ const { t } = useI18n()
 
 <template>
     <div class="grid min-h-dvh place-items-center">
-        <FpEmpty :title="t('Page not found')" :description="t('The address does not lead anywhere in the app.')">
-            <template #leading><FpIcon name="icon-[lucide--compass]" /></template>
+        <TwEmpty icon="icon-[lucide--compass]" :title="t('Page not found')" :description="t('The address does not lead anywhere in the app.')">
             <template #actions>
-                <FpButton :as="RouterLink" to="/" color="accent">{{ t('Back to accounts') }}</FpButton>
+                <TwButton :as="RouterLink" to="/" tone="accent">{{ t('Back to accounts') }}</TwButton>
             </template>
-        </FpEmpty>
+        </TwEmpty>
     </div>
 </template>

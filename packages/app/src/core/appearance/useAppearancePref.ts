@@ -1,6 +1,4 @@
-import { type RevealOrigin, revealThemeChange } from '@so/ui/theme-reveal'
-import { type Ref, readonly, ref } from 'vue'
-
+import { type Ref, readonly, ref, triggerRef } from 'vue'
 import { removeStored, writeStored } from '../storage'
 import {
     applyPref,
@@ -12,6 +10,8 @@ import {
     readPref,
 } from './appearance'
 import { restoreBackground } from './background'
+import type { RevealOrigin } from './themeReveal'
+import { revealThemeChange } from './themeReveal'
 
 // One shared ref per pref, so the settings screen and any reader see the same value.
 const states = new Map<PrefName, Ref<string>>()
@@ -39,11 +39,14 @@ export function restoreAppearance(
     root: HTMLElement = document.documentElement,
 ) {
     for (const name of PREF_NAMES) {
-        const reapply = () => applyPref(root, name, stateOf(name).value)
-        reapply()
-        // `system` and `auto` have no stored answer: they follow the device live.
+        const state = stateOf(name)
+        applyPref(root, name, state.value)
+        // `system` and `auto` have no stored answer: they follow the device live, previews too.
         for (const query of prefSpec(name).follows ?? [])
-            matchMedia(query).addEventListener('change', reapply)
+            matchMedia(query).addEventListener('change', () => {
+                applyPref(root, name, state.value)
+                triggerRef(state)
+            })
     }
     if (stateOf('background').value === 'image') void restoreBackground()
 }

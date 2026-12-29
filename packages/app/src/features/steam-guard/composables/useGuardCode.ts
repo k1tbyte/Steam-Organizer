@@ -1,4 +1,4 @@
-import { useHold } from '@so/ui'
+import { useHold } from '@tweak/ui'
 import {
     computed,
     type MaybeRefOrGetter,

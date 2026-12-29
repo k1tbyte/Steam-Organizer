@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpFormField, FpIcon, FpIconTile, FpInput } from '@so/ui'
+import { TwButton, TwFormField, TwIcon, TwIconTile, TwInput } from '@tweak/ui'
 import { onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -15,27 +15,28 @@ onMounted(() => input.value?.focus())
 
 <template>
     <form class="flex flex-1 flex-col items-center justify-center gap-3.5 px-8 pb-6 text-center" @submit.prevent="submit">
-        <FpIconTile size="lg" name="icon-[lucide--lock-keyhole]" class="size-14! text-24! text-fg-1" />
+        <TwIconTile size="lg" icon="icon-[lucide--lock-keyhole]" class="size-14! *:size-6! text-fg-1" />
         <div class="flex flex-col gap-1.5">
             <span class="font-semibold text-18 tracking-title text-fg-1">{{ t('Vault locked') }}</span>
             <span class="text-13 leading-normal text-fg-3 text-pretty">
                 {{ t('Enter your master password. The vault stays unlocked in this browser until you close it.') }}
             </span>
         </div>
-        <FpFormField class="mt-1.5" :error="message">
-            <FpInput
+        <TwFormField class="mt-1.5" :error="message">
+            <TwInput
                 ref="input"
                 v-model="password"
                 class="h-11!"
                 type="password"
+                reveal
                 :aria-label="t('Master password')"
                 :placeholder="t('Master password')">
-                <template #leading><FpIcon name="icon-[lucide--key-round]" /></template>
-            </FpInput>
-        </FpFormField>
-        <FpButton block type="submit" color="accent" size="xl" class="h-11!" :loading="busy">{{ t('Unlock') }}</FpButton>
-        <FpButton variant="ghost" size="sm" class="text-fg-3!" @click="$emit('forgot')">
+                <template #leading><TwIcon name="icon-[lucide--key-round]" /></template>
+            </TwInput>
+        </TwFormField>
+        <TwButton block type="submit" tone="accent" size="lg" class="h-11!" :loading="busy">{{ t('Unlock') }}</TwButton>
+        <TwButton variant="ghost" size="sm" class="text-fg-3!" @click="$emit('forgot')">
             {{ t('Forgot password?') }}
-        </FpButton>
+        </TwButton>
     </form>
 </template>

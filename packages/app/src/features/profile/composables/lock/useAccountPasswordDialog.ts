@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, ref, type UnwrapNestedRefs, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -70,11 +70,11 @@ export function useAccountPasswordDialog(account: () => Account) {
                     failedAttempts.value++
                     return false
                 }
-                toast.add({ color: 'success', title: done })
+                toast.add({ tone: 'success', title: done })
                 return true
             } catch (error) {
                 reportError(error, 'account-lock')
-                toast.add({ color: 'danger', title: failed })
+                toast.add({ tone: 'danger', title: failed })
                 return false
             } finally {
                 saving.value = null

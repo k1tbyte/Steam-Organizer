@@ -1,5 +1,3 @@
-import { DEFAULT_ACCENT } from '@so/ui/accents'
-
 import {
     ACCENT_STORAGE_KEY,
     BACKGROUND_STORAGE_KEY,
@@ -12,6 +10,7 @@ import {
     SURFACE_STORAGE_KEY,
     TINT_STORAGE_KEY,
 } from '../storage'
+import { DEFAULT_ACCENT } from './accents'
 
 interface PrefSpec {
     storageKey: string
@@ -25,7 +24,7 @@ interface PrefSpec {
     fallback: string
     /** Written even at the fallback, for targets with no absent state. */
     always?: boolean
-    /** The value written for one that defers to the device (`system`, `auto`). */
+    /** The theme's word for a stored value: the device's answer (`system`, `auto`) or another name. */
     resolve?: (value: string) => string
     /** Media queries the resolved value follows live. */
     follows?: readonly string[]
@@ -44,10 +43,18 @@ export function resolveMode(value: string): string {
     return matches(LIGHT_QUERY) ? 'light' : 'dark'
 }
 
+const MOTION_LEVELS: Record<string, string> = {
+    gamify: 'full',
+    simple: 'reduced',
+    off: 'none',
+}
+
 /** `auto` is Simple on a touch device or under an OS reduce request, Gamify elsewhere. */
 export function resolveMotion(value: string): string {
-    if (value !== 'auto') return value
-    return CALM_QUERIES.some(matches) ? 'simple' : 'gamify'
+    return (
+        MOTION_LEVELS[value] ??
+        (CALM_QUERIES.some(matches) ? 'reduced' : 'full')
+    )
 }
 
 /** Single source for appearance state: storage key, <html> target, allowed values, default. */
@@ -68,9 +75,10 @@ export const APPEARANCE_PREFS = {
     },
     tint: {
         storageKey: TINT_STORAGE_KEY,
-        target: 'data-tint',
+        target: '--tint',
         values: ['on', 'off'],
         fallback: 'on',
+        resolve: () => '0',
     },
     surface: {
         storageKey: SURFACE_STORAGE_KEY,
@@ -80,13 +88,14 @@ export const APPEARANCE_PREFS = {
     },
     background: {
         storageKey: BACKGROUND_STORAGE_KEY,
-        target: 'data-bg',
+        target: 'data-stage',
         values: ['plain', 'clean', 'noisy', 'grid', 'image'],
         fallback: 'plain',
+        always: true,
     },
     radius: {
         storageKey: RADIUS_STORAGE_KEY,
-        target: '--radius-base',
+        target: '--radius',
         range: [0, 24],
         unit: 'px',
         fallback: '16',
@@ -163,18 +172,24 @@ export function isPrefDefault(name: PrefName, value: string): boolean {
     return value === fallback && always !== true
 }
 
-/** Writes one pref onto <html>; a default value removes its target so CSS falls back. */
+/** What a pref's target holds; null at a default, so CSS falls back. */
+export function prefText(name: PrefName, value: string): string | null {
+    if (isPrefDefault(name, value)) return null
+    const { unit = '', resolve } = prefSpec(name)
+    return (resolve ? resolve(value) : value) + unit
+}
+
+/** Writes one pref onto <html>. */
 export function applyPref(root: AppearanceRoot, name: PrefName, value: string) {
-    const { target, unit, resolve } = prefSpec(name)
-    const written = resolve ? resolve(value) : value
-    const bare = isPrefDefault(name, value)
+    const { target } = prefSpec(name)
+    const text = prefText(name, value)
     if (target.startsWith('--')) {
-        if (bare) root.style.removeProperty(target)
-        else root.style.setProperty(target, written + (unit ?? ''))
+        if (text === null) root.style.removeProperty(target)
+        else root.style.setProperty(target, text)
         return
     }
-    if (bare) root.removeAttribute(target)
-    else root.setAttribute(target, written)
+    if (text === null) root.removeAttribute(target)
+    else root.setAttribute(target, text)
 }
 
 export function readPref<K extends PrefName>(name: K): PrefValue<K> {

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpAlert, FpButton, FpFormField, FpIcon, FpInput, FpModal, FpSegmentedMeter, tip } from '@so/ui'
+import { TwButton, TwCallout, TwFormField, TwIcon, TwInput, TwModal, tip } from '@tweak/ui'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
+import SegmentedMeter from '#components/SegmentedMeter.vue'
 
 import { useSteamPassword } from '../../composables/credentials/useSteamPassword'
 
@@ -13,57 +14,53 @@ const view = reactive(useSteamPassword(() => props.accountId, open))
 </script>
 
 <template>
-    <FpModal v-model:open="open" :title="t('Steam password')" width="min(92vw, 27rem)">
+    <TwModal v-model:open="open" :title="t('Steam password')" class="max-w-108!">
         <form id="steam-password" class="flex flex-col gap-4" @submit.prevent="view.save">
             <div class="flex flex-col gap-2.5">
-                <FpFormField :label="t('New password')">
-                    <FpInput
+                <TwFormField :label="t('New password')">
+                    <TwInput
                         v-model="view.password"
                         :type="view.shown ? 'text' : 'password'"
-                        no-reveal
                         autocomplete="new-password"
-                        class="font-mono">
-                        <template #leading><FpIcon name="icon-[lucide--key-round]" /></template>
+                        class="[&>input]:font-mono!">
+                        <template #leading><TwIcon name="icon-[lucide--key-round]" /></template>
                         <template #trailing>
-                            <FpButton
+                            <TwButton
                                 v-bind="tip(view.shown ? t('Hide') : t('Show'), { label: true })"
+                                :icon="view.shown ? 'icon-[lucide--eye-off]' : 'icon-[lucide--eye]'"
                                 square
-                                size="xs"
+                                size="sm"
                                 variant="ghost"
-                                @click="view.shown = !view.shown">
-                                <FpIcon :name="view.shown ? 'icon-[lucide--eye-off]' : 'icon-[lucide--eye]'" />
-                            </FpButton>
-                            <FpButton v-bind="tip(t('Generate'), { label: true })" square size="xs" variant="ghost" @click="view.generate">
-                                <FpIcon name="icon-[lucide--dices]" />
-                            </FpButton>
+                                @click="view.shown = !view.shown" />
+                            <TwButton v-bind="tip(t('Generate'), { label: true })" icon="icon-[lucide--dices]" square size="sm" variant="ghost" class="-mr-2.25 touch:-mr-1.75" @click="view.generate" />
                         </template>
-                    </FpInput>
-                </FpFormField>
-                <FpSegmentedMeter :value="view.strength.level" :tone="view.strength.tone" :label="view.strength.label" />
+                    </TwInput>
+                </TwFormField>
+                <SegmentedMeter :value="view.strength.level" :tone="view.strength.tone" :label="view.strength.label" />
             </div>
-            <FpAlert :description="t('This updates the copy in the vault. Change it on Steam first, then save here.')" />
+            <TwCallout
+                icon="icon-[lucide--info]"
+                :description="t('This updates the copy in the vault. Change it on Steam first, then save here.')" />
         </form>
-        <template #footer>
-            <FpButton
+        <template #actions>
+            <TwButton
                 as="a"
                 href="https://store.steampowered.com/account/"
                 target="_blank"
                 rel="noopener"
-                size="lg"
                 variant="ghost"
                 class="mr-auto text-accent-ink!">
                 {{ t('Open Steam') }}
-                <FpIcon name="icon-[lucide--arrow-up-right]" />
-            </FpButton>
-            <FpButton size="lg" variant="ghost" :label="t('Cancel')" @click="open = false" />
-            <FpButton
-                size="lg"
+                <TwIcon name="icon-[lucide--arrow-up-right]" />
+            </TwButton>
+            <TwButton variant="outline" :label="t('Cancel')" @click="open = false" />
+            <TwButton
                 type="submit"
                 form="steam-password"
-                color="accent"
+                tone="accent"
                 :disabled="!view.canSave"
                 :loading="view.saving"
                 :label="t('Save')" />
         </template>
-    </FpModal>
+    </TwModal>
 </template>

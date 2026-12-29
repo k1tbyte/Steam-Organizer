@@ -1,13 +1,5 @@
 <script setup lang="ts">
-import {
-    FpAlert,
-    FpAvatar,
-    FpButton,
-    FpChoiceGroup,
-    FpIcon,
-    FpInput,
-    FpLabel,
-} from '@so/ui'
+import { TwButton, TwCallout, TwCover, TwFormField, TwIcon, TwInput, TwRadioGroup } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { useOnboardingFrame } from '../../../composables/onboarding/useOnboardingFrame'
@@ -17,7 +9,7 @@ import OnboardingStep from '../OnboardingStep.vue'
 import StorageChoice from './StorageChoice.vue'
 
 const { t } = useI18n()
-const { desktop, fieldSize, buttonSize } = useOnboardingFrame()
+const { desktop, fieldSize } = useOnboardingFrame()
 const {
     draft,
     options,
@@ -42,83 +34,82 @@ const {
                 : t('Pick one of several when unlocking.')
         "
         back="/welcome">
-        <div class="flex flex-col gap-1.5">
-            <FpLabel v-if="desktop" for="vault-name">{{ t('Vault name') }}</FpLabel>
-            <FpInput
-                id="vault-name"
+        <TwFormField :label="desktop ? t('Vault name') : undefined">
+            <TwInput
                 v-model="draft.name"
                 :size="fieldSize"
                 :maxlength="MAX_VAULT_NAME_LENGTH"
                 :aria-label="t('Vault name')"
                 :placeholder="t('Main vault')">
-                <template #leading><FpIcon name="icon-[lucide--vault]" /></template>
-            </FpInput>
-        </div>
+                <template #leading><TwIcon name="icon-[lucide--vault]" /></template>
+            </TwInput>
+        </TwFormField>
 
-        <div class="flex flex-col gap-1.5">
-            <FpLabel>{{ t('Where to keep it') }}</FpLabel>
-            <FpChoiceGroup v-model="draft.location" class="flex flex-col gap-1.5">
+        <TwFormField :label="t('Where to keep it')">
+            <TwRadioGroup v-model="draft.location">
                 <StorageChoice v-for="option in options" :key="option.value" :option />
-            </FpChoiceGroup>
-        </div>
+            </TwRadioGroup>
+        </TwFormField>
 
         <template v-if="draft.location === 'drive'">
-            <FpButton
+            <TwButton
                 v-if="!signedIn"
+                icon="icon-[simple-icons--google]"
                 block
                 variant="soft"
-                :size="buttonSize"
+                size="lg"
+                class="main-button"
                 :loading="connecting"
                 @click="signIn">
-                <FpIcon name="icon-[simple-icons--google]" aria-hidden="true" />
                 {{ t('Sign in with Google') }}
-            </FpButton>
-            <div v-else class="flex h-13 items-center gap-3 rounded bg-surface-hi py-0 pr-1.5 pl-2.5">
-                <FpAvatar round :alt="account?.name" />
+            </TwButton>
+            <div v-else class="flex h-13 items-center gap-3 rounded bg-neutral-soft py-0 pr-1.5 pl-2.5">
+                <TwCover round size="sm" :name="account?.name ?? ''" />
                 <span class="flex min-w-0 flex-1 flex-col gap-px">
                     <span class="truncate font-medium text-13.5 text-fg-1">{{ account?.email }}</span>
                     <span class="text-12 text-fg-3">
                         {{ t("The vault file goes to the app's Drive folder") }}
                     </span>
                 </span>
-                <FpButton variant="ghost" size="sm" @click="changeAccount">{{ t('Change') }}</FpButton>
+                <TwButton variant="ghost" size="sm" @click="changeAccount">{{ t('Change') }}</TwButton>
             </div>
         </template>
 
         <template v-else-if="draft.location === 'folder'">
-            <FpButton
+            <TwButton
                 v-if="!draft.folderChosen"
+                icon="icon-[lucide--folder-search]"
                 block
                 variant="soft"
-                :size="buttonSize"
+                size="lg"
+                class="main-button"
                 @click="toggleFolder">
-                <FpIcon name="icon-[lucide--folder-search]" aria-hidden="true" />
                 {{ t('Choose folder…') }}
-            </FpButton>
-            <div v-else class="flex h-13 items-center gap-3 rounded bg-surface-hi py-0 pr-1.5 pl-3">
-                <FpIcon name="icon-[simple-icons--obsidian]" class="text-17 text-fg-2" aria-hidden="true" />
+            </TwButton>
+            <div v-else class="flex h-13 items-center gap-3 rounded bg-neutral-soft py-0 pr-1.5 pl-3">
+                <TwIcon name="icon-[simple-icons--obsidian]" class="text-17 text-fg-2" aria-hidden="true" />
                 <span class="flex min-w-0 flex-1 flex-col gap-px">
                     <span class="truncate font-medium font-mono text-13 text-fg-1">{{ folderPath }}</span>
                     <span class="text-12 text-fg-3">
                         {{ t('Sync it with Obsidian Sync, git or Syncthing') }}
                     </span>
                 </span>
-                <FpButton variant="ghost" size="sm" @click="toggleFolder">{{ t('Change') }}</FpButton>
+                <TwButton variant="ghost" size="sm" @click="toggleFolder">{{ t('Change') }}</TwButton>
             </div>
         </template>
 
-        <FpAlert v-else>
+        <TwCallout v-else icon="icon-[lucide--info]">
             {{
                 desktop
                     ? t('Only this browser has it. If the browser data is cleared, the vault is gone. You can move it to Google Drive later.')
                     : t('Only this browser has it. Clearing browser data deletes the vault.')
             }}
-        </FpAlert>
+        </TwCallout>
 
         <template #cta>
-            <FpButton block color="accent" :size="buttonSize" :disabled="!ready" @click="next">
+            <TwButton block tone="accent" size="lg" class="main-button" :disabled="!ready" @click="next">
                 {{ t('Continue') }}
-            </FpButton>
+            </TwButton>
         </template>
     </OnboardingStep>
 </template>

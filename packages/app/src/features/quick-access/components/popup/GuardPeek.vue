@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpCountdownRing, FpIcon, tip } from '@so/ui'
+import { TwIcon, tip } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import CountdownRing from '#components/CountdownRing.vue'
 
 import { useGuardCode } from '#features/steam-guard'
 
@@ -28,10 +29,10 @@ const hint = computed(() =>
         type="button"
         :aria-label="hint"
         class="flex h-7 shrink-0 cursor-pointer touch-none items-center gap-1.5 rounded pr-2 pl-1.5 text-fg-1 transition-colors duration-fast select-none"
-        :class="holding ? 'bg-accent-soft' : 'bg-surface-hi'"
+        :class="holding ? 'bg-accent-soft' : 'bg-neutral-soft'"
         @click="locked && $emit('unlock')">
-        <FpIcon v-if="locked" name="icon-[lucide--lock]" class="text-12 text-fg-3" />
-        <FpCountdownRing v-else :value="remaining" :size="12" />
+        <TwIcon v-if="locked" name="icon-[lucide--lock]" class="text-12 text-fg-3" />
+        <CountdownRing v-else :value="remaining" :size="12" />
         <span class="w-12 text-left font-mono font-semibold text-12.5 tracking-[0.1em]">{{ shown }}</span>
     </button>
 </template>

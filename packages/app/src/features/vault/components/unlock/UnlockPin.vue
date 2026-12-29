@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { FpButton, FpFormField, FpPinInput, FpShake, useDesktopLayout } from '@so/ui'
+import { TwButton, TwFormField, TwPinInput } from '@tweak/ui'
 import { onMounted, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import ShakeOnChange from '#components/ShakeOnChange.vue'
+import { useDesktopLayout } from '#core'
 
 import { PIN_LENGTH } from '../../services/device/pinAttempts'
 import FieldNote from '../FieldNote.vue'
@@ -38,30 +40,30 @@ watch(
 
 <template>
     <div v-if="desktop" class="flex flex-col gap-2.5">
-        <FpShake :trigger="attempts">
-            <FpFormField :error="message !== ''">
-                <FpPinInput
+        <ShakeOnChange :trigger="attempts">
+            <TwFormField :error="message !== ''">
+                <TwPinInput
                     ref="cells"
                     masked
-                    size="lg"
+                    :aria-label="t('PIN')"
                     :length="PIN_LENGTH"
                     :model-value="pin"
                     @update:model-value="$emit('input', $event)" />
-            </FpFormField>
-        </FpShake>
+            </TwFormField>
+        </ShakeOnChange>
         <FieldNote v-if="message">{{ message }}</FieldNote>
         <div class="flex items-center justify-center gap-1.5 text-12.5 text-fg-3">
             {{ t('6-digit PIN for this device') }}
-            <span class="size-0.75 rounded-full bg-fg-faint" />
-            <FpButton variant="link" color="accent" @click="$emit('usePassword')">
+            <span class="size-0.75 rounded-full bg-fg-4" />
+            <TwButton variant="link" tone="accent" @click="$emit('usePassword')">
                 {{ t('Forgot PIN?') }}
-            </FpButton>
+            </TwButton>
         </div>
     </div>
     <div v-else class="flex min-h-0 flex-1 flex-col">
         <div class="flex min-h-0 flex-1 flex-col items-center justify-center gap-3.5 px-5">
             <span class="font-title text-20 text-fg-1">{{ t('Enter PIN') }}</span>
-            <FpShake :trigger="attempts" class="flex gap-3.5 py-1">
+            <ShakeOnChange :trigger="attempts" class="flex gap-3.5 py-1">
                 <span
                     v-for="index in PIN_LENGTH"
                     :key="index"
@@ -70,8 +72,8 @@ watch(
                         message ? 'ring-danger' : 'ring-stroke-2',
                         index <= pin.length && 'bg-fg-1',
                     ]" />
-            </FpShake>
-            <span class="min-h-5 max-w-75 text-center text-12.5 text-danger leading-snug">{{ message }}</span>
+            </ShakeOnChange>
+            <span class="min-h-5 max-w-75 text-center text-12.5 text-danger-ink leading-snug">{{ message }}</span>
         </div>
         <PinKeypad
             class="shrink-0 pb-4.5"
@@ -81,9 +83,9 @@ watch(
             @delete="$emit('delete')"
             @bio="$emit('bio')" />
         <div class="safe-pb flex shrink-0 justify-center pb-1.5">
-            <FpButton variant="ghost" color="accent" size="xl" @click="$emit('usePassword')">
+            <TwButton variant="ghost" tone="accent" size="lg" @click="$emit('usePassword')">
                 {{ t('Use master password') }}
-            </FpButton>
+            </TwButton>
         </div>
     </div>
 </template>

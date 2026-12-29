@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { FpButton, FpFormField, FpIcon, FpInput, FpModal, FpShake } from '@so/ui'
+import { TwButton, TwFormField, TwIcon, TwInput, TwModal } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import ShakeOnChange from '#components/ShakeOnChange.vue'
 
 import { useEnableHello } from './useEnableHello'
 
@@ -10,36 +11,36 @@ const view = useEnableHello(open)
 </script>
 
 <template>
-    <FpModal
+    <TwModal
         v-model:open="open"
         :title="t('Turn on {hello}', { hello: view.label.value })"
-        width="min(92vw, 30rem)">
+        class="max-w-120!">
         <form id="enable-hello" class="flex flex-col gap-4" @submit.prevent="view.submit">
             <p class="text-13 leading-snug text-fg-3">
                 {{ t('Confirm your master password, then {hello} asks once to make a passkey on this device. The master password still works everywhere.', { hello: view.label.value }) }}
             </p>
-            <FpFormField :label="t('Master password')" :error="view.error.value">
-                <FpShake :trigger="view.failedAttempts.value">
-                    <FpInput
+            <TwFormField :label="t('Master password')" :error="view.error.value">
+                <ShakeOnChange :trigger="view.failedAttempts.value">
+                    <TwInput
                         v-model="view.password.value"
                         type="password"
+                        reveal
                         autocomplete="current-password"
                         :placeholder="t('Master password')">
-                        <template #leading><FpIcon name="icon-[lucide--key-round]" /></template>
-                    </FpInput>
-                </FpShake>
-            </FpFormField>
+                        <template #leading><TwIcon name="icon-[lucide--key-round]" /></template>
+                    </TwInput>
+                </ShakeOnChange>
+            </TwFormField>
         </form>
-        <template #footer>
-            <FpButton size="lg" variant="ghost" :label="t('Cancel')" @click="open = false" />
-            <FpButton
-                size="lg"
+        <template #actions>
+            <TwButton variant="outline" :label="t('Cancel')" @click="open = false" />
+            <TwButton
                 type="submit"
                 form="enable-hello"
-                color="accent"
+                tone="accent"
                 :disabled="view.password.value === ''"
                 :loading="view.saving.value"
                 :label="t('Turn on')" />
         </template>
-    </FpModal>
+    </TwModal>
 </template>

@@ -1,4 +1,4 @@
-import type { TabsItem } from '@so/ui'
+import type { TabItem } from '@tweak/ui'
 import { computed, type MaybeRefOrGetter, ref, toValue, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -16,16 +16,15 @@ export function useProfileTabs(
     },
 ) {
     const { t } = useI18n()
-    const active = ref<string | number>('summary')
+    const active = ref('summary')
 
-    const items = computed<TabsItem[]>(() => {
+    const items = computed<TabItem<string>[]>(() => {
         const { stats } = toValue(details)
         const icon = (name: string) =>
             toValue(options.icons) ? name : undefined
-        const tabs: TabsItem[] = [
+        const tabs: TabItem<string>[] = [
             {
                 value: 'summary',
-                slot: 'summary',
                 label: t('Summary'),
                 icon: icon('icon-[lucide--layout-grid]'),
             },
@@ -34,14 +33,12 @@ export function useProfileTabs(
             tabs.push(
                 {
                     value: 'games',
-                    slot: 'games',
                     label: t('Games'),
                     icon: icon('icon-[lucide--gamepad-2]'),
                     count: stats?.games,
                 },
                 {
                     value: 'friends',
-                    slot: 'friends',
                     label: t('Friends'),
                     icon: icon('icon-[lucide--users]'),
                     count: stats?.friends ?? undefined,
@@ -50,7 +47,6 @@ export function useProfileTabs(
         if (toValue(account).guard && !toValue(options.guardHidden))
             tabs.push({
                 value: 'guard',
-                slot: 'guard',
                 label: t('Steam Guard'),
                 icon: icon('icon-[lucide--shield-check]'),
             })

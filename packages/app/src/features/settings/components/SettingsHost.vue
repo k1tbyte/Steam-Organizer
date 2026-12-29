@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { useDesktopLayout, useOpenedOnce } from '@so/ui'
 import { defineAsyncComponent } from 'vue'
+import { useDesktopLayout } from '#core'
+import { useOpenedOnce } from '../composables/useOpenedOnce'
 
 import { useSettingsLayoutSync } from '../composables/useSettingsLayoutSync'
 import { useSettingsOverlay } from '../composables/useSettingsOverlay'

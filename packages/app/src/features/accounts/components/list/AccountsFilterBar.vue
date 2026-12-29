@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, tip, useDesktopLayout } from '@so/ui'
+import { TwButton, tip } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useScrollTop } from '#core'
+import { useDesktopLayout, useScrollTop } from '#core'
 
 import { useEditMode } from '../../composables/edit/useEditMode'
 import { useBulkRefresh } from '../../composables/refresh/useBulkRefresh'
@@ -27,7 +27,7 @@ const scrolled = computed(() => top.value > 0)
 <template>
     <div
         class="shrink-0 border-b transition-colors duration-fast"
-        :class="scrolled ? 'border-stroke-1 bg-canvas-elev backdrop-surface' : 'border-transparent'">
+        :class="scrolled ? 'border-stroke-1 tw-bar' : 'border-transparent'">
         <EditBar v-if="edit.open.value" />
         <div v-else-if="desktop" class="flex items-center gap-1.5 px-u-6 py-u-3.5">
             <span class="mr-1 text-12.5 text-fg-3">{{ t('Bans') }}</span>
@@ -37,26 +37,24 @@ const scrolled = computed(() => top.value > 0)
             <SortMenu />
             <span class="flex-1" />
             <CardFieldsPanel />
-            <FpButton
+            <TwButton
                 v-bind="tip(t('Edit mode'), { label: true })"
+                icon="icon-[lucide--square-pen]"
                 square
                 size="sm"
                 variant="ghost"
                 class="text-fg-3!"
-                @click="edit.show()">
-                <FpIcon name="icon-[lucide--square-pen]" />
-            </FpButton>
-            <FpButton
+                @click="edit.show()" />
+            <TwButton
                 v-if="bulk.available"
                 v-bind="tip(t('Refresh all'), { label: true })"
+                icon="icon-[lucide--refresh-cw]"
                 square
                 size="sm"
                 variant="ghost"
                 class="text-fg-3!"
                 :disabled="bulk.running.value"
-                @click="bulk.refreshAll">
-                <FpIcon name="icon-[lucide--refresh-cw]" />
-            </FpButton>
+                @click="bulk.refreshAll" />
             <TransferMenu />
         </div>
         <div v-else class="flex items-center gap-1.5 overflow-x-auto overflow-y-hidden px-4 py-2.5">
@@ -67,26 +65,24 @@ const scrolled = computed(() => top.value > 0)
             <span class="mx-0.5 h-5 w-px shrink-0 bg-stroke-1" />
             <CardFieldsPanel />
             <span class="mx-0.5 h-5 w-px shrink-0 bg-stroke-1" />
-            <FpButton
+            <TwButton
+                icon="icon-[lucide--square-pen]"
                 :aria-label="t('Edit mode')"
                 square
                 size="sm"
                 variant="ghost"
                 class="shrink-0 text-fg-3!"
-                @click="edit.show()">
-                <FpIcon name="icon-[lucide--square-pen]" />
-            </FpButton>
-            <FpButton
+                @click="edit.show()" />
+            <TwButton
                 v-if="bulk.available"
+                icon="icon-[lucide--refresh-cw]"
                 :aria-label="t('Refresh all')"
                 square
                 size="sm"
                 variant="ghost"
                 class="shrink-0 text-fg-3!"
                 :disabled="bulk.running.value"
-                @click="bulk.refreshAll">
-                <FpIcon name="icon-[lucide--refresh-cw]" />
-            </FpButton>
+                @click="bulk.refreshAll" />
         </div>
     </div>
 </template>

@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui/useToast'
+import { useToast } from '@tweak/ui/toast'
 import { useI18n } from 'vue-i18n'
 
 import { reportError } from '#core'
@@ -35,12 +35,12 @@ export function useUndoDelete() {
             await undo()
         } catch (error) {
             reportError(error, scope)
-            toast.add({ color: 'danger', title: t("Couldn't restore") })
+            toast.add({ tone: 'danger', title: t("Couldn't restore") })
             return
         }
         if (restored && unlocked())
             toast.add({
-                color: 'success',
+                tone: 'success',
                 icon: 'icon-[lucide--undo-2]',
                 ...restored,
             })
@@ -52,7 +52,7 @@ export function useUndoDelete() {
             undo = await deletion.remove()
         } catch (error) {
             reportError(error, deletion.scope)
-            toast.add({ color: 'danger', title: deletion.failed })
+            toast.add({ tone: 'danger', title: deletion.failed })
             return
         }
         if (!unlocked()) return
@@ -61,7 +61,6 @@ export function useUndoDelete() {
             description: (seconds) => t('Undo for {seconds} s', { seconds }),
             icon: 'icon-[lucide--trash-2]',
             duration: UNDO_MS,
-            progress: true,
             action: {
                 label: t('Undo'),
                 onClick: () => void restore(undo, deletion),

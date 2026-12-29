@@ -19,7 +19,7 @@ The rules in `.claude/rules/` (structure, vue, styling) load as you touch files;
 2. `mocks.ts` - samples for every block without a source yet (`core/mock/README.md`), variants for empty / one / many / long copy / error.
 3. `services/` - framework-free logic with a unit test next to it.
 4. `composables/` - one view-model per screen or widget: UI state, `useMock` reads, named intents.
-5. `components/` - render the view-model; async regions through `FpAsyncView`, every string through `t()`. A modal or drawer opens through `useQueryOverlay`, its key owned by the view-model behind it.
+5. `components/` - render the view-model; async regions through `TwAsyncView`, every string through `t()`. A modal or drawer opens through `useQueryOverlay`, its key owned by the view-model behind it.
 6. `routes.ts` - its routes with lazy components, added to `router.ts`.
 7. `index.ts` - export only what other code imports: entry components, composables other features need, routes.
 8. `README.md` - the `## Mocks` table.

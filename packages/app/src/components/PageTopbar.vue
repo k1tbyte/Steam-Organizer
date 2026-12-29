@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { useDesktopLayout } from '@so/ui'
 import { computed } from 'vue'
 
-import { usePageActive, useTopbarOutlets } from '#core'
+import { useDesktopLayout, usePageActive, useTopbarOutlets } from '#core'
 
 defineProps<{ title: string; count?: string }>()
 

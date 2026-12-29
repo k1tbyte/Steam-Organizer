@@ -1,5 +1,5 @@
-import { useTimer } from '@so/ui/useTimer'
 import { shallowRef } from 'vue'
+import { useTimer } from './browser/useTimer'
 
 import { reportError } from './reportError'
 

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { type Look, parseLook, sameLook } from './look'
+import { type Look, lookTheme, parseLook, sameLook } from './look'
 
 const night: Look = {
     mode: 'dark',
@@ -34,6 +34,16 @@ it('reads a stored look, a missing or odd setting as its default', () => {
         density: 'comfortable',
         blur: '0',
         dim: '40',
+    })
+})
+
+it('gives a look as an element theme, defaults left to the theme', () => {
+    expect(lookTheme({ ...night, tint: 'off', radius: '8' })).toEqual({
+        'data-theme': '',
+        'data-mode': 'dark',
+        'data-surface': 'glass',
+        'data-stage': 'image',
+        style: { '--dim': '0.4', '--tint': '0', '--radius': '8px' },
     })
 })
 

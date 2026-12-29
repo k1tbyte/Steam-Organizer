@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpFormField, FpIcon, FpInput } from '@so/ui'
+import { TwButton, TwFormField, TwIcon, TwInput } from '@tweak/ui'
 import { onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -33,8 +33,8 @@ onMounted(() => input.value?.focus())
                 <PresetPreview :look :image />
                 <span v-if="caption" class="text-11.5 text-fg-3">{{ caption }}</span>
             </div>
-            <FpFormField :label="t('Preset name')" :error="nameError" :help="note" class="min-w-0 flex-1">
-                <FpInput
+            <TwFormField :label="t('Preset name')" :error="nameError" :description="note" class="min-w-0 flex-1">
+                <TwInput
                     ref="input"
                     v-model="draft"
                     :maxlength="MAX_PRESET_NAME"
@@ -42,14 +42,14 @@ onMounted(() => input.value?.focus())
                     @submit="emit('submit')"
                     @keydown.esc.prevent.stop="emit('cancel')">
                     <template #leading>
-                        <FpIcon name="icon-[lucide--tag]" />
+                        <TwIcon name="icon-[lucide--tag]" />
                     </template>
-                </FpInput>
-            </FpFormField>
+                </TwInput>
+            </TwFormField>
         </div>
         <div class="flex justify-end gap-2 max-lg:grid max-lg:grid-cols-2">
-            <FpButton variant="ghost" :label="t('Cancel')" @click="emit('cancel')" />
-            <FpButton color="accent" variant="solid" :label="submitLabel" :disabled="!canSubmit" @click="emit('submit')" />
+            <TwButton variant="ghost" :label="t('Cancel')" @click="emit('cancel')" />
+            <TwButton tone="accent" variant="solid" :label="submitLabel" :disabled="!canSubmit" @click="emit('submit')" />
         </div>
     </div>
 </template>

@@ -1,5 +1,5 @@
 import { isSteamKey, SETTINGS_ID, withSteamKey } from '@so/core'
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -38,7 +38,7 @@ export function useSteamAccess() {
         } catch (error) {
             reportError(error, 'onboarding')
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: t("Couldn't save the API key. Add it in Settings."),
             })
         }
@@ -66,7 +66,7 @@ export function useSteamAccess() {
         } catch (error) {
             reportError(error, 'onboarding')
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: t("Couldn't save the vault on this device"),
             })
         } finally {

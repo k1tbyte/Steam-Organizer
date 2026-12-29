@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpIcon, openContextMenuFrom, tip } from '@so/ui'
+import { openContextMenuFrom, TwButton, tip } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 
@@ -15,37 +15,33 @@ function openMenu(event: MouseEvent) {
 
 <!-- Desktop shows both actions; a touch card opens the list's context menu, which holds them all. -->
 <template>
-    <FpButton
+    <TwButton
         v-if="touch"
+        icon="icon-[lucide--ellipsis-vertical]"
         square
-        size="md"
         variant="ghost"
         class="-mr-1.5"
         aria-haspopup="menu"
         aria-expanded="false"
         :aria-label="t('More actions')"
-        @click="openMenu">
-        <FpIcon name="icon-[lucide--ellipsis-vertical]" />
-    </FpButton>
+        @click="openMenu" />
     <div v-else class="flex shrink-0 gap-0.5">
-        <FpButton
+        <TwButton
             v-bind="tip(t('Open profile'), { label: true })"
+            icon="icon-[lucide--external-link]"
             :as="RouterLink"
             :to="profilePath"
             square
-            size="xs"
+            size="sm"
             variant="ghost"
-            class="text-fg-3!">
-            <FpIcon name="icon-[lucide--external-link]" />
-        </FpButton>
-        <FpButton
+            class="text-fg-3!" />
+        <TwButton
             v-bind="tip(t('Delete'), { label: true })"
+            icon="icon-[lucide--trash-2]"
             square
-            size="xs"
+            size="sm"
             variant="ghost"
-            class="text-fg-3! hover:bg-danger-soft! hover:text-danger!"
-            @click="emit('delete')">
-            <FpIcon name="icon-[lucide--trash-2]" />
-        </FpButton>
+            class="text-fg-3! hover:bg-danger-soft! hover:text-danger-ink!"
+            @click="emit('delete')" />
     </div>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { FpAlert, FpButton, FpConfirmModal, FpFormField, FpIcon, FpInput, FpModal, FpShake } from '@so/ui'
+import { TwButton, TwCallout, TwConfirm, TwFormField, TwIcon, TwInput, TwModal } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import ShakeOnChange from '#components/ShakeOnChange.vue'
 
 import type { VaultImport } from '../../composables/transfer/useImportVault'
 
@@ -10,51 +11,53 @@ const { t } = useI18n()
 
 <!-- One import, three asks: replace this vault (a warning), the file's own password, a preview of what joins. -->
 <template>
-    <FpConfirmModal
+    <TwConfirm
         v-model:open="importing.replaceOpen"
         :title="importing.replaceTitle"
         :description="t('Every account here is replaced by the file\'s, and those it lacks are deleted. Other devices follow at their next sync.')"
         :confirm-label="t('Replace')"
-        :cancel-label="t('Cancel')"
-        confirm-color="danger"
+        tone="danger"
         :error="importing.error"
         :pending="importing.pending"
         @confirm="importing.confirm" />
-    <FpModal
+    <TwModal
         v-model:open="importing.passwordOpen"
         :title="importing.passwordTitle"
         :description="importing.passwordHint"
-        width="min(92vw, 26rem)">
+        class="max-w-104!">
         <form id="import-password" @submit.prevent="importing.submitPassword">
-            <FpFormField :label="t('File password')" :error="importing.passwordError">
-                <FpShake :trigger="importing.failedAttempts">
-                    <FpInput v-model="importing.password" type="password" autocomplete="off">
-                        <template #leading><FpIcon name="icon-[lucide--key-round]" /></template>
-                    </FpInput>
-                </FpShake>
-            </FpFormField>
+            <TwFormField :label="t('File password')" :error="importing.passwordError">
+                <ShakeOnChange :trigger="importing.failedAttempts">
+                    <TwInput v-model="importing.password" type="password" reveal autocomplete="off">
+                        <template #leading><TwIcon name="icon-[lucide--key-round]" /></template>
+                    </TwInput>
+                </ShakeOnChange>
+            </TwFormField>
         </form>
-        <template #footer>
-            <FpButton size="lg" variant="ghost" :label="t('Cancel')" @click="importing.passwordOpen = false" />
-            <FpButton
-                size="lg"
+        <template #actions>
+            <TwButton variant="outline" :label="t('Cancel')" @click="importing.passwordOpen = false" />
+            <TwButton
                 type="submit"
                 form="import-password"
-                color="accent"
+                tone="accent"
                 :disabled="!importing.canOpen"
                 :loading="importing.pending"
                 :label="t('Open')" />
         </template>
-    </FpModal>
-    <FpConfirmModal
+    </TwModal>
+    <TwConfirm
         v-model:open="importing.previewOpen"
         :title="importing.previewTitle"
         :description="importing.previewHint"
         :confirm-label="t('Import')"
-        :cancel-label="t('Cancel')"
         :error="importing.error"
         :pending="importing.pending"
         @confirm="importing.confirm">
-        <FpAlert v-if="importing.lockedNote" color="warning" :description="importing.lockedNote" />
-    </FpConfirmModal>
+        <TwCallout
+            v-if="importing.lockedNote"
+            tone="warning"
+            role="alert"
+            icon="icon-[lucide--triangle-alert]"
+            :description="importing.lockedNote" />
+    </TwConfirm>
 </template>

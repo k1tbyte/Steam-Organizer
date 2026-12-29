@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { FpButton, FpDrawer, FpFormRow, FpIcon, useDesktopLayout } from '@so/ui'
+import { TwButton, TwDrawer, TwFormRow } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
+import { useDesktopLayout } from '#core'
 
 import { usePresetsBlock } from '../composables/usePresetsBlock'
 import FollowStrip from './FollowStrip.vue'
@@ -14,20 +15,19 @@ const desktop = useDesktopLayout()
 
 <template>
     <div class="flex flex-col gap-3 pb-3.5">
-        <FpFormRow
-            plain
+        <TwFormRow
             :label="t('Presets')"
             :description="t('Named looks, shared by every device of this vault. Language and motion stay on each device.')">
-            <FpButton
+            <TwButton
+                icon="icon-[lucide--plus]"
                 variant="soft"
                 size="sm"
                 class="max-lg:w-full"
                 @click="view.saving.value ? view.cancel() : view.startSave()">
-                <FpIcon name="icon-[lucide--plus]" />
                 {{ t('Save current as preset') }}
-            </FpButton>
-        </FpFormRow>
-        <div v-if="desktop && view.saving.value" class="rounded bg-surface-hi p-3.5">
+            </TwButton>
+        </TwFormRow>
+        <div v-if="desktop && view.saving.value" class="rounded bg-neutral-soft p-3.5">
             <PresetNameForm
                 v-model="view.draft.value"
                 :look="view.current.value.look"
@@ -66,7 +66,7 @@ const desktop = useDesktopLayout()
             @update="view.updateFollowed"
             @save-new="view.startSave"
             @revert="view.revert" />
-        <FpDrawer
+        <TwDrawer
             v-if="!desktop"
             :open="view.sheet.value !== null"
             :title="view.sheet.value?.title ?? ''"
@@ -83,6 +83,6 @@ const desktop = useDesktopLayout()
                 :can-submit="view.canSubmit.value"
                 @submit="view.submit"
                 @cancel="view.cancel" />
-        </FpDrawer>
+        </TwDrawer>
     </div>
 </template>

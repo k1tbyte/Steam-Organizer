@@ -1,4 +1,4 @@
-import type { MenuGroup } from '@so/ui'
+import type { MenuGroup } from '@tweak/ui'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'

@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { useDesktopLayout } from '@so/ui'
 import { computed, shallowRef } from 'vue'
 
-import { type PageContext, providePage, provideSettingsLink, useTopbarOutlets } from '#core'
+import { type PageContext, providePage, provideSettingsLink, useDesktopLayout, useTopbarOutlets } from '#core'
 import { useAutoSync } from '#features/backups'
 import { useFollowPreset } from '#features/presets'
 import { type SectionKey, SettingsHost, useSettingsEntry } from '#features/settings'

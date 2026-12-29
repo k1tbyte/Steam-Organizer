@@ -1,5 +1,17 @@
-import { type PrefName, type PrefValue, parsePref } from './appearance'
-import { BLUR_DEFAULT, BLUR_MAX, DIM_DEFAULT, DIM_MAX } from './background'
+import {
+    type PrefName,
+    type PrefValue,
+    parsePref,
+    prefSpec,
+    prefText,
+} from './appearance'
+import {
+    BLUR_DEFAULT,
+    BLUR_MAX,
+    DIM_DEFAULT,
+    DIM_MAX,
+    dimValue,
+} from './background'
 
 /** The settings a preset holds; motion and language stay with the device. */
 export const LOOK_PREFS = [
@@ -38,6 +50,21 @@ export function parseLook(stored: unknown): Look {
         blur: amount(raw.blur, BLUR_MAX, BLUR_DEFAULT),
         dim: amount(raw.dim, DIM_MAX, DIM_DEFAULT),
     }
+}
+
+/** The look as an element's own theme (`data-theme`): what <html> gets for it, to bind on a preview. */
+export function lookTheme(look: Look) {
+    const attributes: Record<string, string> = { 'data-theme': '' }
+    const style: Record<string, string> = {
+        '--dim': dimValue(Number(look.dim)),
+    }
+    for (const name of LOOK_PREFS) {
+        const { target } = prefSpec(name)
+        const text = prefText(name, look[name])
+        if (text !== null)
+            (target.startsWith('--') ? style : attributes)[target] = text
+    }
+    return { ...attributes, style }
 }
 
 /** Blur and dim count only on an Image background. */

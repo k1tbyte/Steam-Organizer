@@ -6,11 +6,11 @@ import {
     withPictures,
     writeRecords,
 } from '@so/core'
-import { saveFile, useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, type Ref, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { reportError, usePasswordFields } from '#core'
+import { reportError, saveFile, usePasswordFields } from '#core'
 import { useVaultSession } from '#features/vault'
 
 import { partialRecords } from '../../services/transfer/partialRecords'
@@ -114,7 +114,7 @@ export function useExportVault(
             )
             open.value = false
             toast.add({
-                color: 'success',
+                tone: 'success',
                 title: ids ? t('Accounts exported') : t('Vault exported'),
                 description: saved,
             })
@@ -124,7 +124,7 @@ export function useExportVault(
                 return fields.refuse(t('Wrong master password'))
             reportError(error, 'accounts-export')
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: ids
                     ? t("Couldn't export the accounts")
                     : t("Couldn't export the vault"),

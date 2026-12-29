@@ -1,15 +1,5 @@
 <script setup lang="ts">
-import {
-    FpButton,
-    FpDot,
-    FpDropdownMenu,
-    FpFormField,
-    FpIcon,
-    FpInput,
-    FpSpinner,
-    type MenuEntries,
-    tip,
-} from '@so/ui'
+import { type MenuEntries, TwButton, TwDot, TwFormField, TwIcon, TwInput, TwMenu, TwSpinner, tip } from '@tweak/ui'
 import { useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -37,8 +27,8 @@ const PICTURE_ICONS = {
 const PICTURE_TONES = {
     loading: 'text-fg-3',
     waiting: 'text-fg-3',
-    offline: 'text-warning',
-    missing: 'text-danger',
+    offline: 'text-warning-ink',
+    missing: 'text-danger-ink',
 }
 const emit = defineEmits<{ apply: [event: MouseEvent]; submit: []; cancel: [] }>()
 const draft = defineModel<string>('draft', { required: true })
@@ -65,16 +55,16 @@ watch(
             <span
                 v-if="on"
                 class="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full bg-accent text-12 text-accent-fg">
-                <FpIcon name="icon-[lucide--check]" />
+                <TwIcon name="icon-[lucide--check]" />
             </span>
             <span
                 v-else-if="modified"
-                class="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full bg-surface-pop ring-1 ring-stroke-2 ring-inset">
-                <FpDot color="warning" />
+                class="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full bg-pop ring-1 ring-stroke-2 ring-inset">
+                <TwDot tone="warning" />
             </span>
         </button>
-        <FpFormField v-if="renaming" :error="nameError">
-            <FpInput
+        <TwFormField v-if="renaming" :error="nameError">
+            <TwInput
                 ref="field"
                 v-model="draft"
                 size="sm"
@@ -83,35 +73,30 @@ watch(
                 @submit="emit('submit')"
                 @keydown.esc.prevent.stop="emit('cancel')">
                 <template #trailing>
-                    <FpButton
+                    <TwButton
                         v-bind="tip(t('Save'), { label: true })"
+                        icon="icon-[lucide--check]"
                         square
                         size="xs"
                         variant="ghost"
                         :disabled="!canSubmit"
-                        @click="emit('submit')">
-                        <FpIcon name="icon-[lucide--check]" />
-                    </FpButton>
-                    <FpButton v-bind="tip(t('Cancel'), { label: true })" square size="xs" variant="ghost" @click="emit('cancel')">
-                        <FpIcon name="icon-[lucide--x]" />
-                    </FpButton>
+                        @click="emit('submit')" />
+                    <TwButton v-bind="tip(t('Cancel'), { label: true })" icon="icon-[lucide--x]" square size="xs" variant="ghost" class="-mr-2" @click="emit('cancel')" />
                 </template>
-            </FpInput>
-        </FpFormField>
+            </TwInput>
+        </TwFormField>
         <div v-else class="flex min-h-7 items-center gap-0.5 pl-1">
             <span class="min-w-0 flex-1 truncate font-medium text-13 text-fg-1">{{ preset.name }}</span>
-            <FpDropdownMenu v-if="menu" :items="menu" placement="bottom-end">
-                <FpButton v-bind="tip(t('Preset actions'), { label: true })" square size="xs" variant="ghost" class="text-fg-3!">
-                    <FpIcon name="icon-[lucide--ellipsis]" />
-                </FpButton>
-            </FpDropdownMenu>
+            <TwMenu v-if="menu" :items="menu" align="end">
+                <TwButton v-bind="tip(t('Preset actions'), { label: true })" icon="icon-[lucide--ellipsis]" square size="sm" variant="ghost" class="text-fg-3!" />
+            </TwMenu>
         </div>
         <span
             v-if="picture"
             class="flex items-start gap-1.5 px-1 text-11.5"
             :class="PICTURE_TONES[picture.kind]">
-            <FpSpinner v-if="picture.kind === 'loading'" size="sm" class="shrink-0" />
-            <FpIcon v-else :name="PICTURE_ICONS[picture.kind]" class="mt-px shrink-0" />
+            <TwSpinner v-if="picture.kind === 'loading'" size="sm" class="shrink-0" />
+            <TwIcon v-else :name="PICTURE_ICONS[picture.kind]" class="mt-px shrink-0" />
             <span class="line-clamp-2 text-fg-3">{{ picture.text }}</span>
         </span>
     </div>

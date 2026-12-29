@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FpFormField, FpInput, FpKbd } from '@so/ui'
+import { TwFormField, TwInput, TwKbd } from '@tweak/ui'
 import { onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
+import EnterKey from '#components/EnterKey.vue'
 
 /** A registry row's name in place: Enter saves, Esc cancels, leaving the field saves what can be saved. */
 defineProps<{ message: string | undefined; maxlength: number; label: string }>()
@@ -14,8 +15,8 @@ onMounted(() => input.value?.focus())
 </script>
 
 <template>
-    <FpFormField :error="message" class="min-w-0 flex-1">
-        <FpInput
+    <TwFormField :error="message" class="min-w-0 flex-1">
+        <TwInput
             ref="input"
             v-model="name"
             size="sm"
@@ -26,9 +27,9 @@ onMounted(() => input.value?.focus())
             @blur="emit('leave')">
             <template #trailing>
                 <span class="flex items-center gap-1 text-11.5 text-fg-3 max-lg:hidden">
-                    <FpKbd value="Enter" /> {{ t('save') }} · <FpKbd value="Esc" /> {{ t('cancel') }}
+                    <EnterKey /> {{ t('save') }} · <TwKbd label="Esc" /> {{ t('cancel') }}
                 </span>
             </template>
-        </FpInput>
-    </FpFormField>
+        </TwInput>
+    </TwFormField>
 </template>

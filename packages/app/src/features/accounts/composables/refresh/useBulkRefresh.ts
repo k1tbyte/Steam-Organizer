@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -40,7 +40,7 @@ export function useBulkRefresh() {
                 description: [...summary(result), problem.description].join(
                     ' · ',
                 ),
-                color: 'warning',
+                tone: 'warning',
                 icon: problem.icon,
                 action:
                     problem.fix === 'settings'
@@ -66,7 +66,7 @@ export function useBulkRefresh() {
                     result.fresh > 0
                         ? t('All accounts are up to date')
                         : t('No Steam accounts to refresh'),
-                color: 'info',
+                tone: 'info',
             })
             return
         }
@@ -76,7 +76,7 @@ export function useBulkRefresh() {
                     ? t('Refresh stopped')
                     : t('Refresh finished'),
             description: summary(result).join(' · '),
-            color: result.missing > 0 ? 'warning' : 'success',
+            tone: result.missing > 0 ? 'warning' : 'success',
         })
     }
 

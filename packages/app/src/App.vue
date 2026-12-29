@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpToaster, FpTooltipHost } from '@so/ui'
+import { TwTipLayer, TwToaster } from '@tweak/ui'
 import { defineAsyncComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -12,9 +12,9 @@ const { t } = useI18n()
 </script>
 
 <template>
-    <div class="bg-stage" aria-hidden="true" />
+    <div class="tw-stage" aria-hidden="true" />
     <RouterView />
     <MockPanel v-if="MockPanel" />
-    <FpToaster :label="t('Notifications')" :dismiss-label="t('Dismiss')" />
-    <FpTooltipHost />
+    <TwToaster :aria-label="t('Notifications')" />
+    <TwTipLayer :delay="400" />
 </template>

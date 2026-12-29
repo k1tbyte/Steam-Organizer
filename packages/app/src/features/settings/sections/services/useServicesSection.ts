@@ -1,7 +1,7 @@
-import { type MenuItem, openFilePicker, useToast } from '@so/ui'
+import { type MenuItem, useToast } from '@tweak/ui'
 import { computed, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { reportError } from '#core'
+import { openFilePicker, reportError } from '#core'
 import {
     findService,
     type LinkedService,
@@ -34,13 +34,13 @@ export function useServicesSection() {
         try {
             if ((await write) === false)
                 toast.add({
-                    color: 'warning',
+                    tone: 'warning',
                     title: t('Another service has this name'),
                 })
         } catch (error) {
             reportError(error, 'services')
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: t("Couldn't save the service"),
             })
         }
@@ -75,7 +75,7 @@ export function useServicesSection() {
                 if (svg) void attempt(vault.update(id, { icon: svg }))
                 else
                     toast.add({
-                        color: 'danger',
+                        tone: 'danger',
                         title: t('Not an SVG icon'),
                         description: t('Pick an .svg file up to {size} KB.', {
                             size: MAX_ICON_BYTES / 1024,

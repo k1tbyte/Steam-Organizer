@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpIcon } from '@so/ui'
+import { TwIcon } from '@tweak/ui'
 import { computed } from 'vue'
 
 import { LevelAvatar } from '#features/accounts'
@@ -33,7 +33,7 @@ const login = computed(() =>
         tabindex="-1"
         :aria-selected="selected"
         class="flex shrink-0 cursor-pointer items-center gap-2.5 rounded px-2 transition-colors duration-fast"
-        :class="selected && 'bg-hover-hi'"
+        :class="selected && 'bg-selected'"
         :style="{ height }"
         @mousemove="$emit('hover')"
         @click="$emit('choose')">
@@ -49,8 +49,8 @@ const login = computed(() =>
         <span class="flex min-w-0 flex-1 flex-col gap-px">
             <span class="flex min-w-0 items-center gap-1.25">
                 <span class="truncate font-semibold text-13.5 text-fg-1">{{ account.nickname }}</span>
-                <FpIcon v-if="account.pinned" name="icon-[lucide--pin]" class="shrink-0 text-11 text-accent-ink" />
-                <FpIcon v-if="account.locked" name="icon-[lucide--lock]" class="shrink-0 text-11 text-fg-3" />
+                <TwIcon v-if="account.pinned" name="icon-[lucide--pin]" class="shrink-0 text-11 text-accent-ink" />
+                <TwIcon v-if="account.locked" name="icon-[lucide--lock]" class="shrink-0 text-11 text-fg-3" />
             </span>
             <span class="truncate font-mono text-11.5 text-fg-3">{{ login }}</span>
         </span>

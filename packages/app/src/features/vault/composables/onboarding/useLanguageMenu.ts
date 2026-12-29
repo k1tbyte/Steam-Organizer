@@ -1,4 +1,4 @@
-import type { MenuGroup } from '@so/ui'
+import type { MenuGroup } from '@tweak/ui'
 import { computed } from 'vue'
 
 import { LANGUAGE_NAMES, type PrefValue, useAppearancePref } from '#core'

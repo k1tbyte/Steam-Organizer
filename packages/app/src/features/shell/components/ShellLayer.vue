@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { FpScrollArea, provideOverlayGate, useDesktopLayout } from '@so/ui'
+import { provideOverlayGate, TwScrollArea } from '@tweak/ui'
 import { computed, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 
-import { type PageContext, providePage } from '#core'
+import { type PageContext, providePage, useDesktopLayout } from '#core'
 
 import type { LayerState } from '../composables/useShellLayers'
 
@@ -51,9 +51,9 @@ watch(
 <template>
     <div class="absolute inset-0 flex flex-col" :data-layer="state" :inert="!active">
         <RouterView name="header" :route="route" />
-        <FpScrollArea v-if="desktop" ref="area" class="min-h-0 flex-1">
+        <TwScrollArea v-if="desktop" ref="area" class="min-h-0 flex-1">
             <RouterView :route="route" />
-        </FpScrollArea>
+        </TwScrollArea>
         <div
             v-else
             ref="native"

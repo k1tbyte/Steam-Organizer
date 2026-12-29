@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, ref, type UnwrapNestedRefs } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -27,7 +27,7 @@ export function useStopSync() {
             await engine.stop()
             open.value = false
             toast.add({
-                color: 'success',
+                tone: 'success',
                 title: t('{name} no longer syncs', { name: name.value }),
                 description: t('It stays on this device.'),
             })

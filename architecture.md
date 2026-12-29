@@ -34,8 +34,7 @@ apps/
   obsidian/    Obsidian plugin shell - later
 packages/
   core/        pure TS: crypto, models, Steam client, Drive sync, storage
-  ui/          @so/ui: Fp* kit (Reka + Tailwind v4), tokens, theme engine
-  app/         @so/app: features, core infra, router, i18n
+  app/         @so/app: features, core infra, router, i18n; UI from the shared kit @tweak/ui (Git package)
 ```
 
 - Dependencies point down: `apps/*` → `app` → `core`. No cycles.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpCard, FpIcon, tip } from '@so/ui'
+import { TwButton, TwCard, TwIcon, tip } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { type Account, AccountTagChip, AgeChip, LevelAvatar } from '#features/accounts'
@@ -35,7 +35,7 @@ const editTags = (event: MouseEvent) => emit('editTags', event.currentTarget as 
 </script>
 
 <template>
-    <FpCard flush data-vt-hero class="shrink-0">
+    <TwCard flush data-vt-hero class="shrink-0">
         <div class="flex items-center gap-u-5 px-u-5 pt-u-5 pb-u-6">
             <LevelAvatar
                 size="xl"
@@ -49,18 +49,17 @@ const editTags = (event: MouseEvent) => emit('editTags', event.currentTarget as 
                 <AliasTitle :account="account" :editor="alias" :touch="false">
                     <ProfileChip v-if="gate.chip" v-bind="tip(t('Account has its own password'))" tone="accent" :icon="gate.chip.icon">{{ gate.chip.label }}</ProfileChip>
                     <ProfileChip v-if="!gate.hidesProfile && header.visibility" v-bind="tip(t('Profile visibility'))" :icon="header.visibility.icon">{{ header.visibility.label }}</ProfileChip>
-                    <FpButton
+                    <TwButton
                         v-if="!gate.hidesProfile"
                         v-bind="tip(account.pinned ? t('Unpin') : t('Pin'))"
+                        icon="icon-[lucide--pin]"
                         square
-                        size="xs"
+                        size="sm"
                         :variant="account.pinned ? 'soft' : 'ghost'"
-                        :color="account.pinned ? 'accent' : 'neutral'"
-                        :class="!account.pinned && 'text-fg-faint! hover:text-fg-1!'"
+                        :tone="account.pinned ? 'accent' : 'neutral'"
+                        :class="!account.pinned && 'text-fg-4! hover:text-fg-1!'"
                         :aria-label="account.pinned ? t('Unpin') : t('Pin')"
-                        @click="emit('togglePin')">
-                        <FpIcon name="icon-[lucide--pin]" />
-                    </FpButton>
+                        @click="emit('togglePin')" />
                 </AliasTitle>
                 <template v-if="!gate.hidesProfile">
                     <div class="flex flex-wrap items-center gap-1.5">
@@ -75,7 +74,7 @@ const editTags = (event: MouseEvent) => emit('editTags', event.currentTarget as 
                             :aria-label="t('Edit tags')"
                             class="grid size-5.5 cursor-pointer place-items-center rounded-full text-13 text-fg-3 transition-colors duration-fast hover:bg-hover hover:text-fg-1"
                             @click="editTags">
-                            <FpIcon name="icon-[lucide--plus]" />
+                            <TwIcon name="icon-[lucide--plus]" />
                         </button>
                     </div>
                     <SteamLinks v-if="header.links.length > 0" :links="header.links" :touch="false" />
@@ -102,5 +101,5 @@ const editTags = (event: MouseEvent) => emit('editTags', event.currentTarget as 
                 {{ bans.summary }}
             </ProfileChip>
         </div>
-    </FpCard>
+    </TwCard>
 </template>

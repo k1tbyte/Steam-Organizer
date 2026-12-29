@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpIcon, tip } from '@so/ui'
+import { TwIcon, tip } from '@tweak/ui'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -37,7 +37,7 @@ const tierName = computed(
         class="age inline-flex shrink-0 items-center gap-1 font-mono font-semibold"
         :class="size === 'md' ? 'h-5.5 px-1.75 text-12 max-lg:h-6 max-lg:px-2' : 'h-4.5 px-1.5 text-11.5'"
         :data-tier="tier">
-        <FpIcon name="icon-[lucide--hourglass]" :class="size === 'md' ? 'text-12' : 'text-11'" />
+        <TwIcon name="icon-[lucide--hourglass]" :class="size === 'md' ? 'text-12' : 'text-11'" />
         {{ t('{years}y', { years }) }}
     </span>
 </template>
@@ -49,7 +49,7 @@ const tierName = computed(
     --age-c: 0.12;
     --age-h: 50;
     --age: oklch(var(--age-l) var(--age-c) var(--age-h));
-    border-radius: calc(var(--radius-base) * 0.3);
+    border-radius: calc(var(--radius) * 0.3);
     background: color-mix(in oklch, var(--age) 18%, transparent);
     color: var(--age);
 }
@@ -58,7 +58,7 @@ const tierName = computed(
     --age-c: 0.13;
 }
 .age[data-tier='0'] {
-    background: var(--surf-bg-hi);
+    background: var(--neutral-soft);
     color: var(--text-3);
 }
 .age[data-tier='2'] {

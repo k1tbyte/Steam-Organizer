@@ -1,6 +1,5 @@
-import { ACCENT_PRESETS } from '@so/ui/accents'
-
 import type { Look, Picture } from '#core'
+import { ACCENT_PRESETS } from '#core'
 
 /** A preset as screens show it: a built-in one, or one saved in the vault. */
 export interface Preset {

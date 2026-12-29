@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpIcon } from '@so/ui'
+import { TwIcon } from '@tweak/ui'
 
 withDefaults(
     defineProps<{
@@ -12,10 +12,10 @@ withDefaults(
 )
 
 const TONES = {
-    neutral: 'bg-surface-hi font-medium text-fg-2',
+    neutral: 'bg-neutral-soft font-medium text-fg-2',
     accent: 'bg-accent-soft font-semibold text-accent-ink',
-    success: 'bg-success-soft font-medium text-success',
-    danger: 'bg-danger-soft font-medium text-danger',
+    success: 'bg-success-soft font-medium text-success-ink',
+    danger: 'bg-danger-soft font-medium text-danger-ink',
 }
 const SIZES = {
     sm: 'h-5.5 gap-1.25 px-2 text-12',
@@ -26,7 +26,7 @@ const SIZES = {
 
 <template>
     <span class="inline-flex shrink-0 items-center rounded-full" :class="[TONES[tone], SIZES[size]]">
-        <FpIcon v-if="icon" :name="icon" :class="size === 'md' && 'text-14'" />
+        <TwIcon v-if="icon" :name="icon" :class="size === 'md' && 'text-14'" />
         <slot />
     </span>
 </template>

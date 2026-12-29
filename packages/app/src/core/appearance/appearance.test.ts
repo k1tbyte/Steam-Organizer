@@ -62,9 +62,9 @@ describe('applyPref', () => {
     test('a custom property takes its unit and drops at the default', () => {
         const { root, properties } = fakeRoot()
         applyPref(root, 'radius', '8')
-        expect(properties.get('--radius-base')).toBe('8px')
+        expect(properties.get('--radius')).toBe('8px')
         applyPref(root, 'radius', '16')
-        expect(properties.has('--radius-base')).toBe(false)
+        expect(properties.has('--radius')).toBe(false)
     })
 
     test('mode and language stay written at their default', () => {
@@ -86,9 +86,9 @@ describe('applyPref', () => {
     test('auto motion writes a resolved level; an explicit one wins over the device', () => {
         const { root, attributes } = fakeRoot()
         applyPref(root, 'motion', 'auto')
-        expect(['gamify', 'simple']).toContain(attributes.get('data-motion'))
+        expect(['full', 'reduced']).toContain(attributes.get('data-motion'))
         applyPref(root, 'motion', 'off')
-        expect(attributes.get('data-motion')).toBe('off')
+        expect(attributes.get('data-motion')).toBe('none')
     })
 })
 
@@ -98,12 +98,12 @@ describe('resolveMotion', () => {
             matches: q === matched,
         })
         vi.stubGlobal('matchMedia', query('(pointer: coarse)'))
-        expect(resolveMotion('auto')).toBe('simple')
+        expect(resolveMotion('auto')).toBe('reduced')
         vi.stubGlobal('matchMedia', query('(prefers-reduced-motion: reduce)'))
-        expect(resolveMotion('auto')).toBe('simple')
+        expect(resolveMotion('auto')).toBe('reduced')
         vi.stubGlobal('matchMedia', query('none'))
-        expect(resolveMotion('auto')).toBe('gamify')
-        expect(resolveMotion('simple')).toBe('simple')
+        expect(resolveMotion('auto')).toBe('full')
+        expect(resolveMotion('simple')).toBe('reduced')
         vi.unstubAllGlobals()
     })
 })

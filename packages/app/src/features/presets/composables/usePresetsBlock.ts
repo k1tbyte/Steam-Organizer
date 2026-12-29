@@ -1,8 +1,8 @@
-import { type MenuEntries, type RevealOrigin, useDesktopLayout } from '@so/ui'
+import type { MenuEntries } from '@tweak/ui'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { backgroundImage } from '#core'
+import { backgroundImage, type RevealOrigin, useDesktopLayout } from '#core'
 
 import type { Preset } from '../model'
 import { findPreset, presetName } from '../services/presets'
@@ -75,7 +75,7 @@ export function usePresetsBlock() {
                 {
                     label: t('Delete'),
                     icon: 'icon-[lucide--trash-2]',
-                    color: 'danger',
+                    tone: 'danger',
                     onSelect: () => presets.remove(preset),
                 },
             ],

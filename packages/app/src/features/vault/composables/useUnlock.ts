@@ -1,11 +1,10 @@
 import type { StoredVault, VaultFile } from '@so/core'
-import { type AsyncStatus, useDesktopLayout } from '@so/ui'
-import { useTimer } from '@so/ui/useTimer'
+import type { AsyncStatus } from '@tweak/ui'
 import { computed, onScopeDispose, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import { formatAgo, useMock } from '#core'
+import { formatAgo, useDesktopLayout, useMock, useTimer } from '#core'
 
 import { vaultsMock } from '../mocks'
 import { type Credential, LOCATION_ICON, type UnlockMethod } from '../model'

@@ -1,4 +1,4 @@
-import type { MenuEntries } from '@so/ui'
+import type { MenuEntries } from '@tweak/ui'
 import { computed, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 

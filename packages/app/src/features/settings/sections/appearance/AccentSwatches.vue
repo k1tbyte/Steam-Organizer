@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ACCENT_PRESETS, tip } from '@so/ui'
+import { tip } from '@tweak/ui'
+import { ACCENT_PRESETS } from '#core'
 
 const model = defineModel<string>({ required: true })
 </script>
@@ -21,7 +22,7 @@ const model = defineModel<string>({ required: true })
 </template>
 
 <style scoped>
-/* A hollow ring: a gap painted with --surf-pop would let the ring bleed through a translucent panel. */
+/* A hollow ring: a gap painted with --pop-fill would let the ring bleed through a translucent panel. */
 .swatch {
     position: relative;
 }

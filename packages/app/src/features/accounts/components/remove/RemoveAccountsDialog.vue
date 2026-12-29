@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpButton, FpModal } from '@so/ui'
+import { TwButton, TwModal } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import type { RemoveAccountsState } from '../../composables/useRemoveAccounts'
@@ -12,8 +12,8 @@ const { t } = useI18n()
 
 <!-- One account shows its Steam side under the name; a batch lists the first few and counts the rest. -->
 <template>
-    <FpModal v-model:open="removal.open" :title="removal.title" width="min(92vw, 26rem)">
-        <ul class="flex flex-col rounded bg-surface-hi" :class="removal.single ? 'p-3' : 'gap-1 p-2'">
+    <TwModal v-model:open="removal.open" :title="removal.title" class="max-w-104!">
+        <ul class="flex flex-col rounded bg-neutral-soft" :class="removal.single ? 'p-3' : 'gap-1 p-2'">
             <li v-for="row in removal.rows" :key="row.id" class="flex min-w-0 items-center gap-3" :class="!removal.single && 'p-1'">
                 <LevelAvatar
                     :name="row.nickname"
@@ -36,9 +36,9 @@ const { t } = useI18n()
             </li>
         </ul>
         <p class="mt-3.5 text-13 text-fg-3 leading-snug">{{ removal.note }}</p>
-        <template #footer>
-            <FpButton variant="ghost" :label="t('Cancel')" @click="removal.open = false" />
-            <FpButton color="danger" :label="removal.confirmLabel" @click="removal.confirm" />
+        <template #actions>
+            <TwButton variant="outline" :label="t('Cancel')" @click="removal.open = false" />
+            <TwButton tone="danger" :label="removal.confirmLabel" @click="removal.confirm" />
         </template>
-    </FpModal>
+    </TwModal>
 </template>

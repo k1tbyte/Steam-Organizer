@@ -5,7 +5,7 @@ import {
     listImages,
     removeFile,
 } from '@so/core'
-import { useToast } from '@so/ui'
+import { useToast } from '@tweak/ui'
 import { computed, type Ref, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -181,7 +181,7 @@ export function useResetVault(
         // The guard has the page: Welcome when no vault is left, else Unlock.
         open.value = false
         toast.add({
-            color: 'success',
+            tone: 'success',
             title: t('Vault reset'),
             description: t('Everything was deleted.'),
         })

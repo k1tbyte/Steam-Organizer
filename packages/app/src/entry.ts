@@ -1,3 +1,4 @@
+import { setWords } from '@tweak/ui'
 import { createPinia } from 'pinia'
 import { type Component, createApp, watch } from 'vue'
 
@@ -27,7 +28,14 @@ export function createEntry(
     watch(
         useAppearancePref('language').state,
         (language) => {
-            i18n.global.locale.value = language
+            const { locale, t } = i18n.global
+            locale.value = language
+            setWords({
+                close: t('Close'),
+                cancel: t('Cancel'),
+                loading: t('Loading'),
+                reveal: t('Show password'),
+            })
         },
         { immediate: true },
     )

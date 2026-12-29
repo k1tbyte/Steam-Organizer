@@ -1,9 +1,9 @@
-import { type MenuEntries, useDesktopLayout } from '@so/ui'
+import type { MenuEntries } from '@tweak/ui'
 import { onKeyStroke } from '@vueuse/core'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { usePageActive } from '#core'
+import { useDesktopLayout, usePageActive } from '#core'
 
 import { useBulkRefresh } from '../refresh/useBulkRefresh'
 import { useVaultAccounts } from '../useVaultAccounts'
@@ -11,7 +11,8 @@ import { useEditMode } from './useEditMode'
 import { useEditSelection } from './useEditSelection'
 
 // Esc there belongs to the overlay.
-const OVERLAY = '[role="dialog"], [role="menu"], [role="listbox"]'
+const OVERLAY =
+    '[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]'
 
 /** What the bar does with the picked accounts. */
 export interface BatchIntents {
@@ -86,8 +87,8 @@ export function useEditBar(intents: BatchIntents) {
                 {
                     label: t('Edit tags'),
                     icon: 'icon-[lucide--tag]',
-                    disabled,
                     opens: true,
+                    disabled,
                     onSelect: act(intents.editTags),
                 },
                 // Web can't reach Steam.
@@ -104,8 +105,8 @@ export function useEditBar(intents: BatchIntents) {
                 {
                     label: t('Export'),
                     icon: 'icon-[lucide--download]',
-                    disabled,
                     opens: true,
+                    disabled,
                     onSelect: act(intents.export),
                 },
             ],
@@ -113,7 +114,8 @@ export function useEditBar(intents: BatchIntents) {
                 {
                     label: t('Delete'),
                     icon: 'icon-[lucide--trash-2]',
-                    color: 'danger',
+                    tone: 'danger',
+                    opens: true,
                     disabled,
                     onSelect: act(intents.delete),
                 },

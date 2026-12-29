@@ -24,12 +24,14 @@ const { t } = useI18n()
 
 <style scoped>
 .swatch {
-    box-shadow: 0 0 0 2px var(--surf-pop);
-    transition: box-shadow var(--dur-fast) var(--ease-out);
+    position: relative;
 }
-.swatch[aria-pressed='true'] {
-    box-shadow:
-        0 0 0 2px var(--surf-pop),
-        0 0 0 3.5px var(--text-1);
+/* A hollow ring, as the float under the gap can be blur alone; the outline is the focus's. */
+.swatch[aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    inset: -3.5px;
+    border: 1.5px solid var(--text-1);
+    border-radius: inherit;
 }
 </style>

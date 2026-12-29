@@ -1,4 +1,4 @@
-import { useToast } from '@so/ui/useToast'
+import { useToast } from '@tweak/ui/toast'
 import { useI18n } from 'vue-i18n'
 
 import { useDrive } from './useDrive'
@@ -16,7 +16,7 @@ export function useDriveSignIn() {
             return await drive.connect()
         } catch (error) {
             toast.add({
-                color: 'danger',
+                tone: 'danger',
                 title: t("Couldn't connect Google Drive"),
                 description: problemOf(error).description,
             })

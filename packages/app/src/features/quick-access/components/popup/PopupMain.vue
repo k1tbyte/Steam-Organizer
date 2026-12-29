@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpIcon, FpInput } from '@so/ui'
+import { TwIcon, TwInput } from '@tweak/ui'
 import { onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -50,8 +50,8 @@ onMounted(() => search.value?.focus())
     <!-- biome-ignore lint/a11y/noStaticElementInteractions: keys bubble up from the search field and the rows -->
     <div class="flex min-h-0 flex-1 flex-col" @keydown="onKeydown">
         <div class="shrink-0 px-2.5 pt-2.5 pb-2">
-            <!-- biome-ignore lint/a11y/useAriaActivedescendantWithTabindex: FpInput renders a native, tabbable input -->
-            <FpInput
+            <!-- biome-ignore lint/a11y/useAriaActivedescendantWithTabindex: TwInput renders a native, tabbable input -->
+            <TwInput
                 ref="search"
                 v-model="query"
                 role="combobox"
@@ -60,8 +60,8 @@ onMounted(() => search.value?.focus())
                 :aria-activedescendant="activeId"
                 :aria-expanded="true"
                 :placeholder="t('Search accounts')">
-                <template #leading><FpIcon name="icon-[lucide--search]" /></template>
-            </FpInput>
+                <template #leading><TwIcon name="icon-[lucide--search]" /></template>
+            </TwInput>
         </div>
         <FillBanner
             v-if="banner"

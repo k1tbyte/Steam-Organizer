@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FpAlert, FpButton, FpIconTile, FpModal } from '@so/ui'
+import { TwButton, TwCallout, TwIconTile, TwModal } from '@tweak/ui'
 import { useI18n } from 'vue-i18n'
 
 import { useBackupLabels } from '../composables/useBackupLabels'
@@ -13,16 +13,16 @@ const { open, summary, vault, problem, busy, done } = props.restore
 </script>
 
 <template>
-    <FpModal
+    <TwModal
         v-model:open="open"
         :title="t('Restore backup')"
-        :dismissible="!busy"
-        width="min(92vw, 30rem)">
+        :persistent="busy"
+        class="max-w-120!">
         <template v-if="summary && vault">
             <div v-if="!done" class="flex flex-col gap-4">
-                <div class="flex flex-col gap-3 rounded bg-surface-hi p-3.5">
+                <div class="flex flex-col gap-3 rounded bg-neutral-soft p-3.5">
                     <div class="flex items-center gap-3">
-                        <FpIconTile :name="summary.icon" size="base" class="bg-surface!" />
+                        <TwIconTile :icon="summary.icon" size="sm" class="bg-panel!" />
                         <div class="flex min-w-0 flex-1 flex-col gap-px">
                             <span class="truncate font-semibold text-14 text-fg-1">{{ summary.title }}</span>
                             <span class="text-12.5 text-fg-3">{{ summary.when }}</span>
@@ -39,13 +39,20 @@ const { open, summary, vault, problem, busy, done } = props.restore
                         </div>
                     </dl>
                 </div>
-                <FpAlert color="warning">
+                <TwCallout tone="warning" icon="icon-[lucide--triangle-alert]">
                     {{ t('Replaces everything in {name} ({accounts} now). Changes made after this backup are lost.', { name: vault.name, accounts: accountsOf(vault.accounts) }) }}
-                </FpAlert>
-                <FpAlert v-if="problem" color="danger" :title="problem.title" :description="problem.description" />
+                </TwCallout>
+                <TwCallout
+                    v-if="problem"
+                    tone="danger"
+                    role="alert"
+                    icon="icon-[lucide--circle-alert]"
+                    :title="problem.title"
+                    :description="problem.description" />
+                <span class="text-12 text-fg-3">{{ t('The vault keeps your current master password') }}</span>
             </div>
             <div v-else class="flex flex-col items-center gap-2.5 px-3 pt-4 pb-1 text-center">
-                <FpIconTile size="lg" color="success" name="icon-[lucide--circle-check]" />
+                <TwIconTile size="lg" tone="success" icon="icon-[lucide--circle-check]" />
                 <span class="font-semibold text-16 text-fg-1">
                     {{ t('Restored {count} account | Restored {count} accounts', summary.accounts) }}
                 </span>
@@ -55,31 +62,25 @@ const { open, summary, vault, problem, busy, done } = props.restore
             </div>
         </template>
 
-        <template v-if="!done" #footer-start>
-            <span class="text-12 text-fg-3">{{ t('The vault keeps your current master password') }}</span>
-        </template>
-        <template #footer>
+        <template #actions>
             <template v-if="!done">
-                <FpButton
-                    variant="ghost"
-                    size="lg"
+                <TwButton
+                    variant="outline"
                     :disabled="busy"
                     :label="t('Cancel')"
                     @click="restore.close" />
-                <FpButton
-                    color="accent"
-                    size="lg"
+                <TwButton
+                    tone="accent"
                     :variant="busy ? 'soft' : 'solid'"
                     :loading="busy"
                     :label="busy ? t('Restoring…') : t('Restore')"
                     @click="restore.submit" />
             </template>
-            <FpButton
+            <TwButton
                 v-else
-                color="accent"
-                size="lg"
+                tone="accent"
                 :label="t('Done')"
                 @click="restore.close" />
         </template>
-    </FpModal>
+    </TwModal>
 </template>
